@@ -1,11 +1,14 @@
 # Aethermind — Round 1 Static Frontend Mockup
 
-
+> **Hackathon rule 5.3 compliance:** this repository contains a **static frontend UI mockup only**
+> (allowed Nov 25 – Dec 5, 2026). It has **no backend, no database, no API integration and no AI/ML code**.
+> All data is hard-coded sample data; the AI screens have been removed entirely.
+> Real backend, database, API and AI work starts only after **Dec 11, 2026, 12:00 PM**.
 
 # Saathi Hospital Demo — Step-by-Step Plan
 
 One hospital app, four roles (Admin, Reception, Doctor, Patient), all reading and writing the **same shared data**.
-Frontend only. Data is saved in the browser's localStorage. No backend.
+Frontend only. All data is hard-coded sample data held in memory. No backend, no database.
 
 Limitation: it works in one browser only. It does not sync across devices and has no real security.
 Medicine names are demo data. Doctors enter and approve real treatment decisions.
@@ -19,7 +22,7 @@ Medicine names are demo data. Doctors enter and approve real treatment decisions
 ## STEP 1 — Foundation 
 
 **What it does**
-- Shared store for all roles, saved in localStorage (`services/hospital/store.ts`).
+- Shared store for all roles, in-memory sample data (`services/hospital/store.ts`).
 - Types for the whole system (`types/hospital.ts`).
 - Seed data: 5 departments, 6 doctors, 5 patients, 2 receptionists, medicines, lab tests, sample appointments.
 - Login page with "Enter as Admin / Receptionist / Doctor / Patient".

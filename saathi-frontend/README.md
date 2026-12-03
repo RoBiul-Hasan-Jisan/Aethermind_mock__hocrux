@@ -1,7 +1,7 @@
 # Saathi Hospital Demo (frontend only)
 
 One hospital app with six role dashboards — Admin, Reception, Doctor, Patient, Lab Technician, Pharmacist — all
-reading and writing the same shared data. No backend: data lives in the browser's localStorage.
+reading and writing the same shared data. No backend and no database: all data is hard-coded sample data held in memory (nothing is saved; a refresh restores it).
 (The original single-clinic dashboard this project started from has been removed; its old docs are in docs/legacy-clinic.)
 
 ## Run
