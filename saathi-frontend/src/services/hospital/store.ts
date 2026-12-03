@@ -1,6 +1,6 @@
 /**
  * Shared hospital store. ONE state object used by all four roles.
- * Persisted to localStorage (same browser only — not real multi-user sync).
+ * In-memory sample data only: nothing is saved anywhere, a page refresh restores the sample records.
  */
 import { useSyncExternalStore } from "react";
 import type { LogEntry, Role, Session } from "@/types/hospital";
@@ -9,8 +9,6 @@ import { buildHospitalSeed } from "./seed";
 export type HospitalState = ReturnType<typeof buildHospitalSeed>;
 type Collection = keyof HospitalState;
 
-const KEY = "saathi.hospital.v1";
-const SESSION_KEY = "saathi.session.v1";
 const isBrowser = typeof window !== "undefined";
 
 let state: HospitalState = buildHospitalSeed();
@@ -20,28 +18,13 @@ const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
 function persist() {
-  if (!isBrowser) return;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state));
-    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-    else localStorage.removeItem(SESSION_KEY);
-  } catch {
-    /* storage full or blocked — demo keeps working in memory */
-  }
+  /* mockup: no storage — state lives in memory only */
 }
 
 /** Call once on the client (root layout effect). Safe to call repeatedly. */
 export function hydrateHospital() {
   if (!isBrowser || hydrated) return;
   hydrated = true;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) state = { ...buildHospitalSeed(), ...JSON.parse(raw) };
-    const s = localStorage.getItem(SESSION_KEY);
-    if (s) session = JSON.parse(s) as Session;
-  } catch {
-    state = buildHospitalSeed();
-  }
   emit();
 }
 

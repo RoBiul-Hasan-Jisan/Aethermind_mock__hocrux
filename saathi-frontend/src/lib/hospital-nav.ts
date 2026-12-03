@@ -54,7 +54,6 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
     { title: "Calendar", to: "/reception/calendar", icon: CalendarRange },
     { title: "Patient Registration", to: "/reception/patients", icon: UserPlus },
     { title: "OPD Queue & Check-in", to: "/reception/queue", icon: ListOrdered },
-    { title: "No-show Risk", to: "/reception/noshow", icon: Sparkles },
     { title: "Doctor Schedules", to: "/reception/schedules", icon: CalendarClock },
     { title: "Laboratory", to: "/reception/lab", icon: TestTube, perm: "canUploadLabReports" },
     { title: "Pharmacy", to: "/reception/pharmacy", icon: Pill, perm: "canManagePharmacy" },
@@ -69,7 +68,6 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
     { title: "Patient Records", to: "/doctor/records", icon: Users },
     { title: "Prescriptions", to: "/doctor/prescriptions", icon: Pill },
     { title: "Lab Orders", to: "/doctor/labs", icon: FlaskConical },
-    { title: "AI Digitiser", to: "/doctor/digitiser", icon: ScanLine },
     { title: "Follow-ups", to: "/doctor/followups", icon: CalendarCheck },
     { title: "My Profile", to: "/doctor/profile", icon: UserCircle },
     { title: "Billing", to: "/doctor/billing", icon: Receipt },
@@ -79,7 +77,6 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
   patient: [
     { title: "Dashboard", to: "/patient", icon: LayoutDashboard },
     { title: "Find Doctors", to: "/patient/doctors", icon: Search },
-    { title: "AI Symptom Check", to: "/patient/triage", icon: Sparkles },
     { title: "My Appointments", to: "/patient/appointments", icon: CalendarDays },
     { title: "Prescriptions", to: "/patient/prescriptions", icon: Pill },
     { title: "Lab Reports", to: "/patient/labs", icon: FlaskConical },
@@ -91,13 +88,11 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
   lab: [
     { title: "Dashboard", to: "/lab", icon: LayoutDashboard },
     { title: "Lab Orders", to: "/lab/orders", icon: TestTube },
-    { title: "AI Digitiser", to: "/lab/digitiser", icon: ScanLine },
     { title: "Notifications", to: "/lab/notifications", icon: Bell },
   ],
   pharmacist: [
     { title: "Dashboard", to: "/pharmacist", icon: LayoutDashboard },
     { title: "Pharmacy", to: "/pharmacist/pharmacy", icon: Pill },
-    { title: "Stock Forecast", to: "/pharmacist/forecast", icon: TrendingUp },
     { title: "Notifications", to: "/pharmacist/notifications", icon: Bell },
   ],
 };

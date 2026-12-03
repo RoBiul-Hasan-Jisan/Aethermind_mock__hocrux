@@ -4,7 +4,6 @@ import { DoctorAppointmentsPage, DoctorQueuePage } from "@/components/hospital/d
 import { DoctorLabOrdersPage, DoctorPrescriptionsPage, FollowUpsPage, PatientRecordsPage } from "@/components/hospital/doctor-clinical-pages";
 import { BillingPage } from "@/components/hospital/billing-pages";
 import { DoctorProfilePage } from "@/components/hospital/profile-pages";
-import { DigitiserPage } from "@/components/hospital/ai-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 import { ReportsPage } from "@/components/hospital/reports-pages";
 
@@ -16,7 +15,6 @@ export const Route = createFileRoute("/doctor/$section")({
 function Section() {
   const { section } = Route.useParams();
   switch (section) {
-    case "digitiser": return <DigitiserPage />;
     case "profile": return <DoctorProfilePage />;
     case "billing": return <BillingPage role="doctor" />;
     case "reports": return <ReportsPage role="doctor" />;

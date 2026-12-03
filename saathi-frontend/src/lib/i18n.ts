@@ -1,13 +1,12 @@
 /**
  * Minimal English / Bangla switch (no extra dependency).
- * - Language is stored in localStorage and shared by every component.
+ * - Language is kept in memory only (nothing is saved) and shared by every component.
  * - `t("English text")` returns the Bangla text when a translation exists,
  *   otherwise the English text, so untranslated screens never break.
  */
 import { useSyncExternalStore } from "react";
 
 export type Lang = "en" | "bn";
-const KEY = "saathi.lang.v1";
 const isBrowser = typeof window !== "undefined";
 
 let lang: Lang = "en";
@@ -17,22 +16,11 @@ const listeners = new Set<() => void>();
 function load() {
   if (!isBrowser || loaded) return;
   loaded = true;
-  try {
-    const v = localStorage.getItem(KEY);
-    if (v === "bn" || v === "en") lang = v;
-    document.documentElement.lang = lang; // keep <html lang> in step after a reload
-  } catch {
-    /* storage blocked: stay in English */
-  }
+  document.documentElement.lang = lang;
 }
 
 export function setLang(next: Lang) {
   lang = next;
-  try {
-    localStorage.setItem(KEY, next);
-  } catch {
-    /* ignore */
-  }
   if (isBrowser) document.documentElement.lang = next;
   listeners.forEach((l) => l());
 }

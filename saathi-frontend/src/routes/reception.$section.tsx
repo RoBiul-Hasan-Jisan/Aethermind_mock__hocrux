@@ -4,7 +4,6 @@ import { AppointmentsPage, QueuePage, RegisterPage, RequestsPage, SchedulesPage 
 import { LabManagementPage, PharmacyPage } from "@/components/hospital/ops-pages";
 import { CalendarPage } from "@/components/hospital/calendar-page";
 import { BillingPage } from "@/components/hospital/billing-pages";
-import { NoShowPage } from "@/components/hospital/ai-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 import { ReportsPage } from "@/components/hospital/reports-pages";
 
@@ -16,7 +15,6 @@ export const Route = createFileRoute("/reception/$section")({
 function Section() {
   const { section } = Route.useParams();
   switch (section) {
-    case "noshow": return <NoShowPage />;
     case "calendar": return <CalendarPage role="reception" />;
     case "lab": return <LabManagementPage />;
     case "pharmacy": return <PharmacyPage />;

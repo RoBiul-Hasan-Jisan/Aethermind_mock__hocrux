@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageContainer, PageHeader } from "@/components/common/page";
 import { LabManagementPage } from "@/components/hospital/ops-pages";
-import { DigitiserPage } from "@/components/hospital/ai-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 
 export const Route = createFileRoute("/lab/$section")({
@@ -12,7 +11,6 @@ export const Route = createFileRoute("/lab/$section")({
 function Section() {
   const { section } = Route.useParams();
   switch (section) {
-    case "digitiser": return <DigitiserPage labConfirm />;
     case "orders": return <LabManagementPage />;
     case "notifications": return <NotificationsPage />;
     default:

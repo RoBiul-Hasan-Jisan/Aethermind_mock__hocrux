@@ -146,7 +146,7 @@ export function SettingsPage() {
     <PageContainer>
       <PageHeader title="Settings" subtitle="Demo data tools." demo={false} />
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="Demo data" description="Everything is stored in this browser's localStorage.">
+        <Panel title="Demo data" description="Sample data held in memory only (nothing is saved).">
           <ul className="mb-4 grid grid-cols-2 gap-1 text-sm">{counts.map(([l, v]) => <li key={l} className="flex justify-between border-b py-1"><span className="text-muted-foreground">{l}</span><span className="font-medium">{v}</span></li>)}</ul>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" className="gap-1.5" onClick={() => downloadText(`saathi-demo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(getHospital(), null, 2))}><Download className="size-4" /> Export JSON</Button>

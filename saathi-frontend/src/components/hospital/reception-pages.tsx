@@ -10,7 +10,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { PageContainer, PageHeader } from "@/components/common/page";
 import { ActiveBadge } from "@/components/common/badges";
 import { AppointmentTable, BookDialog, QueueBoard, StaffActions, useNames } from "./appt-ui";
-import { NoShowPanel } from "./ai-pages";
 import { formatBDT, formatTime12 } from "@/lib/format";
 import { seatsLeft, todayYmd, upcomingDates, fmtDate, worksOn } from "@/lib/hospital-scheduling";
 import { registerPatientByStaff } from "@/services/hospital/accounts";
@@ -172,7 +171,6 @@ export function QueuePage() {
     <PageContainer>
       <PageHeader title="OPD queue & check-in" subtitle={`Live queue for ${fmtDate(todayYmd())}. Check patients in, then call the next serial.`} />
       <QueueBoard reception />
-      <NoShowPanel />
     </PageContainer>
   );
 }
