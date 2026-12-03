@@ -1,0 +1,157 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { LogOut, RotateCcw } from "lucide-react";
+import { toast } from "sonner";
+import {
+  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
+  SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
+} from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { NotificationBell } from "@/components/hospital/notification-ui";
+import { SaathiLogo } from "@/components/brand/logo";
+import { LangToggle } from "@/components/hospital/lang-toggle";
+import { useT } from "@/lib/i18n";
+import { ROLES, hospitalNav, roleHome } from "@/lib/hospital-nav";
+import { receptionistCan } from "@/services/hospital/permissions";
+import { runReminders } from "@/services/hospital/reminders";
+import {
+  defaultUserFor, hydrateHospital, resetHospitalData, setSession, useHospital, useSession,
+} from "@/services/hospital/store";
+import type { Role } from "@/types/hospital";
+
+export const isHospitalPath = (p: string) => /^\/(admin|reception|doctor|patient|lab|pharmacist)(\/|$)/.test(p);
+
+function NavList({ role }: { role: Role }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname }).replace(/\/$/, "") || "/";
+  const { setOpenMobile } = useSidebar();
+  const t = useT();
+  const session = useSession();
+  const receptionists = useHospital((s) => s.receptionists);
+  const me = receptionists.find((r) => r.id === session?.userId);
+  const items = hospitalNav[role].filter((i) => !i.perm || role !== "reception" || receptionistCan(me, i.perm));
+  return (
+    <SidebarMenu className="gap-0.5">
+      {items.map((item) => {
+        const active = item.to === roleHome(role) ? pathname === item.to : pathname.startsWith(item.to);
+        return (
+          <SidebarMenuItem key={item.to}>
+            <SidebarMenuButton asChild isActive={active} tooltip={t(item.title)} className="h-9 text-[13px] font-medium">
+              <Link to={item.to as never} onClick={() => setOpenMobile(false)}>
+                <item.icon className="size-4" />
+                <span>{t(item.title)}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
+    </SidebarMenu>
+  );
+}
+
+function RoleSwitcher({ role, userId }: { role: Role; userId: string }) {
+  const t = useT();
+  const navigate = useNavigate();
+  const doctors = useHospital((s) => s.doctors);
+  const patients = useHospital((s) => s.patients);
+  const receptionists = useHospital((s) => s.receptionists);
+  const labTechs = useHospital((s) => s.labTechs);
+  const pharmacists = useHospital((s) => s.pharmacists);
+
+  const users: { id: string; name: string }[] =
+    role === "doctor" ? doctors : role === "patient" ? patients : role === "reception" ? receptionists : role === "lab" ? labTechs : role === "pharmacist" ? pharmacists : [];
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Select
+        value={role}
+        onValueChange={(r) => {
+          setSession({ role: r as Role, userId: defaultUserFor(r as Role) });
+          navigate({ to: roleHome(r as Role) as never });
+        }}
+      >
+        <SelectTrigger className="h-8 w-[140px] text-xs" aria-label="Switch role"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          {ROLES.map((r) => <SelectItem key={r.role} value={r.role}>{t(r.label)}</SelectItem>)}
+        </SelectContent>
+      </Select>
+      {users.length > 0 && (
+        <Select value={userId} onValueChange={(id) => setSession({ role, userId: id })}>
+          <SelectTrigger className="h-8 w-[180px] text-xs" aria-label="Switch user"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      )}
+    </div>
+  );
+}
+
+export function HospitalShell({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const t = useT();
+  const session = useSession();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    hydrateHospital();
+    runReminders(); // follow-up / appointment reminders that are due (each is sent only once)
+    setReady(true);
+    const timer = setInterval(() => runReminders(), 30 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const pathRole = pathname.split("/")[1] as Role;
+
+  useEffect(() => {
+    if (!ready) return;
+    if (!session) navigate({ to: "/login" });
+    else if (session.role !== pathRole) navigate({ to: roleHome(session.role) as never });
+  }, [ready, session, pathRole, navigate]);
+
+  if (!ready || !session || session.role !== pathRole) {
+    return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">{t("Loading…")}</div>;
+  }
+
+  return (
+    <SidebarProvider>
+      <Sidebar collapsible="icon" className="border-r">
+        <SidebarHeader className="h-16 justify-center border-b px-3">
+          <Link to={roleHome(session.role) as never}><SaathiLogo /></Link>
+        </SidebarHeader>
+        <SidebarContent className="px-1 pt-2">
+          <SidebarGroup>
+            <SidebarGroupLabel className="text-[11px] tracking-wide uppercase">
+              {t(ROLES.find((r) => r.role === session.role)?.label ?? "")}
+            </SidebarGroupLabel>
+            <SidebarGroupContent><NavList role={session.role} /></SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset className="min-w-0 bg-background">
+        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-background/90 px-3 py-2 backdrop-blur sm:px-4">
+          <SidebarTrigger />
+          <RoleSwitcher role={session.role} userId={session.userId} />
+          <div className="ml-auto flex items-center gap-2">
+            <LangToggle />
+            <NotificationBell />
+            <Button
+              variant="ghost" size="sm" className="gap-1.5 text-xs"
+              onClick={() => { resetHospitalData(); toast.success(t("Demo data reset")); }}
+            >
+              <RotateCcw className="size-3.5" /> <span className="hidden sm:inline">{t("Reset demo")}</span>
+            </Button>
+            <Button
+              variant="outline" size="sm" className="gap-1.5 text-xs"
+              onClick={() => { setSession(null); navigate({ to: "/login" }); }}
+            >
+              <LogOut className="size-3.5" /> <span className="hidden sm:inline">{t("Sign out")}</span>
+            </Button>
+          </div>
+        </header>
+        <main className="flex-1">{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}

@@ -1,0 +1,21 @@
+import { Languages } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { setLang, useLang } from "@/lib/i18n";
+
+/** English / বাংলা switch for the top bar and the login page. */
+export function LangToggle() {
+  const lang = useLang();
+  const next = lang === "en" ? "bn" : "en";
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="gap-1.5 text-xs"
+      aria-label={lang === "en" ? "Switch to Bangla" : "Switch to English"}
+      onClick={() => setLang(next)}
+    >
+      <Languages className="size-3.5" />
+      {lang === "en" ? "বাংলা" : "English"}
+    </Button>
+  );
+}
