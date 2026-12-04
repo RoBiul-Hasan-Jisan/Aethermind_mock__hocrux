@@ -44,6 +44,15 @@ export function hydrateHospital() {
   } catch {
     state = buildHospitalSeed();
   }
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      state = { ...buildHospitalSeed(), ...JSON.parse(e.newValue) };
+      emit();
+    } catch {
+      /* ignore malformed storage event */
+    }
+  });
   emit();
 }
 

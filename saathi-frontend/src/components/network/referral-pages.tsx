@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
 import { ArrowRight, Building2, Handshake, Lock, MapPin, Phone, Plus, Search } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -40,6 +40,13 @@ export function NewReferralDialog({ open, onOpenChange, preset }: { open: boolea
   const [urgency, setUrgency] = useState<"routine" | "urgent">("routine");
   const [reason, setReason] = useState("");
   const [summary, setSummary] = useState("");
+  useEffect(() => {
+    if (!open) return;
+    if (preset?.patientId !== undefined) setPatientId(preset.patientId);
+    if (preset?.clinicId !== undefined) setClinicId(preset.clinicId);
+    if (preset?.specialty !== undefined) setSpecialty(preset.specialty);
+    if (preset?.specialist !== undefined) setSpecialist(preset.specialist);
+  }, [open, preset]);
   const target = clinics.find((c) => c.id === clinicId);
   const specialties = [...new Set(target?.specialists.map((x) => x.specialty) ?? [])];
   const people = target?.specialists.filter((x) => x.specialty === specialty) ?? [];

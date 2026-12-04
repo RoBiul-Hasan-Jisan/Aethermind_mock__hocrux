@@ -4,7 +4,7 @@
  * - `t("English text")` returns the Bangla text when a translation exists,
  *   otherwise the English text, so untranslated screens never break.
  */
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 export type Lang = "en" | "bn";
 const KEY = "saathi.lang.v1";
@@ -20,7 +20,6 @@ function load() {
   try {
     const v = localStorage.getItem(KEY);
     if (v === "bn" || v === "en") lang = v;
-    document.documentElement.lang = lang; // keep <html lang> in step after a reload
   } catch {
     /* storage blocked: stay in English */
   }
@@ -52,7 +51,11 @@ export function getLang(): Lang {
 
 export function useLang(): Lang {
   load();
-  return useSyncExternalStore(subscribe, () => lang, () => "en" as Lang);
+  const current = useSyncExternalStore(subscribe, () => lang, () => "en" as Lang);
+  useEffect(() => {
+    if (isBrowser) document.documentElement.lang = current;
+  }, [current]);
+  return current;
 }
 
 /** English -> Bangla. Add new strings here; missing keys fall back to English. */
@@ -371,6 +374,44 @@ const BN: Record<string, string> = {
   "Sign in": "সাইন ইন",
   "Create my account": "আমার অ্যাকাউন্ট খুলুন",
   "Demo patient:": "ডেমো রোগী:",
+  "Connected Care": "সংযুক্ত স্বাস্থ্যসেবা",
+  "No patient account with that phone number. Create an account instead.": "এই ফোন নম্বরে কোনো রোগীর অ্যাকাউন্ট নেই। নতুন অ্যাকাউন্ট খুলুন।",
+  "Welcome back": "স্বাগতম",
+  "Account created": "অ্যাকাউন্ট তৈরি হয়েছে",
+  "your patient ID is": "আপনার রোগী আইডি",
+  "Could not create the account": "অ্যাকাউন্ট তৈরি করা যায়নি",
+  "Demo guide": "ডেমো গাইড",
+  "5-minute judge walkthrough": "৫ মিনিটের জাজ ডেমো গাইড",
+  "Follow these 7 steps across roles. Use the top-bar dropdowns or open two tabs to test live cross-tab sync.": "বিভিন্ন ভূমিকায় এই ৭টি ধাপ দেখুন। উপরের ড্রপডাউন ব্যবহার করুন অথবা লাইভ ক্রস-ট্যাব সিঙ্ক দেখতে দুটি ট্যাব খুলুন।",
+  "Paper Rx OCR (Preview)": "কাগজের প্রেসক্রিপশন OCR (প্রিভিউ)",
+  "Preview how Bangla + English prescription digitization will work in Round 3 (static mockup only — no AI API called).": "রাউন্ড ৩-এ বাংলা ও ইংরেজি প্রেসক্রিপশন ডিজিটাইজেশন কীভাবে কাজ করবে তার প্রিভিউ (শুধু স্ট্যাটিক মকআপ — কোনো AI API কল নেই)।",
+  "Simulated extraction output": "নমুনা এক্সট্র্যাকশন ফলাফল",
+  "Open OCR preview": "OCR প্রিভিউ দেখুন",
+  "Go to step": "ধাপে যান",
+  Home: "হোম",
+  "Admin dashboard": "অ্যাডমিন ড্যাশবোর্ড",
+  "Network overview and clinic operations from the shared store.": "নেটওয়ার্ক ও ক্লিনিকের সারসংক্ষেপ (শেয়ার্ড স্টোর থেকে)।",
+  "Active referrals": "চলমান রেফারেল",
+  "Doctor dashboard": "ডাক্তার ড্যাশবোর্ড",
+  "your day at a glance.": "আজকের দিনের সারসংক্ষেপ।",
+  "Scan passport": "পাসপোর্ট স্ক্যান",
+  Referrals: "রেফারেল",
+  "Call next patient": "পরবর্তী রোগী ডাকুন",
+  "Next patient called": "পরবর্তী রোগী ডাকা হয়েছে",
+  "Today's patients": "আজকের রোগী",
+  "Waiting now": "অপেক্ষমাণ",
+  "Completed today": "আজ সম্পন্ন",
+  "Reports to review": "রিপোর্ট দেখার বাকি",
+  "Print card": "কার্ড প্রিন্ট",
+  "Active permissions": "সক্রিয় অনুমতি",
+  "clinic(s)": "টি ক্লিনিক",
+  "Ready to scan": "স্ক্যানের জন্য প্রস্তুত",
+  "scope(s) unlocked": "টি অংশ অনুমোদিত",
+  "Emergency card only": "শুধু জরুরি কার্ড",
+  "Verified < 24h": "যাচাইকৃত (< ২৪ ঘণ্টা)",
+  "Search medicine or generic name": "ওষুধ বা জেনেরিক নাম খুঁজুন",
+  "All items": "সবগুলো",
+  Upcoming: "আসন্ন",
 };
 
 export function translate(l: Lang, s: string): string {

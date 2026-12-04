@@ -29,11 +29,11 @@ Today, a patient's history is scattered across clinics, paper files and phone ph
 | --- | --- |
 | Category | 2.2 Medical & Healthcare |
 | Problems addressed | Few specialist doctors outside Dhaka; disconnected pharmacies and emergency supply |
-| UN SDG target | Target 3.8 (access to quality essential health-care services and essential medicines). *Confirm the exact wording against the UN SDG list.* |
-| Team | `<team name>` · `<member 1>`, `<member 2>`, `<member 3>`, `<member 4>` |
-| Live prototype | `<deployed link>` |
-| Pitch deck | `<Google Drive PDF link>` |
-| Video pitch | `<YouTube link>` |
+| UN SDG target | Target 3.8 (access to quality essential health-care services and safe, effective, affordable essential medicines) |
+| Team | **Team Hocrux** (East Delta University) · A K M Asifuzzaman, Robiul Hasan Jisan, Muhammad Abdullah Al Jamee, Efti Hasan |
+| Live prototype | https://saathi-frontend-two.vercel.app |
+| Pitch deck | Google Drive PDF (link added in official Round 1 submission form) |
+| Video pitch | YouTube (link added in official Round 1 submission form) |
 
 ## Core modules
 
@@ -68,7 +68,8 @@ The clinic workflow screens (appointments, queue, billing, lab, prescriptions, p
 - **Data and forms:** TanStack Query, React Hook Form, Zod
 - **Charts and visuals:** Recharts, `qrcode.react`, Lucide icons
 - **Tooling:** Vite, Vitest, ESLint, Prettier
-- **Look and feel:** premium glass surfaces (hairline highlights, layered shadows, gradient buttons, fine grain) over a soft aurora background, in light and dark mode. The landing page adds a pointer spotlight and a tilting holographic Care Passport that replays the referral journey (all motion respects reduced-motion settings)
+- **Look and feel:** high-contrast editorial & tactile card surfaces (`2px` borders, crisp offset shadows, high-legibility light/dark tokens) with English and বাংলা typography (`Bricolage Grotesque` + `Noto Sans Bengali`) and a Large text accessibility mode.
+- **SSR shell note:** `src/server.ts` is strictly the TanStack Start SSR entry point for rendering the static frontend prototype — there is **no** backend API, database, or AI/ML code in this Round 1 repository.
 - **Languages in the UI:** English and বাংলা, with a Large text mode
 
 ## Getting started
@@ -122,8 +123,8 @@ Listed as required by Aethermind rule 7.2.
 
 | Item | Use |
 | --- | --- |
-| AI coding assistants | `<list tools, e.g. Claude, ChatGPT, Copilot, and what they helped with>` |
-| AI-generated media | `<say which images in src/assets, if any, were fully AI-generated and where the label is shown>` |
+| AI coding assistants | Claude, ChatGPT, and Antigravity (code scaffolding, TypeScript refactoring, UI polish, and i18n review) |
+| AI-generated media | None — all icons are Lucide vector icons and QR codes are generated deterministically via `qrcode.react`. |
 | AI/ML in the product | None in this Round 1 prototype |
 | External APIs | None |
 | Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, Vite, Vitest |
@@ -164,7 +165,6 @@ Listed as required by Aethermind rule 7.2.
 | --- | --- |
 | [`PRODUCT.md`](saathi-frontend/docs/PRODUCT.md) | Vision, modules, roles, the connected patient journey, data model |
 | [`DESIGN.md`](saathi-frontend/DESIGN.md) | Brand, layout, typography, color tokens, UI rules |
-| [`COMPLIANCE.md`](saathi-frontend/docs/COMPLIANCE.md) | Aethermind code-rules checklist and open risks |
 | [`AI-ROADMAP.md`](saathi-frontend/docs/AI-ROADMAP.md) | AI planned for after Dec 11, 12:00 PM (nothing implemented yet) |
 | [`COMPETITION-REVIEW.md`](saathi-frontend/docs/COMPETITION-REVIEW.md) | Problem-solution fit, validation, feasibility, business model, SDGs |
 

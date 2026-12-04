@@ -18,6 +18,22 @@ import { Freshness, Pill, SampleNote, StockPill, usePatientSession } from "./net
 
 const RANK: Record<StockStatus, number> = { "in-stock": 0, low: 1, out: 2 };
 const when = (iso: string) => format(new Date(iso), "dd MMM, p");
+const GENERIC_HINT: Record<string, string> = {
+  napa: "Paracetamol",
+  seclo: "Omeprazole",
+  sergel: "Esomeprazole",
+  monas: "Montelukast",
+  fexo: "Fexofenadine",
+  azithro: "Azithromycin",
+  metformin: "Metformin HCl",
+  amlodipine: "Amlodipine",
+  atorvastatin: "Atorvastatin",
+  insulin: "Human Insulin",
+};
+const genericFor = (name: string) => {
+  const key = name.trim().toLowerCase().split(/\s+/)[0] ?? "";
+  return GENERIC_HINT[key];
+};
 
 function SafetyNote() {
   const t = useT();
@@ -40,28 +56,40 @@ export function MedicineFinderPage() {
   const requests = allRequests.filter((r) => r.patientId === pid);
   const [q, setQ] = useState("");
   const [area, setArea] = useState("all");
+  const [freshOnly, setFreshOnly] = useState(false);
   const [ask, setAsk] = useState<{ medicineId: string; pharmacyId: string } | null>(null);
   const [note, setNote] = useState("");
   const areas = useMemo(() => [...new Set(pharmacies.map((p) => p.area))].sort(), [pharmacies]);
-  const shown = medicines.filter((m) => q.trim() === "" || `${m.name} ${m.strength} ${m.form}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const shown = medicines.filter((m) => {
+    const gen = genericFor(m.name) ?? "";
+    return q.trim() === "" || `${m.name} ${gen} ${m.strength} ${m.form}`.toLowerCase().includes(q.trim().toLowerCase());
+  });
 
   return (
     <PageContainer>
       <PageHeader title={t("Medicine Finder")} subtitle={t("See which nearby pharmacies reported a medicine, and when they last confirmed it.")} demo={false} />
       <SampleNote>{t("Sample pharmacies and sample medicine names.")}</SampleNote>
       <SafetyNote />
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-60 flex-1"><Search className="absolute top-3 left-3 size-4 text-muted-foreground" aria-hidden />
-          <Input className="h-11 pl-9 text-base" placeholder={t("Search medicine name")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search medicine name")} /></div>
+          <Input className="h-11 pl-9 text-base" placeholder={t("Search medicine or generic name")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search medicine or generic name")} /></div>
         <Select value={area} onValueChange={setArea}><SelectTrigger className="h-11 w-[190px]" aria-label={t("Area")}><SelectValue /></SelectTrigger>
           <SelectContent><SelectItem value="all">{t("All areas")}</SelectItem>{areas.map((a) => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent></Select>
+        <Button type="button" variant={freshOnly ? "default" : "outline"} className="h-11 gap-1.5 border-2 border-edge font-bold" onClick={() => setFreshOnly((v) => !v)}>
+          <CheckCheck className="size-4" aria-hidden /> {t("Verified < 24h")}
+        </Button>
       </div>
 
       {shown.length === 0 ? <Panel><EmptyState icon={PillIcon} title={t("No medicine matches")} /></Panel> : shown.map((m) => {
-        const rows = listings.filter((l) => l.medicineId === m.id && (area === "all" || pharmacies.find((p) => p.id === l.pharmacyId)?.area === area))
+        const gen = genericFor(m.name);
+        const rows = listings.filter((l) => l.medicineId === m.id && (area === "all" || pharmacies.find((p) => p.id === l.pharmacyId)?.area === area) && (!freshOnly || isFresh(l)))
           .sort((a, b) => Number(isFresh(b)) - Number(isFresh(a)) || RANK[a.status] - RANK[b.status]);
         return (
-          <Panel key={m.id} title={`${m.name} · ${m.strength} · ${m.form}`} description={`${rows.length} ${t("pharmacies listed")}`}>
+          <Panel
+            key={m.id}
+            title={<span className="flex flex-wrap items-center gap-2"><span>{m.name} · {m.strength} · {m.form}</span>{gen && <Pill tone="info">{gen}</Pill>}</span>}
+            description={`${rows.length} ${t("pharmacies listed")}`}
+          >
             {rows.length === 0 ? <p className="text-sm text-muted-foreground">{t("No pharmacy in this area has reported this medicine.")}</p> : (
               <ul className="divide-y">
                 {rows.map((l) => {
