@@ -1,12 +1,45 @@
 # Competition review (self-assessment)
 
-**Problem-solution fit.** Patients move between small clinics, specialists, labs and pharmacies, and their history does not follow them. Saathi gives each patient a portable, consent-controlled record, a referral path between independent clinics, follow-up tracking, and a way to ask whether a medicine is likely available.
+Aligned with the Round 1 pitch deck (*Saathi_Pitch_Deck.pdf*, 7 slides). Where this file and the deck differ, the deck is the source of truth and this file should be corrected.
 
-**Market validation (to do, not done).** No interviews or surveys are included. Before Demo Day: talk to clinic owners, specialists and pharmacists in Chattogram; record what they would pay for, what they refuse to share, and how referrals work today. Replace every sample number with what you learn, and cite it.
+## Problem–solution fit
 
-**Technical feasibility.** The prototype is React with sample data. A real build needs: authentication, a database with per-patient consent records, an audit log, encrypted storage, SMS/notification delivery, and a pharmacy update channel. These are standard components, to be built in the Dec 11–20 window. Bangladesh health-data and privacy obligations must be checked before using real data.
+Care in Bangladesh does not follow the patient. Specialists are far away, records are scattered across paper and phone photos, referrals get lost, and pharmacies are disconnected. Saathi gives each patient a portable, consent-controlled **Care Passport**, a referral path between independent clinics, **CareLoop** follow-up tracking, and a **Medicine Finder** that shows whether a medicine is likely available.
 
-**Business model.** Clinic (BDT 1,200/month), pharmacy (BDT 700/month), specialist, and multi-branch subscriptions; optional premium analytics; free patient access (break-even at ~48 paying clinics based on pilot planning assumptions).
+## Market and validation
+
+Desk research (accessed 04 Dec 2026):
+
+| Figure | Value | Source |
+| --- | --- | --- |
+| Registered Chattogram facilities | 516 listings (177 private hospitals/clinics + 339 diagnostic centres) | DGHS Facility Registry |
+| Private hospitals/clinics, national | 2,909 | DGHS Health Bulletin 2024 |
+| Allopathic pharmacies, national | 199,257 | BBS Statistical Yearbook 2024, Table 13.30 |
+| Two-segment theoretical ceiling at proposed prices | BDT 171.56 crore/year | Calculated: (2,909 × 1,200 + 199,257 × 700) × 12 |
+
+The ceiling is **not a forecast**. **Primary interviews have not been conducted.** Next step: interview 15–20 clinic owners, specialists and pharmacists in Chattogram to validate consent, referral workflows, stock-sharing and willingness to pay. Replace every sample number with what we learn, and cite it.
+
+## Business model
+
+Free for patients; clinics and pharmacies pay.
+
+| Item | Value | Status |
+| --- | --- | --- |
+| Clinic subscription | BDT 1,200/month | Pilot planning assumption, benchmarked against Daktary clinic plans |
+| Pharmacy subscription | BDT 700/month | Pilot planning assumption, benchmarked against MitiMed pharmacy plans |
+| Specialist, multi-branch tiers | Higher tier, price to be validated | Not yet priced |
+| Optional premium analytics | Optional | Not yet priced |
+| Variable cost | BDT 350 per active clinic/month | Estimate |
+| Fixed cost | BDT 40,000/month | Estimate |
+| Break-even | 48 paying clinics | `40,000 / (1,200 − 350) = 47.06`, rounded up; pharmacy contribution excluded |
+
+All prices are **planning assumptions, not validated prices**. The *Plans & Pricing* screen in the prototype shows the same assumptions and labels them as such.
+
+## Technical feasibility
+
+The prototype is React with sample data (frontend built). A real build needs authentication, a database with per-patient consent records, an audit log, encrypted storage, SMS/notification delivery and a pharmacy update channel. These are standard components, planned for the Dec 11–20 window (see [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`AI-ROADMAP.md`](AI-ROADMAP.md)). Bangladesh health-data and privacy obligations must be checked before using real data.
+
+**Business model.** Clinic, specialist, multi-branch and pharmacy subscriptions; optional premium analytics; free patient access. No prices are claimed.
 
 **SDG alignment (claimed, to be evidenced).** SDG 3 (health and well-being, access to continuous care), SDG 10 (reduced inequalities, specialist access outside big hospitals), SDG 9 (digital infrastructure for small providers).
 

@@ -32,9 +32,12 @@ Existing screens (appointments, queue, billing, lab, prescriptions, profile) are
 
 - Medicine lines are "confirmed" only if updated within 24 hours; otherwise **Unverified, call to confirm**. No substitution advice.
 - Impact numbers are computed from sample records. Waiting time and duplicate tests avoided are shown as **Not measured yet**. The weekly trend chart is labelled **Illustrative**.
-- Pricing shows no amounts ("to be validated").
+- Pricing shows only the pilot planning assumptions from the pitch deck (clinic BDT 1,200/month, pharmacy BDT 700/month), labelled "Pilot assumption, not validated". Other tiers show "to be validated".
 - Voice input and QR scanning are simulated and labelled.
 
 ## Data model (frontend only)
 
 `clinics`, `consents`, `accessLog`, `passportPrefs`, `referrals` (with event history), `careTasks`, `pharmacies`, `stockListings`, `medRequests` — added to the existing store and keyed by `patientId`.
+
+
+See also: [`ARCHITECTURE.md`](ARCHITECTURE.md) for how it is built and [`FEATURES.md`](FEATURES.md) for every feature.

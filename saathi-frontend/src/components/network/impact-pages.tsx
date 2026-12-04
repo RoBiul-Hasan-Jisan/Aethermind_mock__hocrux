@@ -94,40 +94,34 @@ export function ImpactDashboardPage() {
   );
 }
 
-/* ============================================================ pricing prototype (no validated prices) */
+/* ============================================================ pricing: pilot planning assumptions (pitch deck slide 5), not validated */
 const PLANS = [
-  { id: "community", name: "Community Clinic", for: "Small independent clinics", features: ["Care Passport for every patient", "Send and receive referrals", "CareLoop reminders", "Bangla-first patient app"] },
-  { id: "specialist", name: "Specialist Clinic", for: "Specialists who receive referrals", features: ["Everything in Community", "Referral inbox and scheduling", "Outcome summaries back to the referring doctor", "Optional premium analytics"] },
-  { id: "multi", name: "Multi-branch", for: "Clinic groups and small hospitals", features: ["Everything in Specialist", "Several branches under one account", "Cross-branch impact dashboard", "Priority onboarding"] },
-  { id: "pharmacy", name: "Pharmacy", for: "Pharmacies sharing stock status", features: ["Medicine availability listing", "Patient availability requests", "Stock update history", "Freshness tracking"] },
+  { id: "community", name: "Community Clinic", price: 1200, for: "Small independent clinics", features: ["Care Passport for every patient", "Send and receive referrals", "CareLoop reminders", "Bangla-first patient app"] },
+  { id: "specialist", name: "Specialist Clinic", price: null, for: "Specialists who receive referrals", features: ["Everything in Community", "Referral inbox and scheduling", "Outcome summaries back to the referring doctor", "Optional premium analytics"] },
+  { id: "multi", name: "Multi-branch", price: null, for: "Clinic groups and small hospitals", features: ["Everything in Specialist", "Several branches under one account", "Cross-branch impact dashboard", "Priority onboarding"] },
+  { id: "pharmacy", name: "Pharmacy", price: 700, for: "Pharmacies sharing stock status", features: ["Medicine availability listing", "Patient availability requests", "Stock update history", "Freshness tracking"] },
 ];
 
 export function PricingPage() {
   const t = useT();
-  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [chosen, setChosen] = useState("community");
   return (
     <PageContainer>
       <PageHeader title={t("Plans & Pricing")} subtitle={t("Subscription tiers for clinics and pharmacies. Patients keep free access to their Care Passport.")} demo={false} />
-      <SampleNote>{t("Prices are not set yet. They will be decided after we talk to clinics and pharmacies, so no amounts are shown.")}</SampleNote>
-      <div className="inline-flex rounded-lg border bg-card p-1" role="group" aria-label={t("Billing period")}>
-        {(["monthly", "yearly"] as const).map((b) => (
-          <Button key={b} size="sm" variant={billing === b ? "default" : "ghost"} aria-pressed={billing === b} onClick={() => setBilling(b)}>{t(b === "monthly" ? "Monthly" : "Yearly")}</Button>
-        ))}
-      </div>
+      <SampleNote>{t("Pilot pricing assumptions: clinic BDT 1,200/month and pharmacy BDT 700/month. These are planning assumptions, not validated prices; they will be tested in interviews with clinic owners, specialists and pharmacists.")}</SampleNote>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => (
           <article key={p.id} className={cn("flex flex-col rounded-xl border bg-card p-5 shadow-card", chosen === p.id && "ring-2 ring-teal")}>
             <h3 className="text-base font-semibold">{t(p.name)}</h3>
             <p className="text-xs text-muted-foreground">{t(p.for)}</p>
-            <div className="my-4 rounded-lg bg-muted/50 px-3 py-2 text-sm"><span className="font-medium">{t("Price: to be validated")}</span><span className="block text-xs text-muted-foreground">{billing === "monthly" ? t("billed monthly") : t("billed yearly")}</span></div>
+            <div className="my-4 rounded-lg bg-muted/50 px-3 py-2 text-sm">{p.price === null ? <span className="font-medium">{t("Price: to be validated")}</span> : <span className="font-medium">{t("BDT")} {p.price.toLocaleString("en-US")} {t("per month")}</span>}<span className="block text-xs text-muted-foreground">{p.price === null ? t("Not part of the pilot price assumptions yet") : t("Pilot assumption, not validated")}</span></div>
             <ul className="flex-1 space-y-2 text-sm">{p.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />{t(f)}</li>)}</ul>
             <Button className="mt-5" variant={chosen === p.id ? "default" : "outline"} onClick={() => setChosen(p.id)}>{chosen === p.id ? t("Selected") : t("Select plan")}</Button>
           </article>
         ))}
       </div>
       <Panel title={t("Principles")}>
-        <ul className="grid gap-2 text-sm sm:grid-cols-2"><li>{t("Patients never pay to hold or share their own records.")}</li><li>{t("Clinics and pharmacies pay for the network tools they use.")}</li><li>{t("Premium analytics stay optional.")}</li><li>{t("Prices will be tested with real clinics before launch.")}</li></ul>
+        <ul className="grid gap-2 text-sm sm:grid-cols-2"><li>{t("Patients never pay to hold or share their own records.")}</li><li>{t("Clinics and pharmacies pay for the network tools they use.")}</li><li>{t("Premium analytics stay optional.")}</li><li>{t("Prices will be tested with real clinics and pharmacies before launch.")}</li></ul>
       </Panel>
     </PageContainer>
   );

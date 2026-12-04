@@ -11,3 +11,13 @@
 | 5 | History summarisation for authorised doctors | Only records the patient has consented to share | Clinician review of factual accuracy and omissions | Only runs on consented records; every sentence links to its source entry; no diagnosis or treatment advice |
 
 Not a prompt wrapper: each item needs data processing, an evaluation plan with a baseline, application logic inside the workflow, and the controls above.
+
+## Build plan (matches pitch deck slide 6)
+
+| Days (Dec 11–20) | Work |
+| --- | --- |
+| 1–3 | Backend, database, auth, consent model |
+| 4–7 | OCR and extraction, referral flow live |
+| 8–10 | Forecasting, reminders, testing, demo polish |
+
+Main AI feature: Bangla + English document OCR. Supporting: medicine demand forecasting, no-show prediction, consent-only history summaries. Commits on at least 8 of 10 days; AI tools and APIs are listed in the root README.
