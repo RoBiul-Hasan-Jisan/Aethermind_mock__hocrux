@@ -246,8 +246,7 @@
   --sidebar-ring: oklch(0.76 0.12 174);
 }
 
-.hospital-dashboard.dark,
-.landing-page.dark {
+.hospital-dashboard.dark {
   --ink: oklch(0.94 0.02 190);
   --edge: oklch(0.42 0.025 195);
   --hard: oklch(0.06 0.025 215 / 0.55);
