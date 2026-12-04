@@ -603,7 +603,8 @@ function Landing() {
             <a href="#roles" className="hover:text-foreground">{t("Live demo")}</a>
           </nav>
           <p className="text-xs text-muted-foreground">
-            © 2026 Saathi · Team Hocrux
+            © 2026 Saathi
+            {/* · Team Hocrux */}
           </p>
         </div>
       </footer>
