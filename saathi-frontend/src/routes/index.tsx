@@ -67,8 +67,18 @@ function Landing() {
   const t = useT();
   const navigate = useNavigate();
   const session = useSession();
+  const [activeSection, setActiveSection] = useState("journey");
   useEffect(() => {
     hydrateHospital();
+  }, []);
+  useEffect(() => {
+    const syncActiveSection = () => {
+      const section = window.location.hash.slice(1);
+      if (["journey", "roles", "privacy"].includes(section)) setActiveSection(section);
+    };
+    syncActiveSection();
+    window.addEventListener("hashchange", syncActiveSection);
+    return () => window.removeEventListener("hashchange", syncActiveSection);
   }, []);
 
   const enter = (role: (typeof ROLES)[number]["role"]) => {
@@ -76,6 +86,8 @@ function Landing() {
     navigate({ to: roleHome(role) as never });
   };
   const demoTo = (session ? roleHome(session.role) : "/login") as never;
+  const navLinkClass = (section: string) =>
+    `underline-offset-4 ${activeSection === section ? "underline decoration-pink decoration-4" : "hover:underline hover:decoration-pink hover:decoration-4"}`;
 
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">
@@ -83,9 +95,9 @@ function Landing() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <SaathiLogo subtitle={null} />
           <nav className="hidden items-center gap-7 text-sm font-bold md:flex" aria-label="Sections">
-            <a href="#journey" className="underline-offset-4 hover:underline hover:decoration-pink hover:decoration-4">{t("Patient journey")}</a>
-            <a href="#roles" className="underline-offset-4 hover:underline hover:decoration-pink hover:decoration-4">{t("Who uses it")}</a>
-            <a href="#privacy" className="underline-offset-4 hover:underline hover:decoration-pink hover:decoration-4">{t("Privacy")}</a>
+            <a href="#journey" aria-current={activeSection === "journey" ? "location" : undefined} onClick={() => setActiveSection("journey")} className={navLinkClass("journey")}>{t("Patient journey")}</a>
+            <a href="#roles" aria-current={activeSection === "roles" ? "location" : undefined} onClick={() => setActiveSection("roles")} className={navLinkClass("roles")}>{t("Who uses it")}</a>
+            <a href="#privacy" aria-current={activeSection === "privacy" ? "location" : undefined} onClick={() => setActiveSection("privacy")} className={navLinkClass("privacy")}>{t("Privacy")}</a>
           </nav>
           <div className="flex items-center gap-2">
             <LangToggle />
