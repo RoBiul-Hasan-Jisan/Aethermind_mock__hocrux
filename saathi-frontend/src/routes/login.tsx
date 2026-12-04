@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Building2, FlaskConical, Pill, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Check, FlaskConical, Pill, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession } from "@/services/hospital/store";
 import { PatientAuthCard } from "@/components/hospital/patient-auth";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
       { title: "Sign in — Saathi" },
-      { name: "description", content: "Sign in to Saathi — connected healthcare around one patient-controlled Care Passport." },
+      { name: "description", content: "Sign in or register as a patient or BMDC-verified doctor on Saathi." },
       { property: "og:title", content: "Sign in — Saathi" },
       { property: "og:type", content: "website" },
     ],
@@ -20,12 +20,13 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
-const STAFF_STYLE: Record<string, { icon: typeof ShieldCheck; badge: string }> = {
-  admin: { icon: Building2, badge: "bg-sun text-night" },
-  reception: { icon: ShieldCheck, badge: "bg-muted text-foreground" },
-  doctor: { icon: Stethoscope, badge: "bg-pink text-night" },
-  lab: { icon: FlaskConical, badge: "bg-jade text-night" },
-  pharmacist: { icon: Pill, badge: "bg-flame text-night" },
+const ROLE_STYLE: Record<string, { icon: typeof ShieldCheck; badge: string }> = {
+  patient: { icon: UserRound, badge: "bg-success-soft text-success" },
+  doctor: { icon: Stethoscope, badge: "bg-teal-soft text-teal-soft-foreground" },
+  reception: { icon: ShieldCheck, badge: "bg-info-soft text-info" },
+  lab: { icon: FlaskConical, badge: "bg-info-soft text-info" },
+  pharmacist: { icon: Pill, badge: "bg-danger-soft text-danger" },
+  admin: { icon: Building2, badge: "bg-warning-soft text-warning" },
 };
 
 function LoginPage() {
@@ -34,76 +35,95 @@ function LoginPage() {
   useEffect(() => {
     hydrateHospital();
   }, []);
-  const staff = ROLES.filter((r) => r.role !== "patient");
-  return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden border-r-2 border-edge bg-blue text-paper lg:flex lg:flex-col">
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-6 font-bn text-[30rem] leading-none font-black text-transparent select-none [-webkit-text-stroke:3px_oklch(0.97_0.04_100/0.28)]">সাথী</span>
-        <div className="relative z-10 flex h-full flex-col justify-between p-10">
-          <SaathiLogo subtitle="Connected Care" onDark />
-          <div className="max-w-xl">
-            <h2 className="display-1 text-[clamp(3.2rem,6vw,6rem)] leading-[0.88] font-extrabold tracking-tighter text-sun [font-stretch:75%]">{t("Every clinic connected. Every patient remembered. Every journey completed.")}</h2>
-            <p className="sticker mt-8 max-w-md -rotate-1 rounded-lg bg-paper px-4 py-3 text-sm leading-relaxed font-medium text-night [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)]">
-              {t("Saathi connects clinics, specialists, laboratories and pharmacies around one patient-controlled Care Passport. This is a static prototype with sample data stored in your browser.")}
-            </p>
-          </div>
-        </div>
-      </aside>
 
-      <main className="flex items-center justify-center overflow-y-auto p-4 sm:p-8">
-        <div className="brut-card brut-card-lg w-full max-w-xl rounded-3xl bg-card p-6 sm:p-8">
-          <div className="mb-6 flex items-center justify-between gap-3">
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-teal-soft/30 via-background to-background">
+      <header className="border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+          <div className="flex items-center gap-4">
+            <SaathiLogo subtitle="Connected Care" />
+          </div>
+          <div className="flex items-center gap-3">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
-              {t("Home")}
+              {t("Overview")}
             </Link>
             <LangToggle />
           </div>
-          <SaathiLogo className="mb-6 lg:hidden" />
-          <div>
-            <h1 className="text-4xl leading-none font-extrabold tracking-tight text-foreground sm:text-5xl">{t("Welcome")}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {t("Patients can sign in or create an account. Staff pick their role to explore the demo.")}
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:py-14">
+        {/* Left: Patient & Doctor Registration / Sign-in */}
+        <section className="rounded-3xl border border-border bg-card p-6 shadow-pop sm:p-8">
+          <div className="mb-6">
+            <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-0.5 text-[11px] font-semibold text-teal-soft-foreground">
+              {t("Care Passport & Clinician Portal")}
+            </span>
+            <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground">{t("Sign in or register")}</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              {t("Patients register with name, age and blood group. Doctors register with their BMDC registration number.")}
             </p>
           </div>
+          <PatientAuthCard />
+        </section>
 
-          <div className="mt-6"><PatientAuthCard /></div>
-
-          <div className="mt-8">
-            <h2 className="mb-3 text-sm font-extrabold tracking-wide text-muted-foreground uppercase">{t("Staff & demo shortcuts")}</h2>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {staff.map((r, idx) => {
-                const style = STAFF_STYLE[r.role] ?? { icon: ShieldCheck, badge: "bg-muted text-foreground" };
+        {/* Right: 1-Click Role Switcher & Trust Highlights */}
+        <aside className="space-y-6">
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-card">
+            <h2 className="text-base font-bold text-foreground">{t("Quick role demo")}</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("Jump straight into any role dashboard using the shared in-browser sample data.")}
+            </p>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+              {ROLES.map((r) => {
+                const style = ROLE_STYLE[r.role] ?? { icon: ShieldCheck, badge: "bg-muted text-foreground" };
                 const Icon = style.icon;
-                const spanLast = idx === staff.length - 1 && staff.length % 2 === 1;
                 return (
                   <button
                     key={r.role}
                     type="button"
-                    onClick={() => { setSession({ role: r.role, userId: defaultUserFor(r.role) }); navigate({ to: roleHome(r.role) as never }); }}
-                    className={`group flex items-center gap-3 rounded-xl border-2 border-edge bg-background p-3 text-left transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_var(--edge)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${spanLast ? "sm:col-span-2" : ""}`}
+                    onClick={() => {
+                      setSession({ role: r.role, userId: defaultUserFor(r.role) });
+                      navigate({ to: roleHome(r.role) as never });
+                    }}
+                    className="group flex items-center gap-3 rounded-xl border border-border bg-background/70 p-3 text-left transition-all hover:border-primary/40 hover:bg-card hover:shadow-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
-                    <span className={`grid size-9 shrink-0 place-items-center rounded-lg border-2 border-edge ${style.badge}`}>
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${style.badge}`}>
                       <Icon className="size-4" aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold text-foreground">{t(r.label)}</span>
+                      <span className="block text-sm font-semibold text-foreground">{t(r.label)}</span>
                       <span className="block truncate text-xs text-muted-foreground">{t(r.blurb)}</span>
                     </span>
-                    <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden />
+                    <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <p className="mt-7 flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground">
-            <ShieldCheck className="size-3.5 shrink-0" aria-hidden /> {t("Static prototype — sample data only, no real authentication or patient information.")}
-          </p>
-        </div>
+          <div className="rounded-3xl bg-sidebar p-6 text-white shadow-card">
+            <h3 className="text-sm font-bold text-white">{t("Privacy & prototype notice")}</h3>
+            <ul className="mt-3 space-y-2 text-xs text-white/80">
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-3.5 shrink-0 text-teal-soft" />
+                <span>{t("Patient-controlled QR & scoped consent")}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-3.5 shrink-0 text-teal-soft" />
+                <span>{t("Specialist referral & CareLoop tracking")}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Check className="mt-0.5 size-3.5 shrink-0 text-teal-soft" />
+                <span>{t("Static prototype — sample data only, no real authentication or patient information.")}</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
       </main>
     </div>
   );
