@@ -20,6 +20,7 @@ npm run lint
 
 ## Documents
 
+- [`docs/ARCHITECTURE-TARGET.md`](docs/ARCHITECTURE-TARGET.md): target engineering design for the build window
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): what is built vs planned, layers, domain model, rules enforced in code
 - [`docs/FEATURES.md`](docs/FEATURES.md): every feature by module and role
 - [`docs/PRODUCT.md`](docs/PRODUCT.md): vision, journey, privacy and honesty rules

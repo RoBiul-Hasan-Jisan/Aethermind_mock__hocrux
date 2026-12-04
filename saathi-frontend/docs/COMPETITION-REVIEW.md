@@ -39,8 +39,14 @@ All prices are **planning assumptions, not validated prices**. The *Plans & Pric
 
 The prototype is React with sample data (frontend built). A real build needs authentication, a database with per-patient consent records, an audit log, encrypted storage, SMS/notification delivery and a pharmacy update channel. These are standard components, planned for the Dec 11–20 window (see [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`AI-ROADMAP.md`](AI-ROADMAP.md)). Bangladesh health-data and privacy obligations must be checked before using real data.
 
-**Business model.** Clinic, specialist, multi-branch and pharmacy subscriptions; optional premium analytics; free patient access. No prices are claimed.
+## SDG alignment
 
-**SDG alignment (claimed, to be evidenced).** SDG 3 (health and well-being, access to continuous care), SDG 10 (reduced inequalities, specialist access outside big hospitals), SDG 9 (digital infrastructure for small providers).
+**SDG 3, Target 3.8** (access to quality essential health-care services and to safe, effective, affordable essential medicines). Saathi widens specialist access outside Dhaka and shows where medicines are available. Indicators to track: referrals completed outside Dhaka, repeat tests avoided, follow-ups closed, time to find an essential medicine, pharmacies reporting fresh stock. These are targets to measure, not results.
 
-**Known gaps.** No real QR scanning; no real reminders; Bangla translation covers headings, actions and statuses but not every sentence and should be reviewed by a native speaker; the code was checked for syntax and its logic was exercised with a small test harness, but `npm run build` and the browser UI have not been run in this environment.
+## Known gaps
+
+- No real QR scanning, no real reminders (simulated).
+- No backend, database or AI/ML yet; nothing in the AI plan is implemented.
+- Bangla translation covers headings, actions and statuses but not every sentence; it needs review by a native speaker.
+- No primary market validation yet (see above).
+- Run `npm run lint`, `npm test` and `npm run build` before each submission; do not claim they pass without running them.

@@ -164,6 +164,7 @@ Listed as required by Aethermind rule 7.2.
 | Document | Contents |
 | --- | --- |
 | [`ARCHITECTURE.md`](saathi-frontend/docs/ARCHITECTURE.md) | What is built vs planned, layers, domain model, rules enforced in code, target backend and AI architecture |
+| [`ARCHITECTURE-TARGET.md`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) | Target design: consent engine, tamper-evident audit, offline-first, OCR pipeline, threat model, 10-day scope |
 | [`FEATURES.md`](saathi-frontend/docs/FEATURES.md) | Every feature by module and role, plus planned features |
 | [`PRODUCT.md`](saathi-frontend/docs/PRODUCT.md) | Vision, modules, roles, the connected patient journey, data model |
 | [`DESIGN.md`](saathi-frontend/DESIGN.md) | Brand, layout, typography, color tokens, UI rules |

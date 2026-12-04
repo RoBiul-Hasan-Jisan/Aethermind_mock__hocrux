@@ -98,6 +98,8 @@ Tests: `network.test.ts` (passport, consent, referral journey, medicine freshnes
 
 ## 4. Target architecture (planned, Dec 11–20, not built)
 
+> Full engineering design (consent engine, hash-chained audit, offline-first client, OCR pipeline, threat model, 10-day scope cut): [`ARCHITECTURE-TARGET.md`](ARCHITECTURE-TARGET.md). The summary below is the short version.
+
 ```mermaid
 flowchart TB
   FE[React frontend<br/><b>built</b>] --> API[Backend API<br/>auth + roles]
