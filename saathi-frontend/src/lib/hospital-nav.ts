@@ -1,5 +1,5 @@
 import {
-  Activity, Bell, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange, Microscope, ClipboardList, FlaskConical, History, Inbox, LayoutDashboard, ListOrdered, Pill, Receipt, ScanLine, Search, Settings, Sparkles, Stethoscope, TestTube, TrendingUp, UserCircle, UserCog, UserPlus, Users,
+  Activity, Bell, Handshake, QrCode, ScanLine, ShieldCheck, Network, Route, BarChart3, Tag, Building2, CalendarCheck, CalendarClock, CalendarDays, CalendarRange, Microscope, ClipboardList, FlaskConical, History, Inbox, LayoutDashboard, ListOrdered, Pill, Receipt, Search, Settings, Stethoscope, TestTube, TrendingUp, UserCircle, UserCog, UserPlus, Users,
   type LucideIcon,
 } from "lucide-react";
 import type { Permission } from "@/services/hospital/permissions";
@@ -12,6 +12,8 @@ export interface HNavItem {
   icon: LucideIcon;
   /** reception only: hide the item when this permission is switched off */
   perm?: Permission;
+  /** items with a group are listed under that heading in the sidebar */
+  group?: string;
 }
 
 export const ROLES: { role: Role; label: string; blurb: string }[] = [
@@ -42,6 +44,12 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
     { title: "Pharmacy", to: "/admin/pharmacy", icon: Pill },
     { title: "Billing", to: "/admin/billing", icon: Receipt },
     { title: "Reports", to: "/admin/reports", icon: TrendingUp },
+    { title: "Clinic Network", to: "/admin/network", icon: Network, group: "Care network" },
+    { title: "Referral Analytics", to: "/admin/referral-analytics", icon: Handshake, group: "Care network" },
+    { title: "CareLoop Management", to: "/admin/careloop", icon: Route, group: "Care network" },
+    { title: "Medicine Network", to: "/admin/medicine-network", icon: Pill, group: "Care network" },
+    { title: "Healthcare Impact", to: "/admin/impact", icon: BarChart3, group: "Care network" },
+    { title: "Plans & Pricing", to: "/admin/pricing", icon: Tag, group: "Care network" },
     { title: "Notifications", to: "/admin/notifications", icon: Bell },
     { title: "Clinical Records", to: "/admin/clinical", icon: ClipboardList },
     { title: "Activity Log", to: "/admin/activity", icon: Activity },
@@ -59,19 +67,24 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
     { title: "Pharmacy", to: "/reception/pharmacy", icon: Pill, perm: "canManagePharmacy" },
     { title: "Billing", to: "/reception/billing", icon: Receipt },
     { title: "Reports", to: "/reception/reports", icon: TrendingUp },
+    { title: "CareLoop", to: "/reception/careloop", icon: Route, group: "Care network" },
     { title: "Notifications", to: "/reception/notifications", icon: Bell },
   ],
   doctor: [
     { title: "Dashboard", to: "/doctor", icon: LayoutDashboard },
     { title: "My Appointments", to: "/doctor/appointments", icon: CalendarDays },
     { title: "Waiting Queue", to: "/doctor/queue", icon: ListOrdered },
-    { title: "Patient Records", to: "/doctor/records", icon: Users },
+    { title: "Patient Medical History", to: "/doctor/records", icon: Users },
     { title: "Prescriptions", to: "/doctor/prescriptions", icon: Pill },
     { title: "Lab Orders", to: "/doctor/labs", icon: FlaskConical },
-    { title: "Follow-ups", to: "/doctor/followups", icon: CalendarCheck },
+    { title: "Follow-up Management", to: "/doctor/followups", icon: CalendarCheck },
     { title: "My Profile", to: "/doctor/profile", icon: UserCircle },
     { title: "Billing", to: "/doctor/billing", icon: Receipt },
     { title: "My Statistics", to: "/doctor/reports", icon: TrendingUp },
+    { title: "Care Passport Scanner", to: "/doctor/scanner", icon: ScanLine, group: "Care network" },
+    { title: "Referral Management", to: "/doctor/referrals", icon: Handshake, group: "Care network" },
+    { title: "Specialist Network", to: "/doctor/network", icon: Network, group: "Care network" },
+    { title: "CareLoop", to: "/doctor/careloop", icon: Route, group: "Care network" },
     { title: "Notifications", to: "/doctor/notifications", icon: Bell },
   ],
   patient: [
@@ -82,6 +95,11 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
     { title: "Lab Reports", to: "/patient/labs", icon: FlaskConical },
     { title: "Medical History", to: "/patient/history", icon: History },
     { title: "Bills", to: "/patient/bills", icon: Receipt },
+    { title: "My Care Passport", to: "/patient/passport", icon: QrCode, group: "Care network" },
+    { title: "My Referrals", to: "/patient/referrals", icon: Handshake, group: "Care network" },
+    { title: "My CareLoop", to: "/patient/careloop", icon: Route, group: "Care network" },
+    { title: "Medicine Finder", to: "/patient/medicines", icon: Pill, group: "Care network" },
+    { title: "Privacy & Permissions", to: "/patient/privacy", icon: ShieldCheck, group: "Care network" },
     { title: "Notifications", to: "/patient/notifications", icon: Bell },
     { title: "Profile", to: "/patient/profile", icon: UserCircle },
   ],
@@ -92,7 +110,10 @@ export const hospitalNav: Record<Role, HNavItem[]> = {
   ],
   pharmacist: [
     { title: "Dashboard", to: "/pharmacist", icon: LayoutDashboard },
-    { title: "Pharmacy", to: "/pharmacist/pharmacy", icon: Pill },
+    { title: "Medicine Inventory", to: "/pharmacist/pharmacy", icon: Pill },
+    { title: "Medicine Availability", to: "/pharmacist/availability", icon: Pill, group: "Care network" },
+    { title: "Patient Requests", to: "/pharmacist/requests", icon: Inbox, group: "Care network" },
+    { title: "Stock Updates", to: "/pharmacist/stock-updates", icon: ClipboardList, group: "Care network" },
     { title: "Notifications", to: "/pharmacist/notifications", icon: Bell },
   ],
 };
