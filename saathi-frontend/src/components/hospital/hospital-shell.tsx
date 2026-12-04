@@ -12,6 +12,7 @@ import { NotificationBell } from "@/components/hospital/notification-ui";
 import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { AccessibilityToggle } from "@/components/network/access";
+import { DemoGuideButton } from "@/components/network/demo-guide";
 import { useT } from "@/lib/i18n";
 import { ROLES, hospitalNav, roleHome } from "@/lib/hospital-nav";
 import { receptionistCan } from "@/services/hospital/permissions";
@@ -37,7 +38,7 @@ function NavList({ role }: { role: Role }) {
         const active = item.to === roleHome(role) ? pathname === item.to : pathname.startsWith(item.to);
         return (
           <SidebarMenuItem key={item.to}>
-            <SidebarMenuButton asChild isActive={active} tooltip={t(item.title)} className="h-9 text-[13px] font-semibold data-[active=true]:border-2 data-[active=true]:border-white/90 data-[active=true]:font-bold data-[active=true]:shadow-[3px_3px_0_0_var(--pink)]">
+            <SidebarMenuButton asChild isActive={active} tooltip={t(item.title)} className="h-9 rounded-lg text-[13px] font-medium transition-colors data-[active=true]:bg-sidebar-primary data-[active=true]:font-semibold data-[active=true]:text-white">
               <Link to={item.to as never} onClick={() => setOpenMobile(false)}>
                 <item.icon className="size-4" />
                 <span>{t(item.title)}</span>
@@ -131,13 +132,13 @@ export function HospitalShell({ children }: { children: ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar collapsible="icon" className="border-r-2 border-edge">
-        <SidebarHeader className="h-16 justify-center border-b-2 border-white/15 px-3">
+      <Sidebar collapsible="icon" className="border-r border-sidebar-border">
+        <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3">
           <Link to={roleHome(session.role) as never}><SaathiLogo onDark /></Link>
         </SidebarHeader>
-        <SidebarContent className="px-1 pt-2">
+        <SidebarContent className="px-2 pt-3">
           <SidebarGroup>
-            <SidebarGroupLabel className="mx-1 mb-1 w-fit rounded-md bg-pink px-2 text-xs font-extrabold text-night">
+            <SidebarGroupLabel className="mx-1 mb-1.5 w-fit rounded-md bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-sidebar-foreground uppercase">
               {t(ROLES.find((r) => r.role === session.role)?.label ?? "")}
             </SidebarGroupLabel>
             <SidebarGroupContent><NavList role={session.role} /></SidebarGroupContent>
@@ -145,10 +146,13 @@ export function HospitalShell({ children }: { children: ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
-        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 border-b-2 border-edge bg-background px-3 py-2 sm:px-4">
-          <SidebarTrigger />
-          <RoleSwitcher role={session.role} userId={session.userId} />
-          <div className="ml-auto flex items-center gap-2">
+        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur-sm sm:px-5">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger />
+            <RoleSwitcher role={session.role} userId={session.userId} />
+          </div>
+          <div className="flex items-center gap-1.5">
+            <DemoGuideButton />
             <AccessibilityToggle />
             <LangToggle />
             <NotificationBell />

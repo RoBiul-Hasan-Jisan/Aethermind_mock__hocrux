@@ -23,7 +23,7 @@ export function ImpactDashboardPage() {
   const t = useT();
   const s = useHospital((x) => x);
   const [range, setRange] = useState("90");
-  const since = subDays(new Date(), Number(range)).toISOString();
+  const since = useMemo(() => subDays(new Date(), Number(range)).toISOString(), [range]);
   const refs = useMemo(() => s.referrals.filter((r) => r.createdAt >= since), [s.referrals, since]);
   const done = refs.filter((r) => r.status === "completed").length;
   const decided = s.appointments.filter((a) => ["completed", "no-show"].includes(a.status));
@@ -52,14 +52,14 @@ export function ImpactDashboardPage() {
       <SampleNote>{t("Every number here comes from fictional sample records. None of it is a real healthcare outcome. Cards marked 'Not measured yet' need real clinic data after launch.")}</SampleNote>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t("Registered patients")} value={s.patients.length} icon={Users} hint={t("sample")} />
-        <StatCard label={t("Participating clinics")} value={s.clinics.length} icon={Building2} hint={t("sample")} />
-        <StatCard label={t("Connected pharmacies")} value={s.pharmacies.length} icon={PillIcon} hint={t("sample")} />
-        <StatCard label={t("Completed referrals")} value={done} icon={Handshake} hint={`${t("in range")} · ${refs.length} ${t("total")}`} />
-        <StatCard label={t("Referral completion rate")} value={pct(done, refs.length)} icon={Check} />
-        <StatCard label={t("Pending referrals")} value={pendingRefs} icon={Activity} />
-        <StatCard label={t("Appointment attendance")} value={pct(attended, decided.length)} icon={CalendarCheck} hint={`${attended}/${decided.length}`} />
-        <StatCard label={t("Follow-up completion")} value={pct(fuDone, fuTasks.length)} icon={Repeat} hint={`${fuDone}/${fuTasks.length}`} />
+        <StatCard label={t("Registered patients")} value={s.patients.length} icon={Users} hint={t("sample")} tone="sun" />
+        <StatCard label={t("Participating clinics")} value={s.clinics.length} icon={Building2} hint={t("sample")} tone="jade" />
+        <StatCard label={t("Connected pharmacies")} value={s.pharmacies.length} icon={PillIcon} hint={t("sample")} tone="pink" />
+        <StatCard label={t("Completed referrals")} value={done} icon={Handshake} hint={`${t("in range")} · ${refs.length} ${t("total")}`} tone="jade" />
+        <StatCard label={t("Referral completion rate")} value={pct(done, refs.length)} icon={Check} tone="blue" />
+        <StatCard label={t("Pending referrals")} value={pendingRefs} icon={Activity} tone="flame" />
+        <StatCard label={t("Appointment attendance")} value={pct(attended, decided.length)} icon={CalendarCheck} hint={`${attended}/${decided.length}`} tone="sun" />
+        <StatCard label={t("Follow-up completion")} value={pct(fuDone, fuTasks.length)} icon={Repeat} hint={`${fuDone}/${fuTasks.length}`} tone="jade" />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

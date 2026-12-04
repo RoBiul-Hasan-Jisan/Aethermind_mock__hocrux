@@ -44,9 +44,9 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("brut-card rounded-xl border bg-card", className)}>
+    <section className={cn("brut-card rounded-2xl border bg-card", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-edge px-5 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-5 py-3.5">
           <div>
             {title && <h2 className="text-base font-bold text-foreground">{title}</h2>}
             {description && <p className="text-xs text-muted-foreground">{description}</p>}
@@ -59,28 +59,38 @@ export function Panel({
   );
 }
 
+const TONES = {
+  sun: "bg-warning-soft text-warning",
+  pink: "bg-danger-soft text-danger",
+  jade: "bg-teal-soft text-teal-soft-foreground",
+  flame: "bg-warning-soft text-warning",
+  blue: "bg-info-soft text-info",
+} as const;
+
 export function StatCard({
   label,
   value,
   icon: Icon,
   change,
   hint,
+  tone = "jade",
 }: {
   label: string;
   value: ReactNode;
   icon: LucideIcon;
   change?: number;
   hint?: string;
+  tone?: keyof typeof TONES;
 }) {
   return (
-    <div className="brut-card rounded-xl border bg-card p-4">
+    <div className="brut-card rounded-2xl border bg-card p-5 transition-shadow hover:shadow-pop">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-muted-foreground">{label}</span>
-        <span className="sticker grid size-8 place-items-center rounded-lg bg-sun text-night">
-          <Icon className="size-3.5" />
+        <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{label}</span>
+        <span className={cn("grid size-9 place-items-center rounded-xl", TONES[tone])}>
+          <Icon className="size-4" />
         </span>
       </div>
-      <div className="mt-3 text-4xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">{value}</div>
+      <div className="mt-3 text-3xl leading-none font-bold tracking-tight text-foreground tabular-nums">{value}</div>
       <div className="mt-1 flex items-center gap-1.5 text-xs">
         {change !== undefined && (
           <span className={cn("font-medium", change >= 0 ? "text-success" : "text-danger")}>

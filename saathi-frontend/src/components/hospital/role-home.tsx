@@ -1,8 +1,9 @@
 import { useMemo, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { AlertTriangle, CalendarCheck, CircleDollarSign, ClipboardList, Clock, FlaskConical, Inbox, Pill, Stethoscope, Users } from "lucide-react";
+import { AlertTriangle, BarChart3, CalendarCheck, CircleDollarSign, ClipboardList, Clock, FlaskConical, Handshake, Inbox, Network, Pill, Route, ScanLine, Stethoscope, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, PageContainer, PageHeader, Panel, StatCard } from "@/components/common/page";
+import { useT } from "@/lib/i18n";
 import { ApptBadge, StaffActions, run, serialLabel, useNames } from "./appt-ui";
 import { formatBDT, formatTime12 } from "@/lib/format";
 import { followUpBooking } from "@/lib/hospital-followups";
@@ -44,31 +45,39 @@ function ApptList({ items, actions, empty = "Nothing here." }: { items: HAppoint
 
 /* ------------------------------------------------------------------ admin */
 export function AdminHome() {
+  const t = useT();
   const s = useHospital((x) => x);
   const today = todayYmd();
   const low = s.medicines.filter((m) => m.active && m.stock <= m.lowStockAt);
   const live = s.invoices.filter((i) => i.status !== "void");
-  const outstanding = live.reduce((t, i) => t + invoiceBalance(i), 0);
+  const outstanding = live.reduce((sum, i) => sum + invoiceBalance(i), 0);
   const todays = s.appointments.filter((a) => a.date === today && !INACTIVE.includes(a.status));
+  const openRefs = s.referrals.filter((r) => ["sent", "accepted", "scheduled"].includes(r.status)).length;
   return (
     <PageContainer>
-      <PageHeader title="Admin dashboard" subtitle="Everything below reads the same shared data as the other roles." />
+      <PageHeader title={t("Admin dashboard")} subtitle={t("Network overview and clinic operations from the shared store.")} />
+      <div className="flex flex-wrap gap-2">
+        <Button asChild size="sm" variant="outline" className="gap-1.5 border-2 border-edge bg-jade/25 font-bold"><Link to={to("/admin/impact")}><BarChart3 className="size-3.5" /> {t("Healthcare Impact")}</Link></Button>
+        <Button asChild size="sm" variant="outline" className="gap-1.5 border-2 border-edge font-bold"><Link to={to("/admin/network")}><Network className="size-3.5" /> {t("Clinic Network")}</Link></Button>
+        <Button asChild size="sm" variant="outline" className="gap-1.5 border-2 border-edge font-bold"><Link to={to("/admin/referral-analytics")}><Handshake className="size-3.5" /> {t("Referral Analytics")}</Link></Button>
+        <Button asChild size="sm" variant="outline" className="gap-1.5 border-2 border-edge font-bold"><Link to={to("/admin/careloop")}><Route className="size-3.5" /> {t("CareLoop Management")}</Link></Button>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Doctors" value={s.doctors.filter((d) => d.active).length} icon={Stethoscope} />
-        <StatCard label="Patients" value={s.patients.length} icon={Users} />
-        <StatCard label="Today's appointments" value={todays.length} icon={CalendarCheck} />
-        <StatCard label="Pending requests" value={s.appointments.filter((a) => a.status === "pending").length} icon={Clock} />
-        <StatCard label="Outstanding balance" value={formatBDT(outstanding)} icon={CircleDollarSign} />
-        <StatCard label="Lab orders open" value={s.labOrders.filter((o) => o.status !== "delivered").length} icon={FlaskConical} />
-        <StatCard label="Low-stock medicines" value={low.length} icon={Pill} />
-        <StatCard label="Unpaid invoices" value={live.filter((i) => invoiceBalance(i) > 0).length} icon={ClipboardList} />
+        <StatCard label={t("Participating clinics")} value={s.clinics.length} icon={Network} tone="jade" />
+        <StatCard label={t("Active referrals")} value={openRefs} icon={Handshake} tone="pink" />
+        <StatCard label={t("Today's appointments")} value={todays.length} icon={CalendarCheck} tone="sun" />
+        <StatCard label={t("Pending requests")} value={s.appointments.filter((a) => a.status === "pending").length} icon={Clock} tone="flame" />
+        <StatCard label={t("Doctors")} value={s.doctors.filter((d) => d.active).length} icon={Stethoscope} tone="sun" />
+        <StatCard label={t("Patients")} value={s.patients.length} icon={Users} tone="jade" />
+        <StatCard label={t("Low-stock medicines")} value={low.length} icon={Pill} tone="flame" />
+        <StatCard label={t("Outstanding balance")} value={formatBDT(outstanding)} icon={CircleDollarSign} tone="blue" />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="Today's appointments" actions={<More href="/admin/calendar">Open calendar</More>}>
-          <ApptList items={todays.sort((a, b) => a.time.localeCompare(b.time)).slice(0, 8)} empty="No appointments today." />
+        <Panel title={t("Today's appointments")} actions={<More href="/admin/calendar">{t("Open calendar")}</More>}>
+          <ApptList items={todays.sort((a, b) => a.time.localeCompare(b.time)).slice(0, 8)} empty={t("No appointments today.")} />
         </Panel>
-        <Panel title="Recent activity" actions={<More href="/admin/activity">View all</More>}>
-          {s.activity.length === 0 ? <p className="text-sm text-muted-foreground">No changes yet.</p> : (
+        <Panel title={t("Recent activity")} actions={<More href="/admin/activity">{t("View all")}</More>}>
+          {s.activity.length === 0 ? <p className="text-sm text-muted-foreground">{t("No changes yet.")}</p> : (
             <ul className="space-y-2 text-sm">
               {s.activity.slice(0, 7).map((e) => <li key={e.id}><span className="font-medium">{e.actor}</span> {e.action} {e.entity.toLowerCase()} · {e.detail}</li>)}
             </ul>
@@ -154,6 +163,7 @@ export function ReceptionHome() {
 
 /* ------------------------------------------------------------------ doctor */
 export function DoctorHome() {
+  const t = useT();
   const session = useSession();
   const navigate = useNavigate();
   const me = session?.userId ?? "";
@@ -177,13 +187,19 @@ export function DoctorHome() {
   const open = (id: string) => navigate({ to: `/doctor/consult/${id}` as never });
   return (
     <PageContainer>
-      <PageHeader title="Doctor dashboard" subtitle={`${fmtDate(today)} · your day at a glance.`}
-        actions={<Button disabled={!q.next} onClick={() => run(() => { const c = appointmentService.callNext(me, today); open(c.id); }, "Next patient called")}>Call next patient</Button>} />
+      <PageHeader title={t("Doctor dashboard")} subtitle={`${fmtDate(today)} · ${t("your day at a glance.")}`}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" className="gap-1.5 border-2 border-edge font-bold"><Link to={to("/doctor/scanner")}><ScanLine className="size-4" /> {t("Scan passport")}</Link></Button>
+            <Button asChild variant="outline" className="gap-1.5 border-2 border-edge font-bold"><Link to={to("/doctor/referrals")}><Handshake className="size-4" /> {t("Referrals")}</Link></Button>
+            <Button disabled={!q.next} onClick={() => run(() => { const c = appointmentService.callNext(me, today); open(c.id); }, t("Next patient called"))}>{t("Call next patient")}</Button>
+          </div>
+        } />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Today's patients" value={todays.length} icon={CalendarCheck} />
-        <StatCard label="Waiting now" value={q.waiting.length} icon={Clock} />
-        <StatCard label="Completed today" value={q.completed.length} icon={Stethoscope} />
-        <StatCard label="Reports to review" value={toReview.length} icon={FlaskConical} />
+        <StatCard label={t("Today's patients")} value={todays.length} icon={CalendarCheck} tone="sun" />
+        <StatCard label={t("Waiting now")} value={q.waiting.length} icon={Clock} tone="pink" />
+        <StatCard label={t("Completed today")} value={q.completed.length} icon={Stethoscope} tone="jade" />
+        <StatCard label={t("Reports to review")} value={toReview.length} icon={FlaskConical} tone="flame" />
       </div>
 
       {q.current && (

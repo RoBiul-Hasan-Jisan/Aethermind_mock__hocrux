@@ -21,23 +21,23 @@ export function PatientAuthCard() {
 
   const signIn = () => {
     const p = findPatientByPhone(phone);
-    if (!p) return toast.error("No patient account with that phone number. Create an account instead.");
-    toast.success(`Welcome back, ${p.name}`);
+    if (!p) return toast.error(t("No patient account with that phone number. Create an account instead."));
+    toast.success(`${t("Welcome back")}, ${p.name}`);
     enter(p.id);
   };
   const signUp = () => {
     try {
       const p = selfRegisterPatient({ name: v.name, phone, age: Number(v.age) || 0, gender: v.gender as "Male" | "Female" | "Other", bloodGroup: v.bloodGroup, email: v.email });
-      toast.success(`Account created · your patient ID is ${p.id}`);
+      toast.success(`${t("Account created")} · ${t("your patient ID is")} ${p.id}`);
       enter(p.id);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not create the account");
+      toast.error(e instanceof Error ? e.message : t("Could not create the account"));
     }
   };
 
   return (
-    <div className="brut-card rounded-xl bg-card p-4">
-      <div className="mb-3 flex gap-1 rounded-lg border-2 border-edge bg-muted p-1 text-sm">
+    <div className="rounded-2xl border-2 border-edge bg-muted/25 p-4 sm:p-5">
+      <div className="mb-4 flex gap-1 rounded-xl border-2 border-edge bg-background p-1 text-sm">
         {(["signin", "signup"] as const).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)}
             className={`flex-1 rounded-md px-3 py-1.5 font-bold transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
@@ -68,8 +68,19 @@ export function PatientAuthCard() {
             </div>
           </>
         )}
-        <Button onClick={mode === "signin" ? signIn : signUp}>{mode === "signin" ? t("Sign in") : t("Create my account")}</Button>
-        {mode === "signin" && <p className="text-xs text-muted-foreground">{t("Demo patient:")} <button type="button" className="font-mono underline" onClick={() => setPhone("+880 1800-000011")}>+880 1800-000011</button></p>}
+        <Button className="h-10 font-bold" onClick={mode === "signin" ? signIn : signUp}>{mode === "signin" ? t("Sign in") : t("Create my account")}</Button>
+        {mode === "signin" && (
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <span>{t("Demo patient:")}</span>
+            <button
+              type="button"
+              className="rounded-md border border-edge/40 bg-background px-2 py-0.5 font-mono font-semibold text-foreground transition-colors hover:bg-sun hover:text-night"
+              onClick={() => setPhone("+880 1800-000011")}
+            >
+              +880 1800-000011
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

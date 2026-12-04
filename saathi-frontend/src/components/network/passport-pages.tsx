@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
-import { Copy, Droplet, Lock, QrCode, ScanLine, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Copy, Droplet, FileScan, Lock, Printer, QrCode, ScanLine, ShieldAlert, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, PageContainer, PageHeader, Panel } from "@/components/common/page";
@@ -28,15 +29,55 @@ export function CarePassportPage() {
   const pid = usePatientSession();
   const p = usePatient(pid);
   const s = useHospital((x) => x);
+  const [ocrOpen, setOcrOpen] = useState(false);
   const events = useMemo(() => buildPassportTimeline(s, pid), [s, pid]);
   if (!p) return <PageContainer><EmptyState icon={QrCode} title={t("No patient selected")} /></PageContainer>;
   const code = passportId(p.id);
   const qrOn = emergencyQrOn(s, p.id);
   const conditions = p.currentMedications || "None recorded";
+  const activeCount = s.consents.filter((c) => c.patientId === p.id && consentState(c) === "active").length;
   return (
     <PageContainer>
-      <PageHeader title={t("My Care Passport")} subtitle={t("One health identity that follows you to any connected clinic. You decide who sees what.")} demo={false} />
+      <PageHeader
+        title={t("My Care Passport")}
+        subtitle={t("One health identity that follows you to any connected clinic. You decide who sees what.")}
+        demo={false}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" className="gap-1.5 border-2 border-edge font-bold" onClick={() => setOcrOpen(true)}>
+              <FileScan className="size-4" aria-hidden /> {t("Paper Rx OCR (Preview)")}
+            </Button>
+            <Button variant="outline" size="sm" className="gap-1.5 border-2 border-edge font-bold" onClick={() => window.print()}>
+              <Printer className="size-4" aria-hidden /> {t("Print card")}
+            </Button>
+          </div>
+        }
+      />
       <SampleNote />
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-xl border-2 border-edge bg-card px-4 py-2.5">
+          <span className="grid size-8 place-items-center rounded-lg border-2 border-edge bg-pink text-night"><Droplet className="size-4" aria-hidden /></span>
+          <div>
+            <div className="text-[11px] font-bold text-muted-foreground uppercase">{t("Blood group")}</div>
+            <div className="text-sm font-extrabold">{p.bloodGroup || "—"}</div>
+          </div>
+        </div>
+        <div className={`flex items-center gap-3 rounded-xl border-2 border-edge px-4 py-2.5 ${p.allergies ? "bg-danger-soft" : "bg-card"}`}>
+          <span className="grid size-8 place-items-center rounded-lg border-2 border-edge bg-sun text-night"><ShieldAlert className="size-4" aria-hidden /></span>
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-muted-foreground uppercase">{t("Allergies")}</div>
+            <div className="truncate text-sm font-extrabold">{p.allergies || t("None recorded")}</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-xl border-2 border-edge bg-card px-4 py-2.5">
+          <span className="grid size-8 place-items-center rounded-lg border-2 border-edge bg-jade text-night"><ShieldCheck className="size-4" aria-hidden /></span>
+          <div>
+            <div className="text-[11px] font-bold text-muted-foreground uppercase">{t("Active permissions")}</div>
+            <div className="text-sm font-extrabold">{activeCount} {t("clinic(s)")}</div>
+          </div>
+        </div>
+      </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
         <div className="space-y-4">
           <section className="overflow-hidden rounded-2xl border bg-card shadow-card" aria-label="Care Passport card">
@@ -81,6 +122,53 @@ export function CarePassportPage() {
           <PassportTimeline events={events} />
         </Panel>
       </div>
+
+      <Dialog open={ocrOpen} onOpenChange={setOcrOpen}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>{t("Paper Rx OCR (Preview)")}</DialogTitle>
+            <DialogDescription>
+              {t("Preview how Bangla + English prescription digitization will work in Round 3 (static mockup only — no AI API called).")}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border-2 border-edge bg-muted/40 p-4 text-xs">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-bold uppercase tracking-wide text-muted-foreground">Sample Paper Rx</span>
+                <Pill tone="warning">Static Mockup</Pill>
+              </div>
+              <div className="space-y-1.5 rounded-lg border bg-card p-3 font-mono text-[11px] leading-relaxed">
+                <div className="font-bold">Chattogram Community Clinic</div>
+                <div>রোগী: {p.name} ({p.age}y)</div>
+                <div className="border-t pt-1.5">Rx:</div>
+                <div>1. Tab. Napa 500mg — ১+০+১ (৫ দিন)</div>
+                <div>2. Cap. Seclo 20mg — ১+০+০ (খাবার আগে, ১৪ দিন)</div>
+                <div className="border-t pt-1.5">Adv: CBC, RBS · Follow-up 14 days</div>
+              </div>
+            </div>
+            <div className="rounded-xl border-2 border-edge bg-card p-4 text-xs">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-bold uppercase tracking-wide text-muted-foreground">{t("Simulated extraction output")}</span>
+                <Pill tone="info">Round 3 Plan</Pill>
+              </div>
+              <dl className="space-y-2">
+                <div>
+                  <dt className="text-muted-foreground">Medicines parsed</dt>
+                  <dd className="font-medium">Napa 500mg (1-0-1 × 5d), Seclo 20mg (1-0-0 before meal × 14d)</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Lab tests suggested</dt>
+                  <dd className="font-medium">CBC, Random Blood Sugar (RBS)</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">CareLoop follow-up</dt>
+                  <dd className="font-medium">Auto-scheduled in 14 days</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </PageContainer>
   );
 }
@@ -94,7 +182,8 @@ export function PrivacyPage() {
   const consents = allConsents.filter((c) => c.patientId === pid);
   const log = allLog.filter((a) => a.patientId === pid);
   const clinics = useHospital((s) => s.clinics);
-  const [days, setDays] = useState("30");
+  const [daysById, setDaysById] = useState<Record<string, string>>({});
+  const getDays = (id: string) => daysById[id] ?? "30";
   const waiting = consents.filter((c) => c.status === "requested");
   const active = consents.filter((c) => consentState(c) === "active");
   const past = consents.filter((c) => !["requested", "active"].includes(consentState(c)));
@@ -116,7 +205,7 @@ export function PrivacyPage() {
                     <div className="mt-1 text-sm">{t("Wants to see")}: <b>{scopes(c)}</b></div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Select value={days} onValueChange={setDays}>
+                    <Select value={getDays(c.id)} onValueChange={(v) => setDaysById((prev) => ({ ...prev, [c.id]: v }))}>
                       <SelectTrigger className="h-10 w-[150px]" aria-label={t("Allow for")}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="7">{t("Allow for 7 days")}</SelectItem>
@@ -124,7 +213,7 @@ export function PrivacyPage() {
                         <SelectItem value="90">{t("Allow for 90 days")}</SelectItem>
                       </SelectContent>
                     </Select>
-                    <Button className="h-10" onClick={() => run(() => respondConsent(c.id, true, Number(days)), t("Permission given"))}>{t("Allow")}</Button>
+                    <Button className="h-10" onClick={() => run(() => respondConsent(c.id, true, Number(getDays(c.id))), t("Permission given"))}>{t("Allow")}</Button>
                     <Button variant="outline" className="h-10" onClick={() => run(() => respondConsent(c.id, false), t("Request declined"))}>{t("Decline")}</Button>
                   </div>
                 </div>
@@ -225,19 +314,37 @@ export function PassportScannerPage() {
       <PageHeader title={t("Care Passport Scanner")} subtitle={t("Scan a patient's QR code. You only see what the patient has allowed.")} demo={false} />
       <SampleNote>{t("Camera scanning is not part of the prototype. Type a passport ID or tap a patient at the desk to simulate a scan.")}</SampleNote>
       <Panel title={t("Scan")} description={clinic ? `${t("Scanning as")} ${clinic.name}` : undefined}>
-        <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); scan(code); }}>
-          <div className="grid gap-1.5">
-            <Label htmlFor="pp">{t("Passport ID")}</Label>
-            <Input id="pp" className="w-64 font-mono" placeholder="SCP-1001-XX" value={code} onChange={(e) => setCode(e.target.value)} />
+        <div className="grid gap-5 lg:grid-cols-[1fr_240px]">
+          <div>
+            <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); scan(code); }}>
+              <div className="grid gap-1.5">
+                <Label htmlFor="pp">{t("Passport ID")}</Label>
+                <Input id="pp" className="w-64 font-mono" placeholder="SCP-1001-XX" value={code} onChange={(e) => setCode(e.target.value)} />
+              </div>
+              <Button type="submit" className="gap-1.5"><ScanLine className="size-4" /> {t("Simulate scan")}</Button>
+            </form>
+            <div className="mt-4">
+              <div className="mb-1.5 text-xs text-muted-foreground">{t("Patients at the desk (sample)")}</div>
+              <div className="flex flex-wrap gap-2">
+                {patients.slice(0, 6).map((p) => (
+                  <Button key={p.id} variant={scanned === p.id ? "default" : "outline"} size="sm" onClick={() => scan(passportId(p.id))}>{p.name} · <span className="ml-1 font-mono text-[11px]">{passportId(p.id)}</span></Button>
+                ))}
+              </div>
+            </div>
           </div>
-          <Button type="submit" className="gap-1.5"><ScanLine className="size-4" /> {t("Simulate scan")}</Button>
-        </form>
-        <div className="mt-4">
-          <div className="mb-1.5 text-xs text-muted-foreground">{t("Patients at the desk (sample)")}</div>
-          <div className="flex flex-wrap gap-2">
-            {patients.slice(0, 6).map((p) => (
-              <Button key={p.id} variant="outline" size="sm" onClick={() => scan(passportId(p.id))}>{p.name} · <span className="ml-1 font-mono text-[11px]">{passportId(p.id)}</span></Button>
-            ))}
+          <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-edge bg-muted/30 p-4 text-center">
+            <div className="relative grid size-20 place-items-center rounded-xl border-2 border-edge bg-card">
+              <QrCode className="size-10 text-foreground" aria-hidden />
+            </div>
+            <div className="mt-2 text-xs font-bold">{patient ? patient.name : t("Ready to scan")}</div>
+            <div className="font-mono text-[11px] text-muted-foreground">{patient ? passportId(patient.id) : "SCP-XXXX-XX"}</div>
+            {patient && (
+              <div className="mt-1.5">
+                <Pill tone={allowed.length > 0 ? "success" : "warning"}>
+                  {allowed.length > 0 ? `${allowed.length} ${t("scope(s) unlocked")}` : t("Emergency card only")}
+                </Pill>
+              </div>
+            )}
           </div>
         </div>
       </Panel>

@@ -92,6 +92,7 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
   const s = useHospital((x) => x);
   const d = useMemo(() => careLoopData(s), [s]);
   const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"all" | "attention" | "upcoming">("all");
   const name = (id: string) => s.patients.find((p) => p.id === id)?.name ?? id;
   const attention = [...d.overdue, ...d.missedTasks.filter((m) => !d.overdue.includes(m))];
   return (
@@ -100,16 +101,25 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
         actions={<Button className="gap-1.5" onClick={() => setOpen(true)}><Plus className="size-4" /> {t("Schedule a reminder")}</Button>} />
       <SampleNote>{t("Reminders are shown in the app. SMS and calls are not part of the prototype.")}</SampleNote>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <StatCard label={t("Follow-ups due")} value={d.followUps.length} icon={CalendarClock} />
-        <StatCard label={t("Overdue")} value={d.overdue.length} icon={AlertTriangle} />
-        <StatCard label={t("Missed appointments")} value={d.noShows.length + d.missedTasks.length} icon={UserX} />
-        <StatCard label={t("Pending referrals")} value={d.pendingRefs.length} icon={Handshake} />
-        <StatCard label={t("Upcoming consultations")} value={d.upcoming.length + d.refAppts.length} icon={CalendarCheck} />
-        <StatCard label={t("Completed journeys")} value={d.doneRefs.length} icon={CheckCircle2} />
+        <StatCard label={t("Follow-ups due")} value={d.followUps.length} icon={CalendarClock} tone="sun" />
+        <StatCard label={t("Overdue")} value={d.overdue.length} icon={AlertTriangle} tone="flame" />
+        <StatCard label={t("Missed appointments")} value={d.noShows.length + d.missedTasks.length} icon={UserX} tone="flame" />
+        <StatCard label={t("Pending referrals")} value={d.pendingRefs.length} icon={Handshake} tone="pink" />
+        <StatCard label={t("Upcoming consultations")} value={d.upcoming.length + d.refAppts.length} icon={CalendarCheck} tone="blue" />
+        <StatCard label={t("Completed journeys")} value={d.doneRefs.length} icon={CheckCircle2} tone="jade" />
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {(["all", "attention", "upcoming"] as const).map((k) => (
+          <Button key={k} size="sm" variant={view === k ? "default" : "outline"} className="border-2 border-edge font-bold" onClick={() => setView(k)}>
+            {k === "all" ? t("All items") : k === "attention" ? `${t("Needs attention")} (${attention.length})` : t("Upcoming")}
+          </Button>
+        ))}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Panel title={t("Needs attention")} description={t("Overdue and missed items, oldest first.")}>
+        {(view === "all" || view === "attention") && (
+        <Panel title={t("Needs attention")} description={t("Overdue and missed items, oldest first.")} className={view === "attention" ? "xl:col-span-2" : ""}>
           {attention.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing overdue.")}</p> : (
             <ul className="divide-y">
               {[...attention].sort((a, b) => a.due.localeCompare(b.due)).map((task) => (
@@ -122,7 +132,9 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
             </ul>
           )}
         </Panel>
+        )}
 
+        {(view === "all" || view === "upcoming") && (
         <Panel title={t("Follow-ups due")}>
           {d.followUps.length === 0 ? <p className="text-sm text-muted-foreground">{t("No follow-ups scheduled.")}</p> : (
             <ul className="divide-y">{[...d.followUps].sort((a, b) => a.due.localeCompare(b.due)).map((task) => (
@@ -131,7 +143,9 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
                 <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => run(() => setCareTaskStatus(task.id, "missed"), t("Marked missed"))}>{t("Missed")}</Button></>} />))}</ul>
           )}
         </Panel>
+        )}
 
+        {view === "all" && (
         <Panel title={t("Pending referrals")}>
           {d.pendingRefs.length === 0 ? <p className="text-sm text-muted-foreground">{t("No open referrals.")}</p> : (
             <ul className="divide-y text-sm">{d.pendingRefs.map((r) => (
@@ -140,7 +154,9 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
                 <ReferralPill status={r.status} /></li>))}</ul>
           )}
         </Panel>
+        )}
 
+        {view === "all" && (
         <Panel title={t("Pending laboratory reports")}>
           {d.pendingLabs.length === 0 ? <p className="text-sm text-muted-foreground">{t("No reports pending.")}</p> : (
             <ul className="divide-y text-sm">{d.pendingLabs.slice(0, 8).map((o) => (
@@ -149,13 +165,16 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><FlaskConical className="size-3" /> {o.status}</span></li>))}</ul>
           )}
         </Panel>
+        )}
 
+        {view === "all" && (
         <Panel title={t("Completed care journeys")} className="xl:col-span-2">
           {d.doneRefs.length === 0 ? <p className="text-sm text-muted-foreground">{t("None completed yet.")}</p> : (
             <ul className="grid gap-2 sm:grid-cols-2 text-sm">{d.doneRefs.map((r) => (
               <li key={r.id} className="rounded-lg border bg-muted/30 p-3"><div className="font-medium">{name(r.patientId)}</div><div className="text-xs text-muted-foreground">{r.toSpecialty} · {t("summary returned to")} {clinicName(s.clinics, r.fromClinicId)}</div></li>))}</ul>
           )}
         </Panel>
+        )}
       </div>
       <ScheduleCareDialog open={open} onOpenChange={setOpen} />
       {audience === "reception" && <p className="text-xs text-muted-foreground">{t("Reception sees reminders and statuses only, never clinical notes.")}</p>}
