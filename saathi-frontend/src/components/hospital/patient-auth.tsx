@@ -7,9 +7,11 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { findPatientByPhone, selfRegisterPatient } from "@/services/hospital/accounts";
 import { setSession } from "@/services/hospital/store";
+import { useT } from "@/lib/i18n";
 
 /** Patients sign in with their phone number or create their own account. (Demo only: there is no password.) */
 export function PatientAuthCard() {
+  const t = useT();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [phone, setPhone] = useState("");
@@ -34,40 +36,40 @@ export function PatientAuthCard() {
   };
 
   return (
-    <div className="rounded-xl border bg-card/60 backdrop-blur-xl p-4 shadow-card">
-      <div className="mb-3 flex gap-1 rounded-lg bg-muted p-1 text-sm">
+    <div className="brut-card rounded-xl bg-card p-4">
+      <div className="mb-3 flex gap-1 rounded-lg border-2 border-edge bg-muted p-1 text-sm">
         {(["signin", "signup"] as const).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)}
-            className={`flex-1 rounded-md px-3 py-1.5 font-medium transition-colors ${mode === m ? "bg-background shadow-sm" : "text-muted-foreground"}`}>
-            {m === "signin" ? "Patient sign in" : "Create account"}
+            className={`flex-1 rounded-md px-3 py-1.5 font-bold transition-colors ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>
+            {m === "signin" ? t("Patient sign in") : t("Create account")}
           </button>
         ))}
       </div>
       <div className="grid gap-3">
         <div className="grid gap-1.5">
-          <Label className="text-xs">Phone number</Label>
+          <Label className="text-xs">{t("Phone number")}</Label>
           <Input inputMode="tel" placeholder="+880 1XXX-XXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </div>
         {mode === "signup" && (
           <>
-            <div className="grid gap-1.5"><Label className="text-xs">Full name</Label><Input value={v.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="grid gap-1.5"><Label className="text-xs">{t("Full name")}</Label><Input value={v.name} onChange={(e) => set("name", e.target.value)} /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-1.5"><Label className="text-xs">Age</Label><Input type="number" value={v.age} onChange={(e) => set("age", e.target.value)} /></div>
-              <div className="grid gap-1.5"><Label className="text-xs">Gender</Label>
+              <div className="grid gap-1.5"><Label className="text-xs">{t("Age")}</Label><Input type="number" value={v.age} onChange={(e) => set("age", e.target.value)} /></div>
+              <div className="grid gap-1.5"><Label className="text-xs">{t("Gender")}</Label>
                 <Select value={v.gender} onValueChange={(g) => set("gender", g)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent>{["Male", "Female", "Other"].map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
+                  <SelectContent>{["Male", "Female", "Other"].map((g) => <SelectItem key={g} value={g}>{t(g)}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="grid gap-1.5"><Label className="text-xs">Blood group</Label><Input placeholder="B+" value={v.bloodGroup} onChange={(e) => set("bloodGroup", e.target.value)} /></div>
-              <div className="grid gap-1.5"><Label className="text-xs">Email (optional)</Label><Input value={v.email} onChange={(e) => set("email", e.target.value)} /></div>
+              <div className="grid gap-1.5"><Label className="text-xs">{t("Blood group")}</Label><Input placeholder="B+" value={v.bloodGroup} onChange={(e) => set("bloodGroup", e.target.value)} /></div>
+              <div className="grid gap-1.5"><Label className="text-xs">{t("Email (optional)")}</Label><Input value={v.email} onChange={(e) => set("email", e.target.value)} /></div>
             </div>
           </>
         )}
-        <Button onClick={mode === "signin" ? signIn : signUp}>{mode === "signin" ? "Sign in" : "Create my account"}</Button>
-        {mode === "signin" && <p className="text-xs text-muted-foreground">Demo patient: <button type="button" className="font-mono underline" onClick={() => setPhone("+880 1800-000011")}>+880 1800-000011</button></p>}
+        <Button onClick={mode === "signin" ? signIn : signUp}>{mode === "signin" ? t("Sign in") : t("Create my account")}</Button>
+        {mode === "signin" && <p className="text-xs text-muted-foreground">{t("Demo patient:")} <button type="button" className="font-mono underline" onClick={() => setPhone("+880 1800-000011")}>+880 1800-000011</button></p>}
       </div>
     </div>
   );

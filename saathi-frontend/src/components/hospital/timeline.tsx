@@ -12,7 +12,7 @@ export function Timeline({ events, empty = "No history yet." }: { events: Timeli
         const Icon = ICON[e.kind];
         return (
           <li key={e.id} className="relative">
-            <span className="absolute -left-[37px] grid size-7 place-items-center rounded-full border bg-card/60 backdrop-blur-xl text-teal"><Icon className="size-3.5" /></span>
+            <span className="absolute -left-[37px] grid size-7 place-items-center rounded-full border bg-card text-teal"><Icon className="size-3.5" /></span>
             <div className="text-xs text-muted-foreground">{format(new Date(e.at), "dd MMM yyyy")}</div>
             <div className="text-sm font-medium">{e.title}</div>
             <div className="text-xs text-muted-foreground">{e.detail}</div>

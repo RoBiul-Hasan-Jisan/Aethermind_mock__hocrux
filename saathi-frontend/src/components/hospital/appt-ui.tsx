@@ -316,7 +316,7 @@ export function AppointmentTable({
   const n = useNames();
   const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date) || (a.serial ?? 999) - (b.serial ?? 999));
   return (
-    <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
       <Table>
         <TableHeader>
           <TableRow>

@@ -36,7 +36,7 @@ export function PatientRecordsPage() {
     <PageContainer>
       <PageHeader title="Patient records" subtitle="Patients assigned to you. Open one to see the full medical timeline." />
       <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search ID, name or phone…" className="max-w-md" />
-      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
         <Table>
           <TableHeader><TableRow><TableHead>ID</TableHead><TableHead>Name</TableHead><TableHead>Age / Sex</TableHead><TableHead>Allergies</TableHead><TableHead className="text-right"> </TableHead></TableRow></TableHeader>
           <TableBody>
@@ -132,7 +132,7 @@ export function DoctorPrescriptionsPage() {
   return (
     <PageContainer>
       <PageHeader title="Prescriptions" subtitle="Drafts are only visible to you. Finalized prescriptions are visible to the patient." />
-      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
         <Table>
           <TableHeader><TableRow><TableHead>ID</TableHead><TableHead>Patient</TableHead><TableHead>Date</TableHead><TableHead>Medicines</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
           <TableBody>
@@ -173,7 +173,7 @@ export function DoctorLabOrdersPage() {
   const toReview = mine.filter((o) => resultVisible(o.status) && !o.doctorComment);
 
   const table = (rows: typeof mine) => (
-    <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
       <Table>
         <TableHeader><TableRow><TableHead>Order</TableHead><TableHead>Patient</TableHead><TableHead>Test</TableHead><TableHead>Priority</TableHead><TableHead>Status</TableHead><TableHead>Result / comment</TableHead></TableRow></TableHeader>
         <TableBody>
@@ -229,7 +229,7 @@ export function FollowUpsPage() {
   return (
     <PageContainer>
       <PageHeader title="Follow-ups" subtitle="Patients you asked to return. Book the follow-up for them or let them book it themselves." />
-      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
         <Table>
           <TableHeader><TableRow><TableHead>Patient</TableHead><TableHead>Diagnosis</TableHead><TableHead>Follow-up date</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Action</TableHead></TableRow></TableHeader>
           <TableBody>
@@ -266,7 +266,7 @@ export function ClinicalRecordsPage() {
   const labOrders = useHospital((s) => s.labOrders);
   const tests = useHospital((s) => s.labTests);
   const wrap = (head: string[], rows: ReactNode[][]) => (
-    <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
       <Table>
         <TableHeader><TableRow>{head.map((h) => <TableHead key={h}>{h}</TableHead>)}</TableRow></TableHeader>
         <TableBody>

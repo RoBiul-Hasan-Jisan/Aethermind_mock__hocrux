@@ -99,7 +99,7 @@ export function BillingPage({ role }: { role: "admin" | "reception" | "doctor" }
   const collected = live.reduce((t, i) => t + i.paid, 0);
 
   const table = (rows: Invoice[]) => (
-    <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
       <Table>
         <TableHeader><TableRow><TableHead>Invoice</TableHead><TableHead>Patient</TableHead><TableHead>Total</TableHead><TableHead>Paid</TableHead><TableHead>Balance</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
         <TableBody>
