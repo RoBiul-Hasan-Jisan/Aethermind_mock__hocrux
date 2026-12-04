@@ -18,7 +18,7 @@ export function PageHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-[26px] font-semibold tracking-tight text-foreground">{title}</h1>
           {demo && <DemoBadge />}
         </div>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
@@ -44,7 +44,7 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border bg-card shadow-card", className)}>
+    <section className={cn("surface-premium rounded-2xl border bg-card/60 backdrop-blur-xl", className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5">
           <div>
@@ -73,7 +73,7 @@ export function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-card">
+    <div className="surface-premium rounded-2xl border bg-card/60 backdrop-blur-xl p-4">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-muted-foreground">{label}</span>
         <span className="grid size-7 place-items-center rounded-md bg-teal-soft text-teal-soft-foreground">

@@ -16,7 +16,7 @@ import { useHospital } from "@/services/hospital/store";
 import type { LabOrder, Prescription } from "@/types/hospital";
 
 const day = (iso: string) => format(new Date(iso), "dd MMM yyyy");
-const wrap = (children: ReactNode) => <div className="overflow-x-auto rounded-xl border bg-card shadow-card">{children}</div>;
+const wrap = (children: ReactNode) => <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">{children}</div>;
 const emptyRow = (cols: number, text: string) => <TableRow><TableCell colSpan={cols} className="py-10 text-center text-sm text-muted-foreground">{text}</TableCell></TableRow>;
 
 /* ------------------------------------------------------------------ laboratory */

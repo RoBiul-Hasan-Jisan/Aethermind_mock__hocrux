@@ -98,7 +98,7 @@ export function RegisterPage() {
         actions={<Button className="gap-1.5" onClick={() => setRegistering(true)}><Plus className="size-4" /> Register patient</Button>}
       />
       <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search patient ID, phone or name…" className="max-w-md" />
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
         <Table>
           <TableHeader>
             <TableRow><TableHead>ID</TableHead><TableHead>Name</TableHead><TableHead>Phone</TableHead><TableHead>Age / Sex</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow>
@@ -184,7 +184,7 @@ export function SchedulesPage({ role }: { role: "admin" | "reception" }) {
   return (
     <PageContainer>
       <PageHeader title="Doctor schedules" subtitle={role === "admin" ? "Working days, hours and serial limits. Edit them from Doctors." : "Visiting days, hours and today's availability."} />
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
         <Table>
           <TableHeader>
             <TableRow><TableHead>Doctor</TableHead><TableHead>Department</TableHead><TableHead>Days</TableHead><TableHead>Hours</TableHead><TableHead>Fee</TableHead><TableHead>Today</TableHead><TableHead>Next dates</TableHead></TableRow>

@@ -77,7 +77,7 @@ export function EntityManager<T extends { id: string; active?: boolean }>({
           </>
         }
       />
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
         {filtered.length === 0 ? (
           <EmptyState icon={Plus} title={`No ${title.toLowerCase()} found`} description="Try a different search or add a new record." />
         ) : (

@@ -144,8 +144,8 @@ export function HospitalShell({ children }: { children: ReactNode }) {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset className="min-w-0 bg-background">
-        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-background/90 px-3 py-2 backdrop-blur sm:px-4">
+      <SidebarInset className="min-w-0 bg-transparent">
+        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-background/40 px-3 py-2 backdrop-blur-xl sm:px-4">
           <SidebarTrigger />
           <RoleSwitcher role={session.role} userId={session.userId} />
           <div className="ml-auto flex items-center gap-2">

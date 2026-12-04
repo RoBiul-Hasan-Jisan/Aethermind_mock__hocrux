@@ -67,7 +67,7 @@ export function CalendarPage({ role }: { role: "admin" | "reception" }) {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
         <div className="min-w-[720px]">
           <div className="grid grid-cols-7 border-b bg-muted/50 text-center text-xs font-medium text-muted-foreground">
             {WEEKDAYS.map((d) => <div key={d} className="py-2">{t(d)}</div>)}

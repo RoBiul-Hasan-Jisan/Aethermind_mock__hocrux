@@ -34,7 +34,7 @@ export function PatientAuthCard() {
   };
 
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-card">
+    <div className="rounded-xl border bg-card/60 backdrop-blur-xl p-4 shadow-card">
       <div className="mb-3 flex gap-1 rounded-lg bg-muted p-1 text-sm">
         {(["signin", "signup"] as const).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)}
