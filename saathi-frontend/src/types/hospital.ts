@@ -12,6 +12,8 @@ export interface HDoctor {
   name: string;
   departmentId: string;
   qualification: string;
+  /** BMDC registration number for doctors */
+  bmdcNumber?: string | undefined;
   /** short public profile text, editable by the doctor */
   bio?: string | undefined;
   phone: string;

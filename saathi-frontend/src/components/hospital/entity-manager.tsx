@@ -56,7 +56,10 @@ export function EntityManager<T extends { id: string; active?: boolean }>({
 
   const save = () => {
     const missing = fields.find((f) => f.required && (values[f.name] === undefined || String(values[f.name]).trim() === ""));
-    if (missing) return toast.error(`${missing.label} is required`);
+    if (missing) {
+      toast.error(`${missing.label} is required`);
+      return;
+    }
     if (editing === "new") onCreate(values);
     else if (editing) onUpdate(editing.id, values);
     toast.success(editing === "new" ? `${singular} created` : `${singular} updated`);

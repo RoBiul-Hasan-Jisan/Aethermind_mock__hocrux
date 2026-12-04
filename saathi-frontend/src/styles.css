@@ -37,12 +37,13 @@
   --color-neutral-soft: var(--neutral-soft);
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
-  --font-sans: "Bricolage Grotesque Variable", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
-  --font-bn: "Noto Sans Bengali Variable", "Bricolage Grotesque Variable", sans-serif;
-  --font-weight-medium: 560;
-  --font-weight-semibold: 700;
-  --font-weight-bold: 800;
+  --font-bn: "Noto Sans Bengali Variable", "Inter", sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --color-night: oklch(0.2 0.07 285);
   --color-paper: oklch(0.97 0.04 100);
   --color-ink: var(--ink);
@@ -329,8 +330,8 @@
     background-image: radial-gradient(var(--dots) 1.3px, transparent 1.6px);
     background-size: 18px 18px;
   }
-  h1, h2, h3 { letter-spacing: -0.03em; font-stretch: 88%; }
-  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { font-stretch: 100%; letter-spacing: 0; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { font-family: var(--font-bn); letter-spacing: 0; }
   ::selection { background: var(--sun); color: oklch(0.2 0.07 285); }
 }
 
@@ -375,6 +376,7 @@
 }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes reel { from { width: 0%; } to { width: 100%; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes wobble { 0%, 100% { transform: rotate(var(--r, 0deg)); } 30% { transform: rotate(calc(var(--r, 0deg) + 4deg)); } 65% { transform: rotate(calc(var(--r, 0deg) - 3deg)); } }
 @keyframes stamp-in { 0% { transform: scale(2.4) rotate(-24deg); opacity: 0; } 60% { transform: scale(0.92) rotate(-9deg); opacity: 1; } 100% { transform: scale(1) rotate(-9deg); opacity: 1; } }
