@@ -235,6 +235,34 @@
   --dots: oklch(1 0 0 / 0.07);
 }
 
+.landing-page.dark {
+  --background: oklch(0.18 0.025 255);
+  --foreground: oklch(0.95 0.012 250);
+  --card: oklch(0.23 0.025 255);
+  --card-foreground: oklch(0.95 0.012 250);
+  --popover: oklch(0.23 0.025 255);
+  --popover-foreground: oklch(0.95 0.012 250);
+  --secondary: oklch(0.29 0.025 255);
+  --secondary-foreground: oklch(0.93 0.012 250);
+  --muted: oklch(0.27 0.02 255);
+  --muted-foreground: oklch(0.72 0.018 250);
+  --accent: oklch(0.32 0.035 255);
+  --accent-foreground: oklch(0.95 0.012 250);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.87 0.18 92);
+  --sidebar: oklch(0.15 0.022 255);
+  --sidebar-foreground: oklch(0.92 0.012 250);
+  --sidebar-accent: oklch(0.29 0.025 255);
+  --sidebar-accent-foreground: oklch(0.95 0.012 250);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --shadow-card: 0 1px 2px oklch(0.06 0.02 255 / 0.3), 0 5px 16px oklch(0.06 0.02 255 / 0.18);
+  --shadow-pop: 0 4px 12px oklch(0.06 0.02 255 / 0.3), 0 14px 30px oklch(0.06 0.02 255 / 0.25);
+
+  background-image: radial-gradient(ellipse 70rem 38rem at 12% -12%, oklch(0.38 0.07 255 / 0.2), transparent 70%);
+  background-attachment: fixed;
+}
+
 .hospital-dashboard {
   --sidebar: oklch(0.145 0.025 215);
   --sidebar-foreground: oklch(0.91 0.02 195);
