@@ -23,6 +23,18 @@ Today, a patient's history is scattered across clinics, paper files and phone ph
 
 > **Prototype notice.** This repository is a clickable frontend prototype. There is no backend, no database, no API integration and no AI/ML. All people, clinics and numbers are fictional and live in your browser's `localStorage`. Anything simulated is labelled **Prototype** or **Sample data** in the interface.
 
+## Aethermind 2026 submission
+
+| Item | Details |
+| --- | --- |
+| Category | 2.2 Medical & Healthcare |
+| Problems addressed | Few specialist doctors outside Dhaka; disconnected pharmacies and emergency supply |
+| UN SDG target | Target 3.8 (access to quality essential health-care services and essential medicines). *Confirm the exact wording against the UN SDG list.* |
+| Team | `<team name>` · `<member 1>`, `<member 2>`, `<member 3>`, `<member 4>` |
+| Live prototype | `<deployed link>` |
+| Pitch deck | `<Google Drive PDF link>` |
+| Video pitch | `<YouTube link>` |
+
 ## Core modules
 
 | Module | What it does |
@@ -34,7 +46,8 @@ Today, a patient's history is scattered across clinics, paper files and phone ph
 | **Medicine Finder** | Patients search medicine availability across pharmacies. Stock older than 24 h is shown as **Unverified, call to confirm**. |
 | **Healthcare Impact** | Admin analytics computed from sample records. Unmeasured figures are marked **Not measured yet**. |
 
-The existing clinic screens (appointments, queue, billing, lab, prescriptions, profiles) are kept, and navigation shows only what each role may use.
+The clinic workflow screens (appointments, queue, billing, lab, prescriptions, profiles) form the day-to-day layer that the network modules connect, and navigation shows only what each role may use.
+
 
 ## Roles
 
@@ -64,8 +77,8 @@ The existing clinic screens (appointments, queue, billing, lab, prescriptions, p
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd <your-repo-folder>
+https://github.com/RoBiul-Hasan-Jisan/Aethermind_mock__hocrox
+cd <your-repo-name>
 
 # 2. Install and run the frontend
 cd saathi-frontend
@@ -102,6 +115,19 @@ On the sign-in page, pick a role. Use the two dropdowns in the top bar to switch
 7. **Admin**: explore *Healthcare Impact*, *Referral Analytics*, *Clinic Network*, *Medicine Network* and *Plans & Pricing*.
 
 Also try the **EN / বাংলা** switch and **Large text** in the top bar.
+
+## AI and third-party tools
+
+Listed as required by Aethermind rule 7.2.
+
+| Item | Use |
+| --- | --- |
+| AI coding assistants | `<list tools, e.g. Claude, ChatGPT, Copilot, and what they helped with>` |
+| AI-generated media | `<say which images in src/assets, if any, were fully AI-generated and where the label is shown>` |
+| AI/ML in the product | None in this Round 1 prototype |
+| External APIs | None |
+| Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, Vite, Vitest |
+| Fonts | Bricolage Grotesque, Noto Sans Bengali (via Fontsource) |
 
 ## Privacy by design
 
@@ -144,14 +170,14 @@ Also try the **EN / বাংলা** switch and **Large text** in the top bar.
 
 ## Roadmap
 
-Planned for the build window, after Dec 11, 12:00 PM. None of this exists in the repository today.
+Planned for the build window (Dec 11, 12:00 PM to Dec 20, 11:59 PM). None of this exists in the repository today.
 
-- Real backend, database and authentication
-- Clinical document digitisation (OCR, English and Bangla)
-- Appointment no-show prediction
-- Medicine demand forecasting
+- Clinical document digitisation: Bangla and English OCR for paper prescriptions and reports, feeding the Care Passport (our main AI feature)
 - Bangla clinical information extraction
+- Medicine demand forecasting
+- Appointment no-show prediction
 - Consent-only history summarisation for authorised doctors
+- Real backend, database and authentication
 
 AI supports healthcare professionals. A clinician always decides.
 
@@ -164,7 +190,7 @@ AI supports healthcare professionals. A clinician always decides.
 
 ## License
 
-No license has been specified yet. Add a `LICENSE` file before making the repository public.
+Released under the [MIT License](LICENSE).
 
 ---
 
