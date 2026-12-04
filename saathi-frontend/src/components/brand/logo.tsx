@@ -1,14 +1,13 @@
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
+import logo from "@/assets/saathi-logo.png";
 
-/** Saathi mark: a pink medical cross stamped on a marigold tile, like a rickshaw-panel sticker. */
+/** Saathi mark: the family-and-hand logo on a paper tile, so it reads on both light and dark surfaces. */
 export function SaathiMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 36 36" className={cn("size-9", className)} aria-hidden="true">
-      <rect x="4" y="4" width="30" height="30" rx="9" fill="oklch(0.2 0.07 285)" />
-      <rect x="1.5" y="1.5" width="30" height="30" rx="9" fill="oklch(0.87 0.18 92)" stroke="oklch(0.2 0.07 285)" strokeWidth="2.5" />
-      <path d="M13.5 8h6v7.5H27v6h-7.5V29h-6v-7.5H6v-6h7.5z" fill="oklch(0.7 0.24 3)" stroke="oklch(0.2 0.07 285)" strokeWidth="2.2" strokeLinejoin="round" />
-    </svg>
+    <span className={cn("sticker grid size-11 place-items-center rounded-xl p-0.5 bg-[oklch(0.99_0.015_100)] [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)]", className)}>
+      <img src={logo} alt="" width={36} height={29} className="h-[2.1rem] w-auto" />
+    </span>
   );
 }
 
