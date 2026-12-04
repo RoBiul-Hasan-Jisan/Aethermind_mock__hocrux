@@ -164,6 +164,8 @@ function Landing() {
   const { theme, toggleTheme } = useSaathiTheme("light");
   const [activeSection, setActiveSection] = useState<(typeof LANDING_NAV)[number]["id"]>("problem");
   const [annual, setAnnual] = useState(false);
+  const [isNavbarScrolled, setIsNavbarScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     hydrateHospital();
@@ -177,6 +179,33 @@ function Landing() {
     window.addEventListener("hashchange", syncActiveSection);
     return () => window.removeEventListener("hashchange", syncActiveSection);
   }, []);
+  useEffect(() => {
+    let frame = 0;
+    const updateScrollState = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+        const activeLine = Math.min(window.innerHeight * 0.35, 280);
+        const currentSection = [...LANDING_NAV].reverse().find(({ id }) => {
+          const section = document.getElementById(id);
+          return section && section.getBoundingClientRect().top <= activeLine;
+        });
+        setIsNavbarScrolled(window.scrollY > 24);
+        setScrollProgress(Math.max(0, Math.min(1, progress)));
+        setActiveSection(currentSection?.id ?? LANDING_NAV[0].id);
+      });
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, []);
 
   const enter = (role: (typeof ROLES)[number]["role"]) => {
     setSession({ role, userId: defaultUserFor(role) });
@@ -188,17 +217,27 @@ function Landing() {
 
   return (
     <div className={`landing-page min-h-screen overflow-x-clip bg-background text-foreground ${theme === "dark" ? "dark" : ""}`}>
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
-          <SaathiLogo subtitle={null} />
-          <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex" aria-label="Sections">
+      <header
+        className={`sticky z-30 mx-auto backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none ${
+          isNavbarScrolled
+            ? "top-3 w-[92%] max-w-6xl rounded-2xl border border-border/70 bg-background/80 shadow-pop"
+            : "top-0 w-full max-w-none border-b border-border bg-background/90"
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[height,padding] duration-300 ease-out motion-reduce:transition-none ${
+            isNavbarScrolled ? "h-14 py-2" : "h-16"
+          }`}
+        >
+          <SaathiLogo subtitle={null} className="shrink-0" />
+          <nav className="hidden shrink-0 items-center gap-5 text-sm font-medium text-muted-foreground xl:flex" aria-label="Sections">
             {LANDING_NAV.map(({ id, label }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 aria-current={activeSection === id ? "location" : undefined}
                 onClick={() => setActiveSection(id)}
-                className={`transition-colors ${navLinkClass(id)}`}
+                className={`whitespace-nowrap transition-colors ${navLinkClass(id)}`}
               >
                 {t(label)}
               </a>
@@ -208,7 +247,7 @@ function Landing() {
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5 text-xs"
+              className="gap-1.5 whitespace-nowrap text-xs"
               aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               onClick={toggleTheme}
@@ -226,6 +265,23 @@ function Landing() {
               </Button>
             )}
           </div>
+        </div>
+        <div
+          role="progressbar"
+          aria-label={t("Page scroll progress")}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(scrollProgress * 100)}
+          className={`pointer-events-none absolute bottom-0 h-0.5 overflow-hidden bg-border/30 transition-all duration-300 ease-out motion-reduce:transition-none ${
+            isNavbarScrolled ? "inset-x-4 rounded-full" : "inset-x-0"
+          }`}
+        >
+          <div
+            className={`h-full bg-primary transition-[width] duration-150 ease-out motion-reduce:transition-none ${
+              isNavbarScrolled ? "rounded-full" : ""
+            }`}
+            style={{ width: `${scrollProgress * 100}%` }}
+          />
         </div>
       </header>
 
