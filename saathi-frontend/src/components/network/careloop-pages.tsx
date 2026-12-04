@@ -165,8 +165,6 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><FlaskConical className="size-3" /> {o.status}</span></li>))}</ul>
           )}
         </Panel>
-
-        </Panel>
         )}
 
         {view === "all" && (
