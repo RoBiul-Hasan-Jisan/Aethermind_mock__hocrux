@@ -8,6 +8,8 @@ Care in Bangladesh does not follow the patient. Specialists are far away, record
 
 ## Market and validation
 
+**Business model.** Clinic (BDT 1,200/month), pharmacy (BDT 700/month), specialist, and multi-branch subscriptions; optional premium analytics; free patient access (break-even at ~48 paying clinics based on pilot planning assumptions).
+
 Desk research (accessed 04 Dec 2026):
 
 | Figure | Value | Source |
