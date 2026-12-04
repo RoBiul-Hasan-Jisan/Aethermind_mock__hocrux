@@ -281,7 +281,7 @@ function ActivityLog() {
   return (
     <PageContainer>
       <PageHeader title="Activity Log" subtitle="Who created, changed, confirmed or cancelled a record." />
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-card">
+      <div className="overflow-x-auto rounded-xl border bg-card/60 backdrop-blur-xl shadow-card">
         <Table>
           <TableHeader>
             <TableRow>

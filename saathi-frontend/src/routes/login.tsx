@@ -30,8 +30,8 @@ function LoginPage() {
   }, []);
   const staff = ROLES.filter((r) => r.role !== "patient");
   return (
-    <div className="grid min-h-screen bg-background lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden border-r bg-card lg:flex lg:flex-col">
+    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+      <aside className="relative hidden overflow-hidden border-r lg:flex lg:flex-col">
         <img src={visual} alt="" width={1024} height={1280} className="absolute inset-0 h-full w-full object-cover opacity-90" />
         <div className="relative z-10 flex h-full flex-col justify-between p-10">
           <SaathiLogo subtitle="Hospital Management" />
@@ -46,7 +46,7 @@ function LoginPage() {
       </aside>
 
       <main className="flex items-center justify-center overflow-y-auto p-6">
-        <div className="w-full max-w-sm py-6">
+        <div className="w-full max-w-sm rounded-3xl border bg-card/60 p-6 shadow-pop backdrop-blur-2xl sm:p-8">
           <div className="mb-6 flex justify-end"><LangToggle /></div>
           <SaathiLogo className="mb-8 lg:hidden" />
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t("Welcome")}</h1>
