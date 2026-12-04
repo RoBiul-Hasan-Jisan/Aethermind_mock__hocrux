@@ -1,6 +1,7 @@
 /** DEMO DATA ONLY — sample records. Medicine names are demo data, not treatment advice. */
 import { addDays, format, subDays } from "date-fns";
 import { buildHistory } from "./seed-extra";
+import { buildNetworkSeed } from "./network-seed";
 import type {
   Consultation, Department, HAppointment, HDoctor, HNotification, HPatient, Invoice,
   LabOrder, LabTest, LogEntry, Medicine, Payment, Prescription, Receptionist, StaffUser,
@@ -158,7 +159,10 @@ const notifications: HNotification[] = [
 
 export function buildHospitalSeed() {
   const extra = buildHistory({ doctors, basePatients: patients, medicines, labTests, baseAppointments: appointments });
+  const net = buildNetworkSeed();
   return {
+    clinics: net.clinics, passportPrefs: net.prefs, consents: net.consents, accessLog: net.accessLog, referrals: net.referrals,
+    careTasks: net.careTasks, pharmacies: net.pharmacies, stockListings: net.stock, medRequests: net.medRequests,
     departments, doctors, receptionists, labTechs, pharmacists, medicines, labTests, notifications,
     patients: [...patients, ...extra.patients],
     appointments: [...appointments, ...extra.appointments],

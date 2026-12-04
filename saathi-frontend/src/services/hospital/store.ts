@@ -1,6 +1,6 @@
 /**
  * Shared hospital store. ONE state object used by all four roles.
- * In-memory sample data only: nothing is saved anywhere, a page refresh restores the sample records.
+ * Persisted to localStorage (same browser only — not real multi-user sync).
  */
 import { useSyncExternalStore } from "react";
 import type { LogEntry, Role, Session } from "@/types/hospital";
@@ -9,23 +9,48 @@ import { buildHospitalSeed } from "./seed";
 export type HospitalState = ReturnType<typeof buildHospitalSeed>;
 type Collection = keyof HospitalState;
 
+const KEY = "saathi.hospital.v1";
+const SESSION_KEY = "saathi.session.v1";
 const isBrowser = typeof window !== "undefined";
 
 let state: HospitalState = buildHospitalSeed();
 let session: Session | null = null;
 let hydrated = false;
+const booting = false;
+const bootPromise: Promise<void> = Promise.resolve();
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
 function persist() {
-  /* mockup: no storage — state lives in memory only */
+  if (!isBrowser) return;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* storage full or blocked — demo keeps working in memory */
+  }
 }
 
 /** Call once on the client (root layout effect). Safe to call repeatedly. */
 export function hydrateHospital() {
   if (!isBrowser || hydrated) return;
   hydrated = true;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = { ...buildHospitalSeed(), ...JSON.parse(raw) };
+    const s = localStorage.getItem(SESSION_KEY);
+    if (s) session = JSON.parse(s) as Session;
+  } catch {
+    state = buildHospitalSeed();
+  }
   emit();
+}
+
+/** Resolves immediately: the static prototype has nothing to restore from a server. */
+export const whenHydrated = () => bootPromise;
+export function useBooting(): boolean {
+  return useSyncExternalStore(subscribe, () => booting, () => false);
 }
 
 export function resetHospitalData() {

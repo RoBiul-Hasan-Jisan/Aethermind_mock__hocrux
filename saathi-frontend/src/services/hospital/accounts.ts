@@ -25,7 +25,6 @@ function create(input: NewPatient, label: string): HPatient {
     email: input.email.trim(), address: input.address?.trim() ?? "", allergies: "", currentMedications: "", registeredAt: new Date().toISOString(),
   };
   const row = crud.create("patients", "Patient", fields, label);
-  // In live mode the real record (with its server id) arrives a moment later; show the details meanwhile.
   return getHospital().patients.find((p) => p.id === row.id) ?? { ...fields, id: row.id, active: true };
 }
 
