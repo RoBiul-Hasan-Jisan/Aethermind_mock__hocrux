@@ -2,8 +2,11 @@ import { useMemo } from "react";
 import { format, subDays } from "date-fns";
 import { Activity, CalendarCheck, CircleDollarSign, Clock, Download, Pill, RotateCcw, Stethoscope, Users } from "lucide-react";
 import { toast } from "sonner";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { PageContainer, PageHeader, Panel, StatCard } from "@/components/common/page";
+import { UserAvatar } from "@/components/common/user-avatar";
+import { useT } from "@/lib/i18n";
 import { downloadText } from "@/lib/hospital-download";
 import { formatBDT } from "@/lib/format";
 import { toYmd } from "@/lib/hospital-calendar";
@@ -33,6 +36,72 @@ const tally = <T,>(items: T[], key: (t: T) => string): [string, number][] => {
 };
 const lastDays = (n: number) => Array.from({ length: n }, (_, i) => ymd(subDays(new Date(), n - 1 - i)));
 const dayLabel = (d: string) => format(new Date(`${d}T00:00:00`), "EEE dd");
+const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+
+function buildTimeAnalytics(items: { date: string; time: string; status: string }[]) {
+  const active = items.filter((a) => !["cancelled", "rejected", "rescheduled"].includes(a.status));
+  const buckets = [
+    { window: "Morning (08–12)", count: 0 },
+    { window: "Afternoon (12–16)", count: 0 },
+    { window: "Evening (16–20)", count: 0 },
+  ];
+  const byDay = WEEKDAY_NAMES.map((day) => ({ day, count: 0 }));
+
+  active.forEach((a) => {
+    const hour = Number((a.time ?? "09:00").split(":")[0]) || 9;
+    if (hour < 12) buckets[0]!.count += 1;
+    else if (hour < 16) buckets[1]!.count += 1;
+    else buckets[2]!.count += 1;
+
+    const dow = new Date(`${a.date}T00:00:00`).getDay();
+    if (!Number.isNaN(dow) && byDay[dow]) byDay[dow]!.count += 1;
+  });
+
+  const peakWindow = [...buckets].sort((a, b) => b.count - a.count)[0];
+  const peakDay = [...byDay].sort((a, b) => b.count - a.count)[0];
+  return { buckets, byDay, peakWindow, peakDay };
+}
+
+function PeakCharts({ items }: { items: { date: string; time: string; status: string }[] }) {
+  const t = useT();
+  const { buckets, byDay, peakWindow, peakDay } = useMemo(() => buildTimeAnalytics(items), [items]);
+  return (
+    <>
+      <Panel
+        title={t("Peak booking hours")}
+        description={peakWindow && peakWindow.count > 0 ? `${t("Busiest window")}: ${peakWindow.window} (${peakWindow.count})` : undefined}
+      >
+        <div className="h-52">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={buckets} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+              <XAxis dataKey="window" tick={{ fontSize: 11 }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Bar dataKey="count" fill="var(--chart-1)" radius={[8, 8, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </Panel>
+      <Panel
+        title={t("Busiest days of week")}
+        description={peakDay && peakDay.count > 0 ? `${t("Busiest day")}: ${peakDay.day} (${peakDay.count})` : undefined}
+      >
+        <div className="h-52">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={byDay} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+              <XAxis dataKey="day" tick={{ fontSize: 11 }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+              <Tooltip />
+              <Bar dataKey="count" fill="var(--chart-2)" radius={[8, 8, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </Panel>
+    </>
+  );
+}
 
 function useStore() {
   return {
@@ -65,6 +134,7 @@ function AdminReports() {
         <StatCard label="Outstanding" value={formatBDT(billed - collected)} icon={Clock} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
+        <PeakCharts items={s.appts} />
         <Panel title="Appointments — last 7 days"><Bars rows={week} /></Panel>
         <Panel title="Appointments by status"><Bars rows={tally(s.appts, (a) => STATUS_LABEL[a.status])} /></Panel>
         <Panel title="Patients by gender"><Bars rows={tally(s.patients, (p) => p.gender)} /></Panel>
@@ -72,7 +142,7 @@ function AdminReports() {
         <Panel title="Doctor performance" className="lg:col-span-2">
           <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">Doctor</th><th>Appointments</th><th>Completed</th><th className="text-right">Billed</th></tr></thead>
-            <tbody>{perDoctor.map(({ d, total, done, revenue }) => <tr key={d.id} className="border-t"><td className="py-2 font-medium">{d.name}</td><td>{total}</td><td>{done}</td><td className="text-right tabular-nums">{formatBDT(revenue)}</td></tr>)}</tbody>
+            <tbody>{perDoctor.map(({ d, total, done, revenue }) => <tr key={d.id} className="border-t"><td className="py-2 font-medium"><span className="inline-flex items-center gap-2"><UserAvatar name={d.name} className="size-7" />{d.name}</span></td><td>{total}</td><td>{done}</td><td className="text-right tabular-nums">{formatBDT(revenue)}</td></tr>)}</tbody>
           </table></div>
         </Panel>
         <Panel title="Test activity — most ordered"><Bars rows={tally(s.labOrders, (o) => s.labTests.find((t) => t.id === o.testId)?.name ?? "Test").slice(0, 6)} /></Panel>
@@ -126,6 +196,7 @@ function DoctorReports() {
         <StatCard label="Lab orders" value={labs.length} icon={Activity} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
+        <PeakCharts items={mine} />
         <Panel title="Completed — last 7 days"><Bars rows={week} /></Panel>
         <Panel title="My appointments by status"><Bars rows={tally(mine, (a) => STATUS_LABEL[a.status])} /></Panel>
         <Panel title="My lab orders by stage"><Bars rows={tally(labs, (o) => o.status.replace("-", " "))} /></Panel>

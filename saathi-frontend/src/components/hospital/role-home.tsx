@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { AlertTriangle, BarChart3, CalendarCheck, CircleDollarSign, ClipboardList, Clock, FlaskConical, Handshake, Inbox, Network, Pill, Route, ScanLine, Stethoscope, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState, PageContainer, PageHeader, Panel, StatCard } from "@/components/common/page";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { useT } from "@/lib/i18n";
 import { ApptBadge, StaffActions, run, serialLabel, useNames } from "./appt-ui";
 import { formatBDT, formatTime12 } from "@/lib/format";
@@ -30,10 +31,13 @@ function ApptList({ items, actions, empty = "Nothing here." }: { items: HAppoint
     <ul className="divide-y text-sm">
       {items.map((a) => (
         <li key={a.id} className="flex items-center justify-between gap-3 py-2.5">
-          <div className="min-w-0">
-            <div className="truncate font-medium">{n.patient(a.patientId)}</div>
-            <div className="truncate text-xs text-muted-foreground">
-              {n.doctor(a.doctorId)} · {fmtDate(a.date)} {a.serial ? `· ${formatTime12(a.time)} · Serial ${serialLabel(a.serial)}` : ""}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <UserAvatar name={n.patient(a.patientId)} className="size-8 shrink-0" />
+            <div className="min-w-0">
+              <div className="truncate font-medium">{n.patient(a.patientId)}</div>
+              <div className="truncate text-xs text-muted-foreground">
+                {n.doctor(a.doctorId)} · {fmtDate(a.date)} {a.serial ? `· ${formatTime12(a.time)} · Serial ${serialLabel(a.serial)}` : ""}
+              </div>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5"><ApptBadge status={a.status} />{actions?.(a)}</div>

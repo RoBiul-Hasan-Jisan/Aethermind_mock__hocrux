@@ -304,7 +304,10 @@ function ProfileForm() {
   if (!patient || !v) return <PageContainer><PageHeader title="Profile not found" demo={false} /></PageContainer>;
   const set = (k: string, val: string | number) => setV((p) => (p ? { ...p, [k]: val } : p));
   const save = () => {
-    if (!v.name.trim() || !v.phone.trim()) return toast.error("Name and phone are required.");
+    if (!v.name.trim() || !v.phone.trim()) {
+      toast.error("Name and phone are required.");
+      return;
+    }
     crud.update("patients", "Patient", patient.id, {
       name: v.name.trim(), phone: v.phone.trim(), age: v.age, gender: v.gender, bloodGroup: v.bloodGroup, email: v.email,
       address: v.address, allergies: v.allergies, currentMedications: v.currentMedications,
