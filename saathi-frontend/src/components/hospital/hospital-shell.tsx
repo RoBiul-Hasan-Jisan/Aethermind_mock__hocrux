@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LogOut, Moon, RotateCcw, Sun } from "lucide-react";
+import { LogOut, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
@@ -161,8 +161,8 @@ export function HospitalShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-1.5">
             <Button
               variant="outline"
-              size="sm"
-              className="gap-1.5 text-xs"
+              size="icon"
+              className="text-base"
               aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               onClick={() => {
@@ -171,8 +171,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
                 localStorage.setItem(DASHBOARD_THEME_KEY, nextTheme);
               }}
             >
-              {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+              <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
             </Button>
             <DemoGuideButton />
             <AccessibilityToggle />
