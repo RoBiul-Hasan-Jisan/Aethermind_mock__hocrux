@@ -185,3 +185,18 @@ Medicine names are demo data. Doctors enter and approve real treatment decisions
 
 ---
 
+
+## Connected-ecosystem modules (static prototype)
+
+Sample data and in-memory state only (`src/services/hospital/network.ts`). Switch roles from the login page or top bar to follow one patient journey:
+
+| Module | Where |
+|---|---|
+| Care Passport, Privacy & Permissions, voice prototype | Patient: `/patient/passport`, `/patient/privacy`, `/patient/voice` |
+| Care Passport Scanner (consent-gated) | Doctor: `/doctor/scanner` |
+| Referral Network | Doctor/Reception `/…/referrals`, Doctor `/doctor/network`, Patient `/patient/referrals`, Admin `/admin/referrals` |
+| CareLoop | Patient/Doctor/Reception/Admin `/…/careloop` |
+| Medicine Finder | Patient `/patient/medicines`, Pharmacist `/pharmacist/availability` & `/pharmacist/requests`, Admin `/admin/medicine-network` |
+| Impact Dashboard, Plans & Pricing | Admin `/admin/impact`, `/admin/pricing` |
+
+Demo journey: Doctor scans a passport → Patient approves access → Doctor creates a referral → Specialist clinic accepts and schedules → referral completed → CareLoop adds a follow-up.
