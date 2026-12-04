@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, PageContainer, PageHeader, Panel } from "@/components/common/page";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { run } from "@/components/hospital/appt-ui";
 import { useT } from "@/lib/i18n";
 import {
@@ -87,9 +88,12 @@ export function CarePassportPage() {
             </div>
             <div className="grid gap-4 p-5 sm:grid-cols-[1fr_auto]">
               <div className="space-y-3">
-                <div>
-                  <div className="text-lg font-semibold leading-tight">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{p.age} {t("years")} · {p.gender}</div>
+                <div className="flex items-center gap-3">
+                  <UserAvatar name={p.name} className="size-11" />
+                  <div>
+                    <div className="text-lg font-semibold leading-tight">{p.name}</div>
+                    <div className="text-xs text-muted-foreground">{p.age} {t("years")} · {p.gender}</div>
+                  </div>
                 </div>
                 <div>
                   <div className="text-[11px] tracking-wide text-muted-foreground uppercase">{t("Passport ID")}</div>
@@ -354,7 +358,10 @@ export function PassportScannerPage() {
           <Panel title={t("Emergency card")} description={t("What the patient lets any scanning clinic see.")}>
             {qrOn ? (
               <div className="space-y-2 text-sm">
-                <div className="text-lg font-semibold">{patient.name}</div>
+                <div className="flex items-center gap-3">
+                  <UserAvatar name={patient.name} className="size-10" />
+                  <div className="text-lg font-semibold">{patient.name}</div>
+                </div>
                 <div className="text-muted-foreground">{patient.age} {t("years")} · {patient.gender} · {t("Blood group")} <b className="text-foreground">{patient.bloodGroup}</b></div>
                 <div className="rounded-lg border border-danger/30 bg-danger-soft p-3"><div className="text-xs font-semibold text-danger uppercase">{t("Allergies")}</div><div>{patient.allergies || t("None recorded")}</div></div>
                 <div className="font-mono text-xs text-muted-foreground">{passportId(patient.id)}</div>

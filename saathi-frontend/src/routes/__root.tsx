@@ -79,23 +79,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Saathi Hospital | Hospital Management Demo" },
+      { title: "Saathi — Connected Healthcare & Care Passport" },
       {
         name: "description",
         content:
-          "Saathi Hospital is a frontend-only demo: one hospital app with admin, reception, doctor, patient, lab and pharmacy dashboards sharing the same sample data.",
+          "Saathi connects clinics, specialists, laboratories and pharmacies around one patient-controlled Care Passport. Static prototype with sample data.",
       },
       { name: "author", content: "Saathi" },
-      { property: "og:title", content: "Saathi Hospital" },
+      { property: "og:title", content: "Saathi — Connected Healthcare" },
       {
         property: "og:description",
         content:
-          "One hospital, every role connected. Explore the Saathi Hospital demo with sample data.",
+          "One Care Passport for every clinic, lab and pharmacy. Explore the Saathi prototype with sample data.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

@@ -84,7 +84,10 @@ export function BookDialog({
   const dates = doc && !walkIn ? upcomingDates(doc, 10) : [];
 
   const submit = () => {
-    if (!patientId || !docId || !date || !reason.trim()) return toast.error("Please fill patient, doctor, date and reason.");
+    if (!patientId || !docId || !date || !reason.trim()) {
+      toast.error("Please fill patient, doctor, date and reason.");
+      return;
+    }
     try {
       const a = appointmentService.book({ patientId, doctorId: docId, date, reason: reason.trim(), walkIn });
       toast.success(

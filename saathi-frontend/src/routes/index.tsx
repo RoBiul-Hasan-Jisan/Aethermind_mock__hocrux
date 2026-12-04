@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowRight, BadgeCheck, Building2, Check, Clock, FlaskConical, KeyRound, Lock, Pill, RefreshCw, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
+import {
+  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, UserRound, X,
+} from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
 import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
+import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
 
@@ -13,22 +16,41 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Saathi — One Care Passport for every clinic" },
+      { title: "Saathi — Connected Healthcare & Care Passport" },
       { name: "description", content: "Saathi connects clinics, specialists, laboratories and pharmacies around one patient-controlled Care Passport. Static prototype with sample data." },
-      { property: "og:title", content: "Saathi — One Care Passport for every clinic" },
+      { property: "og:title", content: "Saathi — Connected Healthcare & Care Passport" },
       { property: "og:type", content: "website" },
     ],
   }),
   component: Landing,
 });
 
+const PROBLEM_VS_SOLUTION = [
+  {
+    problem: "Paper files & phone photos lost between clinics",
+    solution: "One portable Care Passport QR with full visit & lab timeline",
+  },
+  {
+    problem: "Specialists concentrated in Dhaka; referrals disappear",
+    solution: "Tracked specialist referrals with summary return & CareLoop reminders",
+  },
+  {
+    problem: "Repeated diagnostic tests waste patient money",
+    solution: "Shared consented lab history prevents duplicate testing",
+  },
+  {
+    problem: "Patients walk shop-to-shop for emergency medicines",
+    solution: "24-hour verified pharmacy stock finder with direct requests",
+  },
+];
+
 const JOURNEY = [
-  { title: "Get a Care Passport", text: "A patient registers once and receives one ID with a QR code.", tone: "bg-sun text-night" },
-  { title: "Visit a clinic", text: "The doctor scans the passport and sees the emergency card the patient allows.", tone: "bg-card text-foreground" },
-  { title: "Refer to a specialist", text: "The doctor picks a specialist and a clinic, and the patient chooses who gets the referral.", tone: "bg-pink text-night" },
-  { title: "Approve sharing", text: "The patient grants access for a set time and for chosen records only.", tone: "bg-card text-foreground" },
-  { title: "Consult and report back", text: "The specialist books, consults and sends a summary to the referring doctor.", tone: "bg-jade text-night" },
-  { title: "Follow up", text: "CareLoop reminds the patient until every step is done.", tone: "bg-sun text-night" },
+  { title: "Get a Care Passport", text: "A patient registers once and receives one ID with a QR code." },
+  { title: "Visit a clinic", text: "The doctor scans the passport and sees the emergency card the patient allows." },
+  { title: "Refer to a specialist", text: "The doctor picks a specialist and a clinic, and the patient chooses who gets the referral." },
+  { title: "Approve sharing", text: "The patient grants access for a set time and for chosen records only." },
+  { title: "Consult and report back", text: "The specialist books, consults and sends a summary to the referring doctor." },
+  { title: "Follow up", text: "CareLoop reminds the patient until every step is done." },
 ];
 
 const PRIVACY = [
@@ -45,36 +67,109 @@ const PASSPORT_EVENTS = [
   { text: "Consultation summary due" },
 ];
 
-const BAND = [
-  "One ID for every visit",
-  "এক পরিচয়, প্রতিটি ক্লিনিক",
-  "You decide who sees it",
-  "আপনিই ঠিক করেন কে দেখবে",
-  "No referral gets lost",
-  "কোনো রেফারেল হারাবে না",
-];
-
 const ROLE_TILES: Record<string, { icon: typeof Lock; tone: string }> = {
-  admin: { icon: Building2, tone: "bg-sun text-night" },
-  reception: { icon: ShieldCheck, tone: "bg-background text-foreground" },
-  doctor: { icon: Stethoscope, tone: "bg-pink text-night" },
-  patient: { icon: UserRound, tone: "bg-blue text-paper" },
-  lab: { icon: FlaskConical, tone: "bg-jade text-night" },
-  pharmacist: { icon: Pill, tone: "bg-flame text-night" },
+  admin: { icon: Building2, tone: "bg-warning-soft text-warning" },
+  reception: { icon: ShieldCheck, tone: "bg-info-soft text-info" },
+  doctor: { icon: Stethoscope, tone: "bg-teal-soft text-teal-soft-foreground" },
+  patient: { icon: UserRound, tone: "bg-success-soft text-success" },
+  lab: { icon: FlaskConical, tone: "bg-info-soft text-info" },
+  pharmacist: { icon: Pill, tone: "bg-danger-soft text-danger" },
 };
+
+const SANDBOX_TABS = [
+  { id: "passport", label: "Care Passport", icon: QrCode },
+  { id: "consent", label: "Privacy & Consent", icon: Lock },
+  { id: "referral", label: "Referral Loop", icon: Handshake },
+  { id: "medicine", label: "Medicine Finder", icon: Pill },
+] as const;
+
+const LANDING_NAV = [
+  { id: "problem", label: "Why Saathi" },
+  { id: "sandbox", label: "How it works" },
+  { id: "journey", label: "Patient journey" },
+  { id: "business", label: "Business model" },
+  { id: "roles", label: "Live demo" },
+] as const;
+
+function ClinicRoiCalculator() {
+  const t = useT();
+  const [dailyPatients, setDailyPatients] = useState(40);
+  const monthlyPatients = dailyPatients * 26;
+  const avoidedTests = Math.round(monthlyPatients * 0.08);
+  const patientSavings = avoidedTests * 850;
+  const retainedFollowUps = Math.round(monthlyPatients * 0.12);
+
+  return (
+    <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-pop sm:p-8">
+      <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-0.5 text-[11px] font-bold text-teal-soft-foreground uppercase">
+            {t("Interactive clinic ROI estimator")}
+          </span>
+          <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            {t("See the monthly impact for your clinic")}
+          </h3>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            {t("Adjust daily patient volume to estimate repeat tests avoided and follow-ups retained (illustrative planning model).")}
+          </p>
+          <div className="mt-5">
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <span>{t("Daily patients seen")}</span>
+              <span className="rounded-md bg-primary/10 px-2.5 py-1 font-mono text-sm font-bold text-primary tabular-nums">
+                {dailyPatients} / {t("day")}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={10}
+              max={150}
+              step={5}
+              value={dailyPatients}
+              onChange={(e) => setDailyPatients(Number(e.target.value))}
+              aria-label={t("Daily patients seen")}
+              className="mt-2 h-2 w-full cursor-pointer accent-primary"
+            />
+            <div className="mt-1 flex justify-between text-[11px] text-muted-foreground">
+              <span>10/{t("day")}</span>
+              <span>80/{t("day")}</span>
+              <span>150/{t("day")}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          <div className="flex items-center justify-between rounded-2xl border border-border bg-muted/35 px-4 py-3">
+            <span className="text-xs font-medium text-muted-foreground">{t("Repeat tests avoided / mo")}</span>
+            <span className="text-lg font-extrabold text-primary tabular-nums">~{avoidedTests}</span>
+          </div>
+          <div className="flex items-center justify-between rounded-2xl border border-border bg-muted/35 px-4 py-3">
+            <span className="text-xs font-medium text-muted-foreground">{t("Est. patient savings / mo")}</span>
+            <span className="text-lg font-extrabold text-success tabular-nums">BDT {patientSavings.toLocaleString()}</span>
+          </div>
+          <div className="flex items-center justify-between rounded-2xl border border-border bg-teal-soft/50 px-4 py-3">
+            <span className="text-xs font-medium text-teal-soft-foreground">{t("Follow-ups kept in CareLoop")}</span>
+            <span className="text-lg font-extrabold text-teal-soft-foreground tabular-nums">+{retainedFollowUps}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Landing() {
   const t = useT();
   const navigate = useNavigate();
   const session = useSession();
-  const [activeSection, setActiveSection] = useState("journey");
+  const [activeSection, setActiveSection] = useState<(typeof LANDING_NAV)[number]["id"]>("problem");
+  const [annual, setAnnual] = useState(false);
+
   useEffect(() => {
     hydrateHospital();
   }, []);
   useEffect(() => {
     const syncActiveSection = () => {
-      const section = window.location.hash.slice(1);
-      if (["journey", "roles", "privacy"].includes(section)) setActiveSection(section);
+      const section = LANDING_NAV.find(({ id }) => id === window.location.hash.slice(1));
+      if (section) setActiveSection(section.id);
     };
     syncActiveSection();
     window.addEventListener("hashchange", syncActiveSection);
@@ -86,115 +181,315 @@ function Landing() {
     navigate({ to: roleHome(role) as never });
   };
   const demoTo = (session ? roleHome(session.role) : "/login") as never;
-  const navLinkClass = (section: string) =>
-    `underline-offset-4 ${activeSection === section ? "underline decoration-pink decoration-4" : "hover:underline hover:decoration-pink hover:decoration-4"}`;
+  const navLinkClass = (section: (typeof LANDING_NAV)[number]["id"]) =>
+    `underline-offset-4 ${activeSection === section ? "text-foreground underline decoration-pink decoration-4" : "hover:text-foreground hover:underline hover:decoration-pink hover:decoration-4"}`;
 
   return (
-    <div className="min-h-screen overflow-x-clip text-foreground">
-      <header className="sticky top-0 z-30 border-b-2 border-edge bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <SaathiLogo subtitle={null} />
-          <nav className="hidden items-center gap-7 text-sm font-bold md:flex" aria-label="Sections">
-            <a href="#journey" aria-current={activeSection === "journey" ? "location" : undefined} onClick={() => setActiveSection("journey")} className={navLinkClass("journey")}>{t("Patient journey")}</a>
-            <a href="#roles" aria-current={activeSection === "roles" ? "location" : undefined} onClick={() => setActiveSection("roles")} className={navLinkClass("roles")}>{t("Who uses it")}</a>
-            <a href="#privacy" aria-current={activeSection === "privacy" ? "location" : undefined} onClick={() => setActiveSection("privacy")} className={navLinkClass("privacy")}>{t("Privacy")}</a>
+          <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex" aria-label="Sections">
+            {LANDING_NAV.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={activeSection === id ? "location" : undefined}
+                onClick={() => setActiveSection(id)}
+                className={`transition-colors ${navLinkClass(id)}`}
+              >
+                {t(label)}
+              </a>
+            ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <LangToggle />
-            <Button asChild size="sm" className="bg-pink text-night hover:bg-sun">
-              <Link to={demoTo}>{session ? t("Open dashboard") : t("Open the demo")}</Link>
+            <Button asChild size="sm" variant={session ? "outline" : "default"} className="font-semibold">
+              <Link to="/login">{t("Login")}</Link>
             </Button>
+            {session && (
+              <Button asChild size="sm" className="font-semibold">
+                <Link to={demoTo}>{t("Open dashboard")}</Link>
+              </Button>
+            )}
           </div>
         </div>
       </header>
 
       <main>
-        {/* Hero: flat ultramarine, one oversized headline, one object you can grab. */}
-        <section className="relative overflow-hidden border-b-2 border-edge bg-blue text-paper">
-          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -bottom-24 font-bn text-[34rem] leading-none font-black text-transparent select-none [-webkit-text-stroke:3px_oklch(0.97_0.04_100/0.16)] max-lg:hidden">
-            সাথী
-          </span>
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
-            <div>
-              <h1 className="display-1 max-w-3xl text-[clamp(3.4rem,8.6vw,7.6rem)] leading-[0.86] font-extrabold tracking-tighter text-sun [font-stretch:75%]">
+        {/* Hero */}
+        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-teal-soft/40 via-background to-background">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-teal-soft/75 px-3.5 py-1 text-xs font-semibold text-teal-soft-foreground">
+                <ShieldCheck className="size-3.5" aria-hidden />
+                {t("UN SDG Target 3.8 · Connected Healthcare for Bangladesh")}
+              </span>
+              <h1 className="mt-5 max-w-2xl text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]">
                 {t("One passport for every clinic, lab and pharmacy.")}
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/90">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {t("In Bangladesh a patient’s history sits in paper files and phone photos. Saathi keeps it in one place, lets the patient decide who sees it, and tracks every referral until the visit is finished.")}
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Button asChild size="lg" className="bg-pink text-night hover:bg-sun">
-                  <Link to={demoTo}>{t("Try the demo")} <ArrowRight className="size-5" /></Link>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="gap-2 font-semibold shadow-card">
+                  <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="bg-paper text-night">
-                  <a href="#journey">{t("See how a patient moves through care")}</a>
+                <Button asChild size="lg" variant="outline" className="bg-card font-semibold">
+                  <a href="#sandbox">{t("Explore product preview")}</a>
                 </Button>
               </div>
-              <p className="sticker mt-9 inline-flex max-w-md -rotate-1 items-start gap-2 rounded-lg bg-paper px-3 py-2 text-sm font-medium text-night [--hard:oklch(0.2_0.07_285)] [--edge:oklch(0.2_0.07_285)]">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0" />
-                {t("Static prototype. All people, clinics and numbers are sample data stored in your browser.")}
-              </p>
+              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border/70 pt-5">
+                <div>
+                  <div className="text-xl font-bold text-foreground tabular-nums">516+</div>
+                  <div className="text-[11px] text-muted-foreground">{t("Chattogram DGHS facilities")}</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-foreground tabular-nums">6 {t("Roles")}</div>
+                  <div className="text-[11px] text-muted-foreground">{t("One shared care network")}</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-primary tabular-nums">{t("Free")}</div>
+                  <div className="text-[11px] text-muted-foreground">{t("Always free for patients")}</div>
+                </div>
+              </div>
             </div>
-            <PassportTicket />
+            <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
+              <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-primary/10 blur-3xl" aria-hidden />
+              <PassportCardPreview />
+            </div>
           </div>
         </section>
 
-        {/* Band: Bangla and English, scrolls on its own, pauses on hover. */}
-        <div className="marquee relative z-10 -my-1 rotate-[-1.2deg] overflow-hidden border-y-2 border-edge bg-pink text-night" role="group" aria-label="One ID for every visit. You decide who sees it. No referral gets lost.">
-          <div className="marquee-track" aria-hidden="true">
-            {[0, 1].map((dup) => (
-              <ul key={dup} className="flex shrink-0 items-center">
-                {BAND.map((b) => (
-                  <li key={b + dup} className="flex items-center py-3 text-3xl font-extrabold whitespace-nowrap [font-stretch:80%] sm:text-4xl">
-                    <span className="px-6">{b}</span>
-                    <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="currentColor" /></svg>
-                  </li>
-                ))}
-              </ul>
+        {/* Auto-playing Live Walkthrough (Why, How, Who Benefits) */}
+        <section className="mx-auto max-w-7xl px-5 pt-12 pb-4 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
+          <LiveWalkthroughPlayer />
+        </section>
+
+        {/* Visual Core Features Bento */}
+        <section className="mx-auto max-w-7xl px-5 pt-14 pb-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Built for everyone in care")}</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Why patients, doctors, and pharmacies join Saathi.")}</h2>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-success-soft text-success"><UserRound className="size-5" /></span>
+                  <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-bold text-success">{t("Free forever")}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold">{t("For Patients")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Never lose a prescription or repeat an expensive lab test again. Keep your Care Passport free forever and control who sees your history.")}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">QR Passport</span>
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">7d / 30d / 90d Consent</span>
+                </div>
+              </div>
+              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
+                <Link to="/login">{t("Create patient Care Passport")} <ArrowRight className="ml-1 size-3.5" /></Link>
+              </Button>
+            </div>
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-teal-soft text-teal-soft-foreground"><Stethoscope className="size-5" /></span>
+                  <span className="rounded-full bg-teal-soft px-2.5 py-0.5 text-[11px] font-bold text-teal-soft-foreground">BMDC Verified</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold">{t("For Doctors & Clinics")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Scan any patient's QR for instant allergies & consented history, send tracked specialist referrals, and keep follow-ups in CareLoop.")}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Allergy Alerts</span>
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Referral Loop</span>
+                </div>
+              </div>
+              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
+                <Link to="/login">{t("Register with BMDC")} <ArrowRight className="ml-1 size-3.5" /></Link>
+              </Button>
+            </div>
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-warning-soft text-warning"><Pill className="size-5" /></span>
+                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">24h Verified</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold">{t("For Pharmacies")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Show 24-hour verified stock to nearby patients searching for urgent medicines and answer direct availability requests in seconds.")}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Generic Search</span>
+                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Direct Requests</span>
+                </div>
+              </div>
+              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
+                <Link to="/login">{t("Explore pharmacy portal")} <ArrowRight className="ml-1 size-3.5" /></Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Problem vs Solution */}
+        <section id="problem" className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Why Saathi")}</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Care in Bangladesh should follow the patient, not stay in paper files.")}</h2>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {PROBLEM_VS_SOLUTION.map((item) => (
+              <div key={item.problem} className="grid gap-3 rounded-2xl border border-border bg-card p-5 shadow-card sm:grid-cols-2">
+                <div className="rounded-xl bg-danger-soft/65 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-danger uppercase">
+                    <FileWarning className="size-3.5" aria-hidden /> {t("Today")}
+                  </div>
+                  <p className="mt-1.5 text-sm font-medium text-foreground">{t(item.problem)}</p>
+                </div>
+                <div className="rounded-xl bg-teal-soft/65 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-teal-soft-foreground uppercase">
+                    <Check className="size-3.5" aria-hidden /> {t("With Saathi")}
+                  </div>
+                  <p className="mt-1.5 text-sm font-medium text-foreground">{t(item.solution)}</p>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Journey: a real sequence, so the numbers stay. */}
-        <section id="journey" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <h2 className="display-2 max-w-3xl text-5xl leading-[0.95] font-extrabold text-balance sm:text-6xl">{t("One patient, six steps, nothing lost in between.")}</h2>
-          <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("The dashboard’s “My care journey” panel is computed from the same records, so it moves as other roles act.")}</p>
-          <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Interactive Product Sandbox */}
+        <section id="sandbox" className="border-y border-border bg-muted/35">
+          <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Interactive preview")}</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("See how Saathi works before you sign in.")}</h2>
+              <p className="mt-3 text-base text-muted-foreground">{t("Switch between the four core workflows below to preview how patients, doctors, and pharmacies stay connected.")}</p>
+            </div>
+            <ProductSandbox />
+          </div>
+        </section>
+
+        {/* Journey */}
+        <section id="journey" className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Patient journey")}</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("One patient, six steps, nothing lost in between.")}</h2>
+            <p className="mt-3 text-base text-muted-foreground">{t("The dashboard’s “My care journey” panel is computed from the same records, so it moves as other roles act.")}</p>
+          </div>
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {JOURNEY.map((s, i) => (
               <li
                 key={s.title}
-                className={`brut-card relative rounded-2xl p-6 pt-9 transition-transform duration-200 hover:rotate-0 ${i % 2 ? "rotate-[1.2deg]" : "-rotate-[1.2deg]"} ${s.tone}`}
+                className="rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop"
               >
-                <span className="absolute -top-8 right-4 text-7xl leading-none font-black text-background [-webkit-text-stroke:2.5px_var(--edge)]" aria-hidden="true">{t(String(i + 1))}</span>
-                <span className="sr-only">{t("Step")} {i + 1}: </span>
-                <h3 className="text-2xl leading-tight font-extrabold">{t(s.title)}</h3>
-                <p className="mt-2 leading-relaxed opacity-90">{t(s.text)}</p>
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-bold text-teal-soft-foreground">
+                    {t("Step")} {t(String(i + 1))}
+                  </span>
+                  <span className="text-xl font-bold text-muted-foreground/30 tabular-nums">0{i + 1}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{t(s.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(s.text)}</p>
               </li>
             ))}
           </ol>
         </section>
 
+        {/* Sustainable Business Model & Pilot Pricing */}
+        <section id="business" className="border-t border-border bg-muted/35">
+          <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Sustainable business model")}</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Free for patients. Affordable subscriptions for clinics & pharmacies.")}</h2>
+                <p className="mt-3 text-sm text-muted-foreground">{t("Pilot pricing assumptions: break-even at ~48 paying clinics with BDT 350 variable cost per active clinic.")}</p>
+              </div>
+              <div className="inline-flex rounded-xl border border-border bg-card p-1 text-xs font-semibold">
+                <button type="button" onClick={() => setAnnual(false)} className={`rounded-lg px-3 py-1.5 transition-colors ${!annual ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("Monthly")}</button>
+                <button type="button" onClick={() => setAnnual(true)} className={`rounded-lg px-3 py-1.5 transition-colors ${annual ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("Yearly (2 months free)")}</button>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card">
+                <span className="text-xs font-bold text-primary uppercase">{t("Patient")}</span>
+                <div className="mt-3 text-3xl font-extrabold text-foreground">{t("Free")}</div>
+                <p className="mt-1 text-xs text-muted-foreground">{t("Forever free for citizens")}</p>
+                <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Care Passport QR & timeline")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Consent & access audit log")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Medicine Finder & CareLoop")}</li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card">
+                <span className="text-xs font-bold text-info uppercase">{t("Pharmacy")}</span>
+                <div className="mt-3 text-3xl font-extrabold text-foreground tabular-nums">
+                  {annual ? "BDT 7,000" : "BDT 700"}
+                  <span className="text-xs font-normal text-muted-foreground">/{annual ? t("yr") : t("mo")}</span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">{t("Neighbourhood pharmacies")}</p>
+                <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("24h verified stock badge")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Direct patient stock requests")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Local demand insights")}</li>
+                </ul>
+              </div>
+
+              <div className="relative flex flex-col rounded-2xl border-2 border-primary bg-card p-6 shadow-pop">
+                <span className="absolute -top-3 right-5 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">{t("Core wedge")}</span>
+                <span className="text-xs font-bold text-primary uppercase">{t("Independent Clinic")}</span>
+                <div className="mt-3 text-3xl font-extrabold text-foreground tabular-nums">
+                  {annual ? "BDT 12,000" : "BDT 1,200"}
+                  <span className="text-xs font-normal text-muted-foreground">/{annual ? t("yr") : t("mo")}</span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">{t("District clinics & specialists")}</p>
+                <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("QR Passport scanner & history")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Specialist referral & summaries")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("CareLoop follow-up reminders")}</li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col rounded-2xl border border-border bg-sidebar p-6 text-white shadow-card">
+                <span className="text-xs font-bold text-teal-soft uppercase">{t("Diagnostic & Multi-branch")}</span>
+                <div className="mt-3 text-3xl font-extrabold">{t("Custom")}</div>
+                <p className="mt-1 text-xs text-white/70">{t("Hospital & lab networks")}</p>
+                <ul className="mt-5 space-y-2 text-xs text-white/80">
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-teal-soft" /> {t("Cross-branch Care Passport")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-teal-soft" /> {t("Network referral analytics")}</li>
+                  <li className="flex items-center gap-2"><Check className="size-3.5 text-teal-soft" /> {t("SDG 3.8 impact reporting")}</li>
+                </ul>
+              </div>
+            </div>
+
+            <ClinicRoiCalculator />
+          </div>
+        </section>
+
         {/* Roles */}
-        <section id="roles" className="border-y-2 border-edge bg-card">
-          <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-            <h2 className="display-2 max-w-3xl text-5xl leading-[0.95] font-extrabold text-balance sm:text-6xl">{t("Pick a role and see the same journey from their side.")}</h2>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("Each role opens straight into its own dashboard. Data is shared between roles in your browser, and Reset demo restores it.")}</p>
-            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <section id="roles" className="border-t border-border bg-background">
+          <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Who uses it")}</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Pick a role and see the same journey from their side.")}</h2>
+              <p className="mt-3 text-base text-muted-foreground">{t("Each role opens straight into its own dashboard. Data is shared between roles in your browser, and Reset demo restores it.")}</p>
+            </div>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {ROLES.map((r) => {
-                const tile = ROLE_TILES[r.role] ?? { icon: Building2, tone: "bg-sun text-night" };
+                const tile = ROLE_TILES[r.role] ?? { icon: Building2, tone: "bg-teal-soft text-teal-soft-foreground" };
                 const Icon = tile.icon;
                 return (
                   <button
                     key={r.role}
                     type="button"
                     onClick={() => enter(r.role)}
-                    className={`press group flex min-h-52 flex-col items-start rounded-2xl p-6 text-left ${tile.tone}`}
+                    className="group flex flex-col items-start rounded-2xl border border-border bg-card p-6 text-left shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-pop focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
-                    <span className="sticker grid size-12 place-items-center rounded-xl bg-card text-foreground transition-transform group-hover:rotate-12">
-                      <Icon className="size-6" />
-                    </span>
-                    <span className="mt-auto block pt-8 text-3xl leading-none font-extrabold [font-stretch:85%]">{t("Enter as")} {t(r.label)}</span>
-                    <span className="mt-2 block text-sm leading-snug font-medium opacity-90">{t(r.blurb)}</span>
+                    <div className="flex w-full items-center justify-between">
+                      <span className={`grid size-11 place-items-center rounded-xl ${tile.tone}`}>
+                        <Icon className="size-5" aria-hidden />
+                      </span>
+                      <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
+                    </div>
+                    <span className="mt-6 block text-xl font-bold text-foreground">{t("Enter as")} {t(r.label)}</span>
+                    <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{t(r.blurb)}</span>
                   </button>
                 );
               })}
@@ -203,21 +498,25 @@ function Landing() {
         </section>
 
         {/* Privacy */}
-        <section id="privacy" className="mx-auto max-w-7xl px-5 py-20 lg:py-28">
-          <div className="brut-card brut-card-lg relative grid gap-12 overflow-hidden rounded-3xl bg-night p-8 text-paper [--edge:oklch(0.97_0.04_100)] [--hard:oklch(0.7_0.24_3)] lg:grid-cols-[0.8fr_1.2fr] lg:p-14">
-            <div className="relative">
-              <KeyBadge />
-              <h2 className="display-2 mt-8 text-5xl leading-[0.95] font-extrabold text-balance text-sun sm:text-6xl">{t("The patient holds the key.")}</h2>
-              <p className="mt-4 max-w-sm text-lg leading-relaxed text-paper/80">{t("Clinical content stays hidden from a receiving clinic until the patient approves it.")}</p>
+        <section id="privacy" className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
+          <div className="grid gap-10 overflow-hidden rounded-3xl bg-sidebar p-8 text-white shadow-pop lg:grid-cols-[0.85fr_1.15fr] lg:p-14">
+            <div className="flex flex-col justify-center">
+              <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-teal-soft">
+                <KeyRound className="size-6" aria-hidden />
+              </span>
+              <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{t("The patient holds the key.")}</h2>
+              <p className="mt-3 max-w-sm text-base leading-relaxed text-white/75">{t("Clinical content stays hidden from a receiving clinic until the patient approves it.")}</p>
             </div>
-            <dl className="grid content-center gap-4">
+            <dl className="grid gap-4 sm:grid-cols-2">
               {PRIVACY.map((p) => (
-                <div key={p.title} className="flex items-start gap-4 rounded-xl border-2 border-paper/30 bg-paper/5 p-4">
-                  <span className="sticker mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-jade text-night [--hard:oklch(0.97_0.04_100)]"><Check className="size-4" strokeWidth={3} /></span>
-                  <div>
-                    <dt className="text-lg leading-snug font-bold">{t(p.title)}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-paper/75">{t(p.text)}</dd>
+                <div key={p.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-white">
+                      <Check className="size-3.5" strokeWidth={2.5} />
+                    </span>
+                    <dt className="text-sm font-bold text-white">{t(p.title)}</dt>
                   </div>
+                  <dd className="mt-2 text-xs leading-relaxed text-white/70">{t(p.text)}</dd>
                 </div>
               ))}
             </dl>
@@ -225,13 +524,17 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="overflow-hidden border-t-2 border-edge bg-sun text-night">
-        <div className="mx-auto max-w-7xl px-5 pt-12">
-          <p className="max-w-lg text-sm leading-relaxed font-medium">
-            {t("Aethermind 2026 Round 1 prototype. No backend, no AI and no real patient data. Voice input and QR scanning are simulated and labelled as prototype features.")}
-          </p>
-          <p aria-hidden="true" className="wordmark mt-4 -mb-[0.16em] text-[clamp(5rem,19vw,18rem)] leading-[0.8] font-extrabold tracking-tighter whitespace-nowrap [font-stretch:75%]">
-            Saathi <span className="font-bn font-black tracking-normal">সাথী</span>
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-8">
+          <SaathiLogo subtitle="Connected Care" />
+          <nav className="flex flex-wrap items-center gap-6 text-xs font-medium text-muted-foreground" aria-label="Footer">
+            <a href="#problem" className="hover:text-foreground">{t("Why Saathi")}</a>
+            <a href="#sandbox" className="hover:text-foreground">{t("How it works")}</a>
+            <a href="#business" className="hover:text-foreground">{t("Business model")}</a>
+            <a href="#roles" className="hover:text-foreground">{t("Live demo")}</a>
+          </nav>
+          <p className="text-xs text-muted-foreground">
+            © 2026 Saathi · Team Hocrux
           </p>
         </div>
       </footer>
@@ -239,138 +542,260 @@ function Landing() {
   );
 }
 
-/** A circular text badge that turns slowly around a key. */
-function KeyBadge() {
+/** Interactive sandbox right on the landing page so visitors can click through the 4 core workflows before logging in. */
+function ProductSandbox() {
+  const t = useT();
+  const [tab, setTab] = useState<(typeof SANDBOX_TABS)[number]["id"]>("passport");
+  const [consentApproved, setConsentApproved] = useState(false);
+
   return (
-    <div className="relative grid size-40 place-items-center" aria-hidden="true">
-      <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 size-full">
-        <defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
-        <text fontSize="19" fontWeight="800" fill="oklch(0.87 0.18 92)" letterSpacing="2">
-          <textPath href="#ring">only you can revoke it • আপনার হাতেই চাবি •</textPath>
-        </text>
-      </svg>
-      <span className="sticker grid size-16 -rotate-12 place-items-center rounded-full bg-pink text-night [--hard:oklch(0.97_0.04_100)] [--edge:oklch(0.97_0.04_100)]"><KeyRound className="size-8" /></span>
+    <div className="mt-10 rounded-3xl border border-border bg-card p-4 shadow-pop sm:p-6">
+      <div className="flex flex-wrap gap-2 border-b border-border pb-4">
+        {SANDBOX_TABS.map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                active ? "bg-primary text-white shadow-sm" : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Icon className="size-4" aria-hidden />
+              {t(item.label)}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="pt-6">
+        {tab === "passport" && (
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-2.5 py-0.5 text-[11px] font-bold text-teal-soft-foreground">
+                <Activity className="size-3.5" /> {t("Unified Patient Record")}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold">{t("One Care Passport across all clinics")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t("Every clinic visit, prescription, lab report, and referral attaches to one patient ID. Doctors see emergency info immediately, and full history only with consent.")}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                <span className="rounded-lg border border-border bg-muted/40 px-3 py-1.5 font-medium">B+ · Penicillin Allergy</span>
+                <span className="rounded-lg border border-border bg-muted/40 px-3 py-1.5 font-medium">3 Prescriptions</span>
+                <span className="rounded-lg border border-border bg-muted/40 px-3 py-1.5 font-medium">2 Lab Reports</span>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border bg-muted/30 p-4 text-xs">
+              <div className="flex items-center justify-between border-b border-border pb-2.5 font-semibold">
+                <span>Timeline · Demo Patient (SCP-1001)</span>
+                <span className="text-primary">Live Sample</span>
+              </div>
+              <ul className="mt-3 space-y-2.5">
+                <li className="flex justify-between rounded-lg bg-card p-2.5 shadow-sm"><span><b>Lipid Profile</b> · Chattogram Lab</span><span className="text-muted-foreground">11d ago</span></li>
+                <li className="flex justify-between rounded-lg bg-card p-2.5 shadow-sm"><span><b>Cardiology Referral</b> · Port City Heart</span><span className="text-success font-semibold">Completed</span></li>
+                <li className="flex justify-between rounded-lg bg-card p-2.5 shadow-sm"><span><b>Rx: Atorvastatin 10mg</b> · Dr. Sarah</span><span className="text-muted-foreground">Active</span></li>
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {tab === "consent" && (
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-2.5 py-0.5 text-[11px] font-bold text-info">
+                <Lock className="size-3.5" /> {t("Zero-Trust Privacy")}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold">{t("Try approving a clinic request right here")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t("When a specialist clinic requests access, clinical notes stay locked until the patient clicks Allow and chooses how many days to share.")}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-muted/30 p-4 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
+                <div>
+                  <div className="font-bold">Port City Heart Centre</div>
+                  <div className="text-xs text-muted-foreground">Requested: Labs & Visit History · 30 days</div>
+                </div>
+                {consentApproved ? (
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">
+                      <Check className="size-3.5" /> Approved (30d)
+                    </span>
+                    <Button size="sm" variant="outline" onClick={() => setConsentApproved(false)}><X className="size-3.5" /> Revoke</Button>
+                  </div>
+                ) : (
+                  <Button size="sm" onClick={() => setConsentApproved(true)}>Approve sharing</Button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "referral" && (
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-bold text-success">
+                <RouteIcon className="size-3.5" /> {t("Closed-Loop Care")}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold">{t("Referrals & CareLoop never drop a patient")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t("Every referral moves through Sent → Accepted → Booked → Consulted → Summary Returned. Overdue follow-ups trigger CareLoop alerts automatically.")}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-muted/30 p-4 text-xs">
+              <div className="space-y-2">
+                {["1. Referring doctor sends cardiology referral", "2. Patient approves sharing (30 days)", "3. Specialist consults & returns summary", "4. CareLoop schedules 14-day follow-up"].map((s) => (
+                  <div key={s} className="flex items-center gap-2.5 rounded-lg bg-card p-2.5 font-medium shadow-sm">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-white"><Check className="size-3" /></span>
+                    <span>{s}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "medicine" && (
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">
+                <Pill className="size-3.5" /> {t("24h Freshness Rule")}
+              </span>
+              <h3 className="mt-3 text-2xl font-bold">{t("Know which pharmacy actually has the medicine")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t("Search by brand or generic molecule. Stock updated within 24 hours shows Verified; older entries clearly warn 'Unverified, call to confirm'.")}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-muted/30 p-4 text-xs">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between rounded-lg bg-card p-3 shadow-sm">
+                  <div>
+                    <div className="font-bold">Chawkbazar Care Pharmacy</div>
+                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3" /> Seclo 20mg (Omeprazole) · Updated 2h ago</div>
+                  </div>
+                  <span className="rounded-full bg-success-soft px-2.5 py-0.5 font-semibold text-success">In stock</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-card p-3 shadow-sm">
+                  <div>
+                    <div className="font-bold">Agrabad Medico</div>
+                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3" /> Seclo 20mg (Omeprazole) · Updated 3d ago</div>
+                  </div>
+                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 font-semibold text-warning">Unverified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-/**
- * The Care Passport as a physical ticket. Grab the yellow strip and throw it around (it springs back),
- * flip it to see the QR code, and watch it replay the referral journey and get stamped.
- */
-function PassportTicket() {
+/** Interactive Care Passport preview card: replays the 4-step journey and flips to show the QR code. */
+function PassportCardPreview() {
   const t = useT();
   const [step, setStep] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [drag, setDrag] = useState({ x: 0, y: 0, on: false });
-  const start = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStep(4);
       return;
     }
-    const id = window.setInterval(() => setStep((n) => (n + 1) % 7), 1400);
+    const id = window.setInterval(() => setStep((n) => (n + 1) % 7), 1500);
     return () => window.clearInterval(id);
   }, []);
 
   const done = Math.min(step, 4);
   const complete = done === 4;
-  const rot = Math.max(-18, Math.min(18, drag.x * 0.05)) + (drag.on ? 0 : -2);
-  const release = () => setDrag({ x: 0, y: 0, on: false });
 
   return (
-    <div className="relative mx-auto w-full max-w-md pt-4" aria-label="Care Passport preview">
-      <div
-        className="relative"
-        style={{
-          transform: `translate(${drag.x}px, ${drag.y}px) rotate(${rot}deg)`,
-          transition: drag.on ? "none" : "transform 0.7s cubic-bezier(0.34, 1.7, 0.5, 1)",
-        }}
-      >
-        <div className="[perspective:1400px]">
-          <div className="grid transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
-            {/* Front */}
-            <div className="brut-card brut-card-lg relative overflow-hidden rounded-3xl bg-white text-night [backface-visibility:hidden] [grid-area:1/1] [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)]" aria-hidden={flipped}>
-              <div
-                className="flex cursor-grab touch-none items-center justify-between border-b-2 border-night bg-sun px-5 py-3 text-night select-none active:cursor-grabbing"
-                onPointerDown={(e) => {
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  start.current = { x: e.clientX, y: e.clientY };
-                  setDrag({ x: 0, y: 0, on: true });
-                }}
-                onPointerMove={(e) => drag.on && setDrag({ x: e.clientX - start.current.x, y: e.clientY - start.current.y, on: true })}
-                onPointerUp={release}
-                onPointerCancel={release}
-              >
-                <span className="text-lg font-extrabold [font-stretch:85%]">{t("Care Passport")}</span>
-                <span className="text-xs font-bold">{t("Drag me")}</span>
+    <div className="relative mx-auto w-full max-w-md" aria-label="Care Passport preview">
+      <div className="[perspective:1400px]">
+        <div className="grid transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
+          {/* Front */}
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-card text-foreground shadow-pop [backface-visibility:hidden] [grid-area:1/1]" aria-hidden={flipped}>
+            <div className="flex items-center justify-between bg-sidebar px-6 py-4 text-white">
+              <div>
+                <div className="text-[11px] font-semibold tracking-wider text-white/70 uppercase">{t("Care Passport")}</div>
+                <div className="mt-0.5 text-lg font-bold">{t("Demo Patient")}</div>
               </div>
-              <div className="p-6">
-                <p className="font-mono text-xs font-bold opacity-70">SAMPLE-ID-0001</p>
-                <p className="mt-1 text-4xl leading-none font-extrabold tracking-tight [font-stretch:85%]">{t("Demo Patient")}</p>
-
-                <div className="mt-5 rounded-xl border-2 border-dashed border-night bg-[oklch(0.91_0.09_15)] p-3.5 text-sm">
-                  <p className="font-extrabold text-[oklch(0.45_0.22_25)]">{t("Emergency card")}</p>
-                  <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
-                    <dt className="opacity-70">{t("Blood group")}</dt><dd className="font-bold">B+</dd>
-                    <dt className="opacity-70">{t("Allergy")}</dt><dd className="font-bold">{t("Penicillin")}</dd>
-                    <dt className="opacity-70">{t("Condition")}</dt><dd className="font-bold">{t("Type 2 diabetes")}</dd>
-                  </dl>
-                </div>
-
-                <div className="mt-5 h-3 overflow-hidden rounded-full border-2 border-night bg-[oklch(0.93_0.04_165)]" role="progressbar" aria-valuemin={0} aria-valuemax={4} aria-valuenow={done} aria-label="Journey progress">
-                  <div className="h-full bg-pink transition-[width] duration-700 ease-out" style={{ width: `${(done / 4) * 100}%` }} />
-                </div>
-
-                <ol className="mt-4 space-y-2.5">
-                  {PASSPORT_EVENTS.map((e, i) => {
-                    const isDone = i < done;
-                    return (
-                      <li key={e.text} className="flex items-center gap-3 text-sm font-medium">
-                        <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 border-night transition-all duration-300 ${isDone ? "bg-jade" : "border-dashed"}`}>
-                          {isDone ? <Check className="size-3.5" strokeWidth={3} /> : <Clock className="size-3.5 opacity-60" />}
-                        </span>
-                        <span className={isDone ? "" : "opacity-60"}>{t(e.text)}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
-                {complete && (
-                  <div key={step} className="stamp-in pointer-events-none absolute right-4 bottom-5 grid place-items-center rounded-xl border-[3px] border-[oklch(0.5_0.24_20)] bg-white/70 px-3 py-1.5 text-center text-[oklch(0.5_0.24_20)]" aria-live="polite">
-                    <span className="text-2xl leading-none font-black [font-stretch:75%]">{t("Journey complete")}</span>
-                    <span className="text-[10px] font-bold">{t("Summary sent to referring doctor")}</span>
-                  </div>
-                )}
-              </div>
+              <span className="rounded-full bg-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">SCP-1001</span>
             </div>
 
-            {/* Back */}
-            <div className="brut-card brut-card-lg grid place-items-center rounded-3xl bg-pink p-8 text-night [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)] [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)]" aria-hidden={!flipped}>
-              <div className="text-center">
-                <div className="sticker mx-auto inline-block rounded-2xl bg-white p-4 [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)]">
-                  <QRCodeSVG value="SAMPLE-ID-0001" size={190} bgColor="#ffffff" fgColor="#17112e" />
-                </div>
-                <p className="mt-5 text-3xl leading-none font-extrabold [font-stretch:80%]">{t("The code holds an ID. Nothing else.")}</p>
-                <p className="mt-2 text-sm font-medium">{t("Names, history and results never travel inside it.")}</p>
+            <div className="p-6">
+              <div className="rounded-2xl border border-danger/20 bg-danger-soft/70 p-3.5 text-xs">
+                <p className="font-bold tracking-wide text-danger uppercase">{t("Emergency card")}</p>
+                <dl className="mt-2 grid grid-cols-3 gap-2">
+                  <div>
+                    <dt className="text-muted-foreground">{t("Blood group")}</dt>
+                    <dd className="mt-0.5 font-bold text-foreground">B+</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">{t("Allergy")}</dt>
+                    <dd className="mt-0.5 font-bold text-foreground">{t("Penicillin")}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">{t("Condition")}</dt>
+                    <dd className="mt-0.5 font-bold text-foreground">{t("Type 2 diabetes")}</dd>
+                  </div>
+                </dl>
               </div>
+
+              <div className="mt-5 flex items-center justify-between text-xs font-medium text-muted-foreground">
+                <span>{t("Referral journey")}</span>
+                <span className="font-semibold text-primary tabular-nums">{done}/4</span>
+              </div>
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={4} aria-valuenow={done} aria-label="Journey progress">
+                <div className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${(done / 4) * 100}%` }} />
+              </div>
+
+              <ol className="mt-4 space-y-2.5">
+                {PASSPORT_EVENTS.map((e, i) => {
+                  const isDone = i < done;
+                  return (
+                    <li key={e.text} className="flex items-center gap-3 text-sm">
+                      <span className={`grid size-6 shrink-0 place-items-center rounded-full transition-colors duration-300 ${isDone ? "bg-primary text-white" : "border border-border bg-muted text-muted-foreground"}`}>
+                        {isDone ? <Check className="size-3.5" strokeWidth={2.5} /> : <Clock className="size-3.5" />}
+                      </span>
+                      <span className={isDone ? "font-medium text-foreground" : "text-muted-foreground"}>{t(e.text)}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {complete && (
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-success/25 bg-success-soft px-3 py-2 text-xs font-semibold text-success" aria-live="polite">
+                  <BadgeCheck className="size-4 shrink-0" />
+                  <span>{t("Journey complete")} · {t("Summary sent to referring doctor")}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Back */}
+          <div className="grid place-items-center rounded-3xl border border-border bg-sidebar p-8 text-white shadow-pop [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)]" aria-hidden={!flipped}>
+            <div className="text-center">
+              <div className="mx-auto inline-block rounded-2xl bg-white p-4 shadow-md">
+                <QRCodeSVG value="SAMPLE-ID-0001" size={184} bgColor="#ffffff" fgColor="#0f172a" />
+              </div>
+              <p className="mt-5 text-xl font-bold text-white">{t("The code holds an ID. Nothing else.")}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/75">{t("Names, history and results never travel inside it.")}</p>
             </div>
           </div>
         </div>
-      <div className="float-soft sticker absolute -bottom-5 -left-7 hidden items-center gap-2 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-night [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)] [--r:-6deg] sm:flex">
-        <BadgeCheck className="size-4" /> {t("Access approved for 30 days")}
-      </div>
-      <div className="float-soft sticker absolute -top-2 right-24 hidden items-center gap-2 rounded-xl bg-sun px-3 py-2 text-xs font-bold text-night [--edge:oklch(0.2_0.07_285)] [--hard:oklch(0.2_0.07_285)] [--r:5deg] [animation-delay:-2.5s] sm:flex">
-        <Lock className="size-4" /> {t("Only you can revoke it")}
       </div>
 
-      </div>
-
-      <div className="mt-7 flex items-center justify-center gap-4">
-        <Button type="button" variant="outline" size="sm" className="bg-paper text-night" onClick={() => setFlipped((v) => !v)} aria-pressed={flipped}>
-          <RefreshCw className="size-4" /> {flipped ? t("Show the front") : t("Flip it over")}
+      <div className="mt-4 flex items-center justify-between px-1">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Lock className="size-3.5 text-primary" />
+          <span>{t("Access approved for 30 days")}</span>
+        </div>
+        <Button type="button" variant="outline" size="sm" className="gap-1.5 bg-card font-semibold" onClick={() => setFlipped((v) => !v)} aria-pressed={flipped}>
+          <RefreshCw className="size-3.5" /> {flipped ? t("Show the front") : t("Flip it over")}
         </Button>
-        <p className="text-xs font-medium text-paper/80">{t("Sample data")}</p>
       </div>
     </div>
   );
