@@ -93,7 +93,7 @@ export function JourneyTracker({ patientId }: { patientId: string }) {
       <ol className="grid gap-x-6 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
         {STEPS.map((label, i) => (
           <li key={label} className={cn("flex items-center gap-2 text-sm", done[i] ? "text-foreground" : "text-muted-foreground")}>
-            <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border text-[11px] font-semibold", done[i] ? "border-teal bg-teal text-teal-foreground" : i === next ? "border-teal text-teal" : "bg-card")}>{done[i] ? <Check className="size-3.5" aria-label={t("done")} /> : i + 1}</span>
+            <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border text-[11px] font-semibold", done[i] ? "border-teal bg-teal text-teal-foreground" : i === next ? "border-teal text-teal" : "bg-card/60 backdrop-blur-xl")}>{done[i] ? <Check className="size-3.5" aria-label={t("done")} /> : i + 1}</span>
             <span className={i === next ? "font-medium" : undefined}>{t(label)}{i === next && <span className="ml-1.5 text-xs text-teal">· {t("next")}</span>}</span>
           </li>
         ))}

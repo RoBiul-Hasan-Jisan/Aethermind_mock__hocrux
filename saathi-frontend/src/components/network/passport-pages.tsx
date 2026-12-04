@@ -39,7 +39,7 @@ export function CarePassportPage() {
       <SampleNote />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
         <div className="space-y-4">
-          <section className="overflow-hidden rounded-2xl border bg-card shadow-card" aria-label="Care Passport card">
+          <section className="overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-xl shadow-card" aria-label="Care Passport card">
             <div className="flex items-center justify-between bg-primary px-5 py-3 text-primary-foreground">
               <span className="text-xs font-semibold tracking-wide uppercase">Saathi Care Passport</span>
               <ShieldCheck className="size-4" aria-hidden />

@@ -110,14 +110,14 @@ export function PricingPage() {
     <PageContainer>
       <PageHeader title={t("Plans & Pricing")} subtitle={t("Subscription tiers for clinics and pharmacies. Patients keep free access to their Care Passport.")} demo={false} />
       <SampleNote>{t("Prices are not set yet. They will be decided after we talk to clinics and pharmacies, so no amounts are shown.")}</SampleNote>
-      <div className="inline-flex rounded-lg border bg-card p-1" role="group" aria-label={t("Billing period")}>
+      <div className="inline-flex rounded-lg border bg-card/60 backdrop-blur-xl p-1" role="group" aria-label={t("Billing period")}>
         {(["monthly", "yearly"] as const).map((b) => (
           <Button key={b} size="sm" variant={billing === b ? "default" : "ghost"} aria-pressed={billing === b} onClick={() => setBilling(b)}>{t(b === "monthly" ? "Monthly" : "Yearly")}</Button>
         ))}
       </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((p) => (
-          <article key={p.id} className={cn("flex flex-col rounded-xl border bg-card p-5 shadow-card", chosen === p.id && "ring-2 ring-teal")}>
+          <article key={p.id} className={cn("flex flex-col rounded-xl border bg-card/60 backdrop-blur-xl p-5 shadow-card", chosen === p.id && "ring-2 ring-teal")}>
             <h3 className="text-base font-semibold">{t(p.name)}</h3>
             <p className="text-xs text-muted-foreground">{t(p.for)}</p>
             <div className="my-4 rounded-lg bg-muted/50 px-3 py-2 text-sm"><span className="font-medium">{t("Price: to be validated")}</span><span className="block text-xs text-muted-foreground">{billing === "monthly" ? t("billed monthly") : t("billed yearly")}</span></div>
