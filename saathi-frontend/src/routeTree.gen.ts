@@ -10,16 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AnalyticsRouteImport } from './routes/analytics'
-import { Route as AppointmentsRouteImport } from './routes/appointments'
-import { Route as AvailabilityRouteImport } from './routes/availability'
-import { Route as ConversationsRouteImport } from './routes/conversations'
-import { Route as DoctorsRouteImport } from './routes/doctors'
-import { Route as HelpRouteImport } from './routes/help'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as PatientsRouteImport } from './routes/patients'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSectionRouteImport } from './routes/admin.$section'
 import { Route as DoctorIndexRouteImport } from './routes/doctor.index'
@@ -40,54 +31,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AnalyticsRoute = AnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppointmentsRoute = AppointmentsRouteImport.update({
-  id: '/appointments',
-  path: '/appointments',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AvailabilityRoute = AvailabilityRouteImport.update({
-  id: '/availability',
-  path: '/availability',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConversationsRoute = ConversationsRouteImport.update({
-  id: '/conversations',
-  path: '/conversations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DoctorsRoute = DoctorsRouteImport.update({
-  id: '/doctors',
-  path: '/doctors',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HelpRoute = HelpRouteImport.update({
-  id: '/help',
-  path: '/help',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PatientsRoute = PatientsRouteImport.update({
-  id: '/patients',
-  path: '/patients',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -163,16 +109,7 @@ const DoctorPatientIdRoute = DoctorPatientIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/appointments': typeof AppointmentsRoute
-  '/availability': typeof AvailabilityRoute
-  '/conversations': typeof ConversationsRoute
-  '/doctors': typeof DoctorsRoute
-  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
-  '/patients': typeof PatientsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
   '/lab/$section': typeof LabSectionRoute
@@ -190,16 +127,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/appointments': typeof AppointmentsRoute
-  '/availability': typeof AvailabilityRoute
-  '/conversations': typeof ConversationsRoute
-  '/doctors': typeof DoctorsRoute
-  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
-  '/patients': typeof PatientsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
   '/lab/$section': typeof LabSectionRoute
@@ -218,16 +146,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/analytics': typeof AnalyticsRoute
-  '/appointments': typeof AppointmentsRoute
-  '/availability': typeof AvailabilityRoute
-  '/conversations': typeof ConversationsRoute
-  '/doctors': typeof DoctorsRoute
-  '/help': typeof HelpRoute
   '/login': typeof LoginRoute
-  '/patients': typeof PatientsRoute
-  '/services': typeof ServicesRoute
-  '/settings': typeof SettingsRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
   '/lab/$section': typeof LabSectionRoute
@@ -247,16 +166,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/analytics'
-    | '/appointments'
-    | '/availability'
-    | '/conversations'
-    | '/doctors'
-    | '/help'
     | '/login'
-    | '/patients'
-    | '/services'
-    | '/settings'
     | '/admin/$section'
     | '/doctor/$section'
     | '/lab/$section'
@@ -274,16 +184,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/analytics'
-    | '/appointments'
-    | '/availability'
-    | '/conversations'
-    | '/doctors'
-    | '/help'
     | '/login'
-    | '/patients'
-    | '/services'
-    | '/settings'
     | '/admin/$section'
     | '/doctor/$section'
     | '/lab/$section'
@@ -301,16 +202,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/analytics'
-    | '/appointments'
-    | '/availability'
-    | '/conversations'
-    | '/doctors'
-    | '/help'
     | '/login'
-    | '/patients'
-    | '/services'
-    | '/settings'
     | '/admin/$section'
     | '/doctor/$section'
     | '/lab/$section'
@@ -329,16 +221,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AnalyticsRoute: typeof AnalyticsRoute
-  AppointmentsRoute: typeof AppointmentsRoute
-  AvailabilityRoute: typeof AvailabilityRoute
-  ConversationsRoute: typeof ConversationsRoute
-  DoctorsRoute: typeof DoctorsRoute
-  HelpRoute: typeof HelpRoute
   LoginRoute: typeof LoginRoute
-  PatientsRoute: typeof PatientsRoute
-  ServicesRoute: typeof ServicesRoute
-  SettingsRoute: typeof SettingsRoute
   AdminSectionRoute: typeof AdminSectionRoute
   DoctorSectionRoute: typeof DoctorSectionRoute
   LabSectionRoute: typeof LabSectionRoute
@@ -364,74 +247,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/analytics': {
-      id: '/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof AnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/appointments': {
-      id: '/appointments'
-      path: '/appointments'
-      fullPath: '/appointments'
-      preLoaderRoute: typeof AppointmentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/availability': {
-      id: '/availability'
-      path: '/availability'
-      fullPath: '/availability'
-      preLoaderRoute: typeof AvailabilityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/conversations': {
-      id: '/conversations'
-      path: '/conversations'
-      fullPath: '/conversations'
-      preLoaderRoute: typeof ConversationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/doctors': {
-      id: '/doctors'
-      path: '/doctors'
-      fullPath: '/doctors'
-      preLoaderRoute: typeof DoctorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/help': {
-      id: '/help'
-      path: '/help'
-      fullPath: '/help'
-      preLoaderRoute: typeof HelpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/patients': {
-      id: '/patients'
-      path: '/patients'
-      fullPath: '/patients'
-      preLoaderRoute: typeof PatientsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -537,16 +357,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AnalyticsRoute: AnalyticsRoute,
-  AppointmentsRoute: AppointmentsRoute,
-  AvailabilityRoute: AvailabilityRoute,
-  ConversationsRoute: ConversationsRoute,
-  DoctorsRoute: DoctorsRoute,
-  HelpRoute: HelpRoute,
   LoginRoute: LoginRoute,
-  PatientsRoute: PatientsRoute,
-  ServicesRoute: ServicesRoute,
-  SettingsRoute: SettingsRoute,
   AdminSectionRoute: AdminSectionRoute,
   DoctorSectionRoute: DoctorSectionRoute,
   LabSectionRoute: LabSectionRoute,

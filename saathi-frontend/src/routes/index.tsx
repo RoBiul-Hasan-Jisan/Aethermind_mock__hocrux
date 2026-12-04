@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { roleHome } from "@/lib/hospital-nav";
-import { getSession, hydrateHospital } from "@/services/hospital/store";
+import { getSession, hydrateHospital, whenHydrated } from "@/services/hospital/store";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -13,8 +13,10 @@ function Home() {
   const navigate = useNavigate();
   useEffect(() => {
     hydrateHospital();
-    const s = getSession();
-    navigate({ to: (s ? roleHome(s.role) : "/login") as never, replace: true });
+    void whenHydrated().then(() => {
+      const s = getSession();
+      navigate({ to: (s ? roleHome(s.role) : "/login") as never, replace: true });
+    });
   }, [navigate]);
   return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">Loading…</div>;
 }

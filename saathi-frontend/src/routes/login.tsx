@@ -25,7 +25,6 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const t = useT();
   const navigate = useNavigate();
-  useSession();
   useEffect(() => {
     hydrateHospital();
   }, []);
@@ -38,9 +37,9 @@ function LoginPage() {
           <SaathiLogo subtitle="Hospital Management" />
           <div className="max-w-md rounded-2xl border bg-card/80 p-6 shadow-pop backdrop-blur-sm">
             <p className="text-xs font-medium tracking-wide text-teal uppercase">Saathi Hospital</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">One hospital, every role connected.</h2>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">Every clinic connected. Every patient remembered. Every journey completed.</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Book a serial, get confirmed at reception, see the doctor, collect your prescription and reports — all in one place. This is a demo with sample data stored in your browser.
+              Saathi connects clinics, specialists, laboratories and pharmacies around one patient-controlled Care Passport. This is a static prototype with sample data stored in your browser.
             </p>
           </div>
         </div>
@@ -72,7 +71,7 @@ function LoginPage() {
           </div>
 
           <p className="mt-8 flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="size-3.5" /> Demo only — no real authentication or medical-data protection.
+            <ShieldCheck className="size-3.5" /> Static prototype — sample data only, no real authentication or patient information.
           </p>
         </div>
       </main>

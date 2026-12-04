@@ -17,6 +17,10 @@ import { LabManagementPage, PharmacyPage } from "@/components/hospital/ops-pages
 import { BillingPage } from "@/components/hospital/billing-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 import { ReportsPage, SettingsPage } from "@/components/hospital/reports-pages";
+import { ClinicNetworkPage, ReferralAnalyticsPage } from "@/components/network/referral-pages";
+import { CareLoopBoard } from "@/components/network/careloop-pages";
+import { MedicineNetworkPage } from "@/components/network/medicine-pages";
+import { ImpactDashboardPage, PricingPage } from "@/components/network/impact-pages";
 
 export const Route = createFileRoute("/admin/$section")({
   ssr: false,
@@ -48,6 +52,12 @@ function AdminSection() {
     case "medicines": return <MedicinesAdmin />;
     case "lab-tests": return <LabTestsAdmin />;
     case "activity": return <ActivityLog />;
+    case "network": return <ClinicNetworkPage />;
+    case "referral-analytics": return <ReferralAnalyticsPage />;
+    case "careloop": return <CareLoopBoard audience="admin" />;
+    case "medicine-network": return <MedicineNetworkPage />;
+    case "impact": return <ImpactDashboardPage />;
+    case "pricing": return <PricingPage />;
     default:
       return (
         <PageContainer>

@@ -6,6 +6,7 @@ import { CalendarPage } from "@/components/hospital/calendar-page";
 import { BillingPage } from "@/components/hospital/billing-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 import { ReportsPage } from "@/components/hospital/reports-pages";
+import { CareLoopBoard } from "@/components/network/careloop-pages";
 
 export const Route = createFileRoute("/reception/$section")({
   ssr: false,
@@ -26,6 +27,7 @@ function Section() {
     case "patients": return <RegisterPage />;
     case "queue": return <QueuePage />;
     case "schedules": return <SchedulesPage role="reception" />;
+    case "careloop": return <CareLoopBoard audience="reception" />;
     default:
       return (
         <PageContainer>

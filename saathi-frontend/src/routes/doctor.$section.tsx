@@ -6,6 +6,9 @@ import { BillingPage } from "@/components/hospital/billing-pages";
 import { DoctorProfilePage } from "@/components/hospital/profile-pages";
 import { NotificationsPage } from "@/components/hospital/notification-ui";
 import { ReportsPage } from "@/components/hospital/reports-pages";
+import { PassportScannerPage } from "@/components/network/passport-pages";
+import { ReferralManagementPage, SpecialistNetworkPage } from "@/components/network/referral-pages";
+import { CareLoopBoard } from "@/components/network/careloop-pages";
 
 export const Route = createFileRoute("/doctor/$section")({
   ssr: false,
@@ -25,6 +28,10 @@ function Section() {
     case "prescriptions": return <DoctorPrescriptionsPage />;
     case "labs": return <DoctorLabOrdersPage />;
     case "followups": return <FollowUpsPage />;
+    case "scanner": return <PassportScannerPage />;
+    case "referrals": return <ReferralManagementPage />;
+    case "network": return <SpecialistNetworkPage />;
+    case "careloop": return <CareLoopBoard audience="doctor" />;
     default:
       return (
         <PageContainer>
