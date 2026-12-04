@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LogOut, RotateCcw } from "lucide-react";
+import { Check, LogOut, Moon, Palette, RotateCcw, Sun } from "lucide-react";
 import { toast } from "sonner";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
@@ -13,6 +13,9 @@ import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { AccessibilityToggle } from "@/components/network/access";
 import { DemoGuideButton } from "@/components/network/demo-guide";
+import {
+  Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger,
+} from "@/components/ui/sheet";
 import { useT } from "@/lib/i18n";
 import { ROLES, hospitalNav, roleHome } from "@/lib/hospital-nav";
 import { receptionistCan } from "@/services/hospital/permissions";
@@ -21,6 +24,9 @@ import {
   defaultUserFor, hydrateHospital, resetHospitalData, setSession, useBooting, useHospital, useSession,
 } from "@/services/hospital/store";
 import type { Role } from "@/types/hospital";
+
+type DashboardTheme = "dark" | "light";
+const DASHBOARD_THEME_KEY = "saathi.dashboard-theme";
 
 export const isHospitalPath = (p: string) => /^\/(admin|reception|doctor|patient|lab|pharmacist)(\/|$)/.test(p);
 
@@ -109,8 +115,12 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   const session = useSession();
   const [ready, setReady] = useState(false);
   const booting = useBooting();
+  const [theme, setTheme] = useState<DashboardTheme>("dark");
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
 
   useEffect(() => {
+    const savedTheme = localStorage.getItem(DASHBOARD_THEME_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
     hydrateHospital();
     runReminders(); // follow-up / appointment reminders that are due (each is sent only once)
     setReady(true);
@@ -131,6 +141,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   }
 
   return (
+    <div className={`hospital-dashboard min-h-screen bg-background text-foreground transition-colors duration-300 ${theme === "dark" ? "dark" : ""}`}>
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-r border-sidebar-border">
         <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3">
@@ -152,6 +163,49 @@ export function HospitalShell({ children }: { children: ReactNode }) {
             <RoleSwitcher role={session.role} userId={session.userId} />
           </div>
           <div className="flex items-center gap-1.5">
+            <Sheet open={appearanceOpen} onOpenChange={setAppearanceOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-1.5 text-xs" aria-label={t("Appearance settings")}>
+                  <Palette className="size-3.5" />
+                  <span className="hidden sm:inline">{t("Appearance")}</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent className={theme === "dark" ? "dark" : ""}>
+                <SheetHeader className="pr-10">
+                  <SheetTitle>{t("Appearance")}</SheetTitle>
+                  <SheetDescription>{t("Choose how your dashboard looks.")}</SheetDescription>
+                </SheetHeader>
+                <div className="grid gap-3 px-6 pb-6">
+                  {([
+                    { value: "dark", label: t("Dark theme"), description: t("Easy on the eyes in low light."), Icon: Moon },
+                    { value: "light", label: t("Light theme"), description: t("A bright, classic workspace."), Icon: Sun },
+                  ] as const).map(({ value, label, description, Icon }) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={theme === value}
+                      onClick={() => {
+                        setTheme(value);
+                        localStorage.setItem(DASHBOARD_THEME_KEY, value);
+                        setAppearanceOpen(false);
+                      }}
+                      className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        theme === value ? "border-primary bg-primary/10" : "border-border bg-card"
+                      }`}
+                    >
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-foreground">
+                        <Icon className="size-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold">{label}</span>
+                        <span className="mt-0.5 block text-xs text-muted-foreground">{description}</span>
+                      </span>
+                      {theme === value && <Check className="size-4 text-primary" aria-hidden="true" />}
+                    </button>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
             <DemoGuideButton />
             <AccessibilityToggle />
             <LangToggle />
@@ -173,5 +227,6 @@ export function HospitalShell({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
       </SidebarInset>
     </SidebarProvider>
+    </div>
   );
 }
