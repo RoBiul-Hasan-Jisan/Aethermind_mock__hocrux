@@ -234,6 +234,17 @@
   --dots: oklch(1 0 0 / 0.07);
 }
 
+.hospital-dashboard {
+  --sidebar: oklch(0.145 0.025 215);
+  --sidebar-foreground: oklch(0.91 0.02 195);
+  --sidebar-primary: oklch(0.76 0.12 174);
+  --sidebar-primary-foreground: oklch(0.2 0.035 215);
+  --sidebar-accent: oklch(0.31 0.045 190);
+  --sidebar-accent-foreground: oklch(0.94 0.02 190);
+  --sidebar-border: oklch(0.36 0.025 205);
+  --sidebar-ring: oklch(0.76 0.12 174);
+}
+
 .hospital-dashboard.dark {
   --ink: oklch(0.94 0.02 190);
   --edge: oklch(0.42 0.025 195);
@@ -289,14 +300,6 @@
   --chart-4: oklch(0.8 0.13 78);
   --chart-5: oklch(0.74 0.13 42);
 
-  --sidebar: oklch(0.145 0.025 215);
-  --sidebar-foreground: oklch(0.91 0.02 195);
-  --sidebar-primary: oklch(0.76 0.12 174);
-  --sidebar-primary-foreground: oklch(0.2 0.035 215);
-  --sidebar-accent: oklch(0.31 0.045 190);
-  --sidebar-accent-foreground: oklch(0.94 0.02 190);
-  --sidebar-border: oklch(0.36 0.025 205);
-  --sidebar-ring: oklch(0.76 0.12 174);
   --gold: oklch(0.78 0.12 78);
   --gold-soft: oklch(0.34 0.06 78);
   --shadow-card: 0 1px 2px oklch(0.06 0.025 215 / 0.3), 0 5px 16px oklch(0.06 0.025 215 / 0.18);
