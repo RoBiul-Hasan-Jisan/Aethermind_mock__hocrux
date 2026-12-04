@@ -110,7 +110,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   const session = useSession();
   const [ready, setReady] = useState(false);
   const booting = useBooting();
-  const { theme, toggleTheme } = useSaathiTheme("dark");
+  const { theme, toggleTheme } = useSaathiTheme("light");
 
   useEffect(() => {
     hydrateHospital();

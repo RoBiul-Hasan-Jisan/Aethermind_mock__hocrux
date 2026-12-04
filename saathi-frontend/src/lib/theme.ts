@@ -9,13 +9,16 @@ export function useSaathiTheme(defaultTheme: SaathiTheme) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem(STORAGE_KEY);
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-  }, []);
+    const nextTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : defaultTheme;
+    setTheme(nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+  }, [defaultTheme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     localStorage.setItem(STORAGE_KEY, nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
   };
 
   return { theme, toggleTheme };

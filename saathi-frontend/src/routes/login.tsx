@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Building2, Check, FlaskConical, Pill, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Check, FlaskConical, Moon, Pill, ShieldCheck, Stethoscope, Sun, UserRound } from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession } from "@/services/hospital/store";
 import { PatientAuthCard } from "@/components/hospital/patient-auth";
 import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { useT } from "@/lib/i18n";
+import { useSaathiTheme } from "@/lib/theme";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -32,12 +34,13 @@ const ROLE_STYLE: Record<string, { icon: typeof ShieldCheck; badge: string }> = 
 function LoginPage() {
   const t = useT();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useSaathiTheme("light");
   useEffect(() => {
     hydrateHospital();
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-soft/30 via-background to-background">
+    <div className={`login-page min-h-screen bg-gradient-to-b from-teal-soft/30 via-background to-background ${theme === "dark" ? "dark" : ""}`}>
       <header className="border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <div className="flex items-center gap-4">
@@ -51,6 +54,17 @@ function LoginPage() {
               <ArrowLeft className="size-3.5" aria-hidden />
               {t("Overview")}
             </Link>
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 text-xs"
+              aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+            </Button>
             <LangToggle />
           </div>
         </div>
