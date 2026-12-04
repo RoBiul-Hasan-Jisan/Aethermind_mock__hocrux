@@ -17,7 +17,7 @@ export function ActiveBadge({ active }: { active: boolean }) {
 export function DemoBadge({ className }: { className?: string }) {
   return (
     <span
-      title="Sample data — static mockup"
+      title="Sample data — stored in this browser only"
       className={cn(
         "inline-flex items-center gap-1 rounded-md border border-dashed border-warning/40 bg-warning-soft px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-warning uppercase",
         className,

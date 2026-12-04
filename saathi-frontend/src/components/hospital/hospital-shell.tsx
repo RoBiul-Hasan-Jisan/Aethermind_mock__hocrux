@@ -11,12 +11,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { NotificationBell } from "@/components/hospital/notification-ui";
 import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
+import { AccessibilityToggle } from "@/components/network/access";
 import { useT } from "@/lib/i18n";
 import { ROLES, hospitalNav, roleHome } from "@/lib/hospital-nav";
 import { receptionistCan } from "@/services/hospital/permissions";
 import { runReminders } from "@/services/hospital/reminders";
 import {
-  defaultUserFor, hydrateHospital, resetHospitalData, setSession, useHospital, useSession,
+  defaultUserFor, hydrateHospital, resetHospitalData, setSession, useBooting, useHospital, useSession,
 } from "@/services/hospital/store";
 import type { Role } from "@/types/hospital";
 
@@ -30,9 +31,9 @@ function NavList({ role }: { role: Role }) {
   const receptionists = useHospital((s) => s.receptionists);
   const me = receptionists.find((r) => r.id === session?.userId);
   const items = hospitalNav[role].filter((i) => !i.perm || role !== "reception" || receptionistCan(me, i.perm));
-  return (
+  const renderItems = (list: typeof items) => (
     <SidebarMenu className="gap-0.5">
-      {items.map((item) => {
+      {list.map((item) => {
         const active = item.to === roleHome(role) ? pathname === item.to : pathname.startsWith(item.to);
         return (
           <SidebarMenuItem key={item.to}>
@@ -46,6 +47,19 @@ function NavList({ role }: { role: Role }) {
         );
       })}
     </SidebarMenu>
+  );
+  const plain = items.filter((i) => !i.group);
+  const groups = [...new Set(items.filter((i) => i.group).map((i) => i.group as string))];
+  return (
+    <>
+      {renderItems(plain)}
+      {groups.map((g) => (
+        <div key={g} className="mt-4">
+          <div className="px-2 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase group-data-[collapsible=icon]:hidden">{t(g)}</div>
+          {renderItems(items.filter((i) => i.group === g))}
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -93,6 +107,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   const t = useT();
   const session = useSession();
   const [ready, setReady] = useState(false);
+  const booting = useBooting();
 
   useEffect(() => {
     hydrateHospital();
@@ -105,12 +120,12 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   const pathRole = pathname.split("/")[1] as Role;
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || booting) return;
     if (!session) navigate({ to: "/login" });
     else if (session.role !== pathRole) navigate({ to: roleHome(session.role) as never });
-  }, [ready, session, pathRole, navigate]);
+  }, [ready, booting, session, pathRole, navigate]);
 
-  if (!ready || !session || session.role !== pathRole) {
+  if (!ready || booting || !session || session.role !== pathRole) {
     return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">{t("Loading…")}</div>;
   }
 
@@ -134,6 +149,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
           <SidebarTrigger />
           <RoleSwitcher role={session.role} userId={session.userId} />
           <div className="ml-auto flex items-center gap-2">
+            <AccessibilityToggle />
             <LangToggle />
             <NotificationBell />
             <Button

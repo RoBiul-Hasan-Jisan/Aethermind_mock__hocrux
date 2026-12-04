@@ -1,6 +1,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { format } from "date-fns";
-import { Bell, CalendarCheck, Download, FlaskConical, Pill } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { JourneyTracker, VoicePrototype } from "@/components/network/access";
+import { Bell, CalendarCheck, QrCode, ShieldCheck, Search as SearchIcon, Download, FlaskConical, Pill } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +22,7 @@ import { formatTime12 } from "@/lib/format";
 import { resultVisible } from "@/services/hospital/clinical";
 import { isForSession, markRead } from "@/services/hospital/notifications";
 import { crud, useHospital, useSession } from "@/services/hospital/store";
+import { useT } from "@/lib/i18n";
 import type { LabStatus } from "@/types/hospital";
 
 const LAB_LABEL: Record<LabStatus, string> = {
@@ -81,7 +84,21 @@ function FollowUpBanners() {
 }
 
 /* -------------------------------------------------------------- dashboard */
+function ApprovalBanner() {
+  const t = useT();
+  const session = useSession();
+  const waiting = useHospital((s) => s.consents.filter((c) => c.patientId === session?.userId && c.status === "requested").length);
+  if (waiting === 0) return null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning-soft p-4 text-sm">
+      <span className="flex items-center gap-2"><ShieldCheck className="size-4" aria-hidden /> {waiting} {t("clinic request(s) are waiting for your approval.")}</span>
+      <Button asChild size="sm"><Link to={"/patient/privacy" as never}>{t("Review")}</Link></Button>
+    </div>
+  );
+}
+
 export function PatientDashboard() {
+  const t = useT();
   const session = useSession();
   const m = useMine();
   const n = useNames();
@@ -98,6 +115,14 @@ export function PatientDashboard() {
     <PageContainer>
       <PageHeader title="My health portal" subtitle="Your appointments, prescriptions, reports and notifications in one place." />
       <FollowUpBanners />
+      <ApprovalBanner />
+      <div className="flex flex-wrap gap-3">
+        <Button asChild className="h-12 gap-2 text-base"><Link to={"/patient/passport" as never}><QrCode className="size-5" /> {t("My Care Passport")}</Link></Button>
+        <Button asChild variant="outline" className="h-12 gap-2 text-base"><Link to={"/patient/doctors" as never}><SearchIcon className="size-5" /> {t("Find Doctors")}</Link></Button>
+        <Button asChild variant="outline" className="h-12 gap-2 text-base"><Link to={"/patient/medicines" as never}><Pill className="size-5" /> {t("Medicine Finder")}</Link></Button>
+        <VoicePrototype />
+      </div>
+      {session?.role === "patient" && <JourneyTracker patientId={session.userId} />}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Upcoming appointments" value={m.appointments.filter((a) => ["pending", "confirmed"].includes(a.status)).length} icon={CalendarCheck} />
         <StatCard label="Prescriptions" value={m.prescriptions.length} icon={Pill} />
