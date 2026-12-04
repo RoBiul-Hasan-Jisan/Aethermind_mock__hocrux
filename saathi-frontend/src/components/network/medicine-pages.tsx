@@ -181,7 +181,7 @@ export function PatientRequestsPage() {
       {mine.length === 0 ? <Panel><EmptyState icon={PillIcon} title={t("No requests")} /></Panel> : (
         <ul className="space-y-3">
           {mine.map((r) => (
-            <li key={r.id} className="rounded-xl border bg-card/60 backdrop-blur-xl p-4 shadow-card">
+            <li key={r.id} className="rounded-xl border bg-card p-4 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div><div className="text-sm font-semibold">{medicines.find((m) => m.id === r.medicineId)?.name}</div>
                   <div className="text-xs text-muted-foreground">{patients.find((p) => p.id === r.patientId)?.name ?? r.patientId} · {when(r.createdAt)}</div></div>

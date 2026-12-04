@@ -129,7 +129,7 @@ export function PassportTimeline({ events, empty }: { events: PEvent[]; empty?: 
         const Icon = ICON[e.kind];
         return (
           <li key={e.id} className="relative">
-            <span className="absolute -left-[37px] grid size-7 place-items-center rounded-full border bg-card/60 backdrop-blur-xl text-teal"><Icon className="size-3.5" /></span>
+            <span className="absolute -left-[37px] grid size-7 place-items-center rounded-full border bg-card text-teal"><Icon className="size-3.5" /></span>
             <div className="text-xs text-muted-foreground">{format(new Date(e.at), "dd MMM yyyy")}</div>
             <div className="text-sm font-medium">{e.title}</div>
             <div className="text-xs text-muted-foreground">{e.detail}</div>
@@ -150,7 +150,7 @@ export function ReferralTrack({ status }: { status: ReferralStatus }) {
     <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
       {STEPS.map((st, i) => (
         <li key={st} className="flex items-center gap-2">
-          <span className={cn("grid size-5 place-items-center rounded-full border text-[10px] font-semibold", i <= at ? "border-teal bg-teal text-teal-foreground" : "bg-card/60 backdrop-blur-xl text-muted-foreground")}>{i + 1}</span>
+          <span className={cn("grid size-5 place-items-center rounded-full border text-[10px] font-semibold", i <= at ? "border-teal bg-teal text-teal-foreground" : "bg-card text-muted-foreground")}>{i + 1}</span>
           <span className={i <= at ? "font-medium text-foreground" : "text-muted-foreground"}>{t(REFERRAL_LABEL[st])}</span>
           {i < STEPS.length - 1 && <span className="h-px w-4 bg-border" aria-hidden />}
         </li>

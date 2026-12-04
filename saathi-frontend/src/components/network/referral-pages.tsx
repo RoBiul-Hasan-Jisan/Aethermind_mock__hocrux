@@ -105,7 +105,7 @@ function ReferralCard({ r, viewer, onReferAgain }: { r: Referral; viewer: Viewer
   const close = () => { setMode(null); setText(""); };
 
   return (
-    <article className="rounded-xl border bg-card/60 backdrop-blur-xl p-4 shadow-card">
+    <article className="rounded-xl border bg-card p-4 shadow-card">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -207,7 +207,7 @@ export function SpecialistDirectory({ onRefer }: { onRefer?: (c: Clinic, special
       {list.length === 0 ? <EmptyState icon={Building2} title={t("No clinics match")} description={t("Try a different specialty or area.")} /> : (
         <div className="grid gap-4 md:grid-cols-2">
           {list.map((c) => (
-            <article key={c.id} className="rounded-xl border bg-card/60 backdrop-blur-xl p-4 shadow-card">
+            <article key={c.id} className="rounded-xl border bg-card p-4 shadow-card">
               <div className="flex items-start justify-between gap-2">
                 <div><h3 className="text-sm font-semibold">{c.name}</h3>
                   <div className="mt-0.5 flex flex-wrap items-center gap-3 text-xs text-muted-foreground"><span className="inline-flex items-center gap-1"><MapPin className="size-3" aria-hidden />{c.area}</span><span className="inline-flex items-center gap-1"><Phone className="size-3" aria-hidden />{c.phone}</span></div></div>
