@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import {
-  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, UserRound, X,
+  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Moon, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, Sun, UserRound, X,
 } from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
+import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
@@ -160,6 +161,7 @@ function Landing() {
   const t = useT();
   const navigate = useNavigate();
   const session = useSession();
+  const { theme, toggleTheme } = useSaathiTheme("light");
   const [activeSection, setActiveSection] = useState<(typeof LANDING_NAV)[number]["id"]>("problem");
   const [annual, setAnnual] = useState(false);
 
@@ -185,7 +187,7 @@ function Landing() {
     `underline-offset-4 ${activeSection === section ? "text-foreground underline decoration-pink decoration-4" : "hover:text-foreground hover:underline hover:decoration-pink hover:decoration-4"}`;
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+    <div className={`landing-page min-h-screen overflow-x-clip bg-background text-foreground ${theme === "dark" ? "dark" : ""}`}>
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <SaathiLogo subtitle={null} />
@@ -203,6 +205,17 @@ function Landing() {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 text-xs"
+              aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+            </Button>
             <LangToggle />
             <Button asChild size="sm" variant={session ? "outline" : "default"} className="font-semibold">
               <Link to="/login">{t("Login")}</Link>

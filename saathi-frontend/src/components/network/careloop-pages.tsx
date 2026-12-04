@@ -119,7 +119,7 @@ export function CareLoopBoard({ audience }: { audience: "doctor" | "reception" |
 
       <div className="grid gap-6 xl:grid-cols-2">
         {(view === "all" || view === "attention") && (
-        <Panel title={t("Needs attention")} description={t("Overdue and missed items, oldest first.")} className={view === "attention" ? "xl:col-span-2" : undefined}>
+        <Panel title={t("Needs attention")} description={t("Overdue and missed items, oldest first.")} className={view === "attention" ? "xl:col-span-2" : ""}>
           {attention.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing overdue.")}</p> : (
             <ul className="divide-y">
               {[...attention].sort((a, b) => a.due.localeCompare(b.due)).map((task) => (

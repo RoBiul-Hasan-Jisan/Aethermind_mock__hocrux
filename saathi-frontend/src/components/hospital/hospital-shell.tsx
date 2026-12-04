@@ -14,6 +14,7 @@ import { LangToggle } from "@/components/hospital/lang-toggle";
 import { AccessibilityToggle } from "@/components/network/access";
 import { DemoGuideButton } from "@/components/network/demo-guide";
 import { useT } from "@/lib/i18n";
+import { useSaathiTheme } from "@/lib/theme";
 import { ROLES, hospitalNav, roleHome } from "@/lib/hospital-nav";
 import { receptionistCan } from "@/services/hospital/permissions";
 import { runReminders } from "@/services/hospital/reminders";
@@ -21,9 +22,6 @@ import {
   defaultUserFor, hydrateHospital, resetHospitalData, setSession, useBooting, useHospital, useSession,
 } from "@/services/hospital/store";
 import type { Role } from "@/types/hospital";
-
-type DashboardTheme = "dark" | "light";
-const DASHBOARD_THEME_KEY = "saathi.dashboard-theme";
 
 export const isHospitalPath = (p: string) => /^\/(admin|reception|doctor|patient|lab|pharmacist)(\/|$)/.test(p);
 
@@ -112,11 +110,9 @@ export function HospitalShell({ children }: { children: ReactNode }) {
   const session = useSession();
   const [ready, setReady] = useState(false);
   const booting = useBooting();
-  const [theme, setTheme] = useState<DashboardTheme>("dark");
+  const { theme, toggleTheme } = useSaathiTheme("dark");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem(DASHBOARD_THEME_KEY);
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
     hydrateHospital();
     runReminders(); // follow-up / appointment reminders that are due (each is sent only once)
     setReady(true);
@@ -165,11 +161,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
               className="gap-1.5 text-xs"
               aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
-              onClick={() => {
-                const nextTheme = theme === "dark" ? "light" : "dark";
-                setTheme(nextTheme);
-                localStorage.setItem(DASHBOARD_THEME_KEY, nextTheme);
-              }}
+              onClick={toggleTheme}
             >
               {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
               <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
