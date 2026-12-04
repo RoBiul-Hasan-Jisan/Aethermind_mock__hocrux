@@ -4,7 +4,7 @@ export function ActiveBadge({ active }: { active: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-full border-2 border-current px-2 py-0.5 text-xs font-bold",
         active ? "bg-success-soft text-success" : "bg-neutral-soft text-neutral",
       )}
     >
@@ -19,7 +19,7 @@ export function DemoBadge({ className }: { className?: string }) {
     <span
       title="Sample data — stored in this browser only"
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-dashed border-warning/40 bg-warning-soft px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-warning uppercase",
+        "inline-flex items-center gap-1 sticker -rotate-3 rounded-md bg-sun px-1.5 py-0.5 text-[11px] font-extrabold text-night",
         className,
       )}
     >

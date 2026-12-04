@@ -18,7 +18,7 @@ export function PageHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-[26px] font-semibold tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-[34px] leading-none font-extrabold tracking-tight text-foreground">{title}</h1>
           {demo && <DemoBadge />}
         </div>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
@@ -44,11 +44,11 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("surface-premium rounded-2xl border bg-card/60 backdrop-blur-xl", className)}>
+    <section className={cn("brut-card rounded-xl border bg-card", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-edge px-5 py-3">
           <div>
-            {title && <h2 className="text-sm font-semibold text-foreground">{title}</h2>}
+            {title && <h2 className="text-base font-bold text-foreground">{title}</h2>}
             {description && <p className="text-xs text-muted-foreground">{description}</p>}
           </div>
           {actions}
@@ -73,14 +73,14 @@ export function StatCard({
   hint?: string;
 }) {
   return (
-    <div className="surface-premium rounded-2xl border bg-card/60 backdrop-blur-xl p-4">
+    <div className="brut-card rounded-xl border bg-card p-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-muted-foreground">{label}</span>
-        <span className="grid size-7 place-items-center rounded-md bg-teal-soft text-teal-soft-foreground">
+        <span className="text-sm font-semibold text-muted-foreground">{label}</span>
+        <span className="sticker grid size-8 place-items-center rounded-lg bg-sun text-night">
           <Icon className="size-3.5" />
         </span>
       </div>
-      <div className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{value}</div>
+      <div className="mt-3 text-4xl leading-none font-extrabold tracking-tight text-foreground tabular-nums">{value}</div>
       <div className="mt-1 flex items-center gap-1.5 text-xs">
         {change !== undefined && (
           <span className={cn("font-medium", change >= 0 ? "text-success" : "text-danger")}>
@@ -107,7 +107,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <span className="grid size-11 place-items-center rounded-full bg-muted text-muted-foreground">
+      <span className="sticker grid size-12 place-items-center rounded-full bg-pink-soft text-foreground">
         <Icon className="size-5" />
       </span>
       <h3 className="mt-3 text-sm font-semibold text-foreground">{title}</h3>
