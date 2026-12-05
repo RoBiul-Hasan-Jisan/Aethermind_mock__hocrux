@@ -1,41 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Handshake, Pill, QrCode } from "lucide-react";
+import { Building2, RefreshCw, Stethoscope, UserRound } from "lucide-react";
 import { SaathiMark } from "@/components/brand/logo";
 import { useLang } from "@/lib/i18n";
 import { useBooting } from "@/services/hospital/store";
 import { cn } from "@/lib/utils";
 
-const STEPS = [
+const PILLARS = [
   {
-    icon: QrCode,
+    icon: UserRound,
     tone: "text-teal bg-teal-soft border-teal/40",
-    enTitle: "Portable Care Passport",
-    enDesc: "One QR for prescriptions, labs & allergies",
-    bnTitle: "পোর্টেবল কেয়ার পাসপোর্ট",
-    bnDesc: "প্রেসক্রিপশন, ল্যাব ও অ্যালার্জির একটি কিউআর",
+    glow: "border-teal/70 shadow-pop",
+    enTitle: "Patients",
+    enDesc: "One Care Passport, bookings & live records",
+    bnTitle: "রোগী (Patients)",
+    bnDesc: "একটি কেয়ার পাসপোর্ট, বুকিং ও লাইভ রেকর্ড",
   },
   {
-    icon: Handshake,
+    icon: Stethoscope,
     tone: "text-sun bg-sun-soft border-sun/40",
-    enTitle: "Connected Referrals",
-    enDesc: "Share history with consent — no repeat tests",
-    bnTitle: "কানেক্টেড রেফারেল",
-    bnDesc: "সম্মতিতে ইতিহাস শেয়ার — বাড়তি টেস্ট নয়",
+    glow: "border-sun/70 shadow-pop",
+    enTitle: "Doctors",
+    enDesc: "Instant consented history, Rx & referrals",
+    bnTitle: "ডাক্তার (Doctors)",
+    bnDesc: "তাৎক্ষণিক রোগীর ইতিহাস, প্রেসক্রিপশন ও রেফারেল",
   },
   {
-    icon: Pill,
+    icon: Building2,
     tone: "text-pink bg-pink-soft border-pink/40",
-    enTitle: "Verified Medicines & CareLoop",
-    enDesc: "24h pharmacy stock & follow-up reminders",
-    bnTitle: "ওষুধ ও কেয়ারলুপ",
-    bnDesc: "২৪ ঘণ্টার যাচাইকৃত স্টক ও ফলো-আপ রিমাইন্ডার",
+    glow: "border-pink/70 shadow-pop",
+    enTitle: "Hospitals",
+    enDesc: "Queue, lab, pharmacy & billing synced live",
+    bnTitle: "হাসপাতাল (Hospitals)",
+    bnDesc: "কিউ, ল্যাব, ফার্মেসি ও বিলিং একসাথে সিঙ্কড",
   },
 ] as const;
 
 /**
- * Fullscreen brand intro shown on initial site load and browser refresh:
- * ~3.8s visual walkthrough highlighting Saathi's 3 core pillars, 1s each.
+ * Fullscreen brand intro shown on initial load and browser refresh:
+ * ~3s visual transition showing Patients, Doctors, and Hospitals synced in one platform.
  */
 export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   const lang = useLang();
@@ -49,14 +52,14 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
       return;
     }
 
-    const t1 = window.setTimeout(() => setStep(1), 1000);
-    const t2 = window.setTimeout(() => setStep(2), 2000);
-    const t3 = window.setTimeout(() => setStep(3), 3000);
-    const tExit = window.setTimeout(() => setStep("exit"), 3450);
+    const t1 = window.setTimeout(() => setStep(1), 750);
+    const t2 = window.setTimeout(() => setStep(2), 1500);
+    const t3 = window.setTimeout(() => setStep(3), 2200);
+    const tExit = window.setTimeout(() => setStep("exit"), 2750);
     const tDone = window.setTimeout(() => {
       setStep("hidden");
       onFinish?.();
-    }, 4000);
+    }, 3250);
 
     return () => {
       window.clearTimeout(t1);
@@ -79,6 +82,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
 
   const bn = lang === "bn";
   const activeStep = typeof step === "number" ? step : 3;
+  const allSynced = activeStep === 3;
 
   return (
     <div
@@ -110,13 +114,18 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
         <div className="relative grid place-items-center">
           <span
             aria-hidden
-            className="absolute size-28 rounded-3xl border border-teal/35 animate-ping opacity-30"
+            className={cn(
+              "absolute size-28 rounded-3xl border border-teal/40 transition-all duration-700",
+              allSynced ? "scale-125 opacity-0" : "animate-ping opacity-30",
+            )}
           />
-          <span
-            aria-hidden
-            className="absolute size-24 rounded-3xl bg-teal/20 blur-xl"
+          <span aria-hidden className="absolute size-24 rounded-3xl bg-teal/20 blur-xl" />
+          <SaathiMark
+            className={cn(
+              "relative size-18 shadow-pop transition-transform duration-500 sm:size-20",
+              allSynced && "scale-105",
+            )}
           />
-          <SaathiMark className="relative size-18 shadow-pop transition-transform duration-500 sm:size-20" />
         </div>
 
         <div className="mt-4 flex items-baseline justify-center gap-2">
@@ -125,14 +134,22 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
           </span>
           <span className="font-bn text-2xl font-bold text-teal sm:text-3xl">সাথী</span>
         </div>
-        <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">
-          {bn
-            ? "প্রতিটি ক্লিনিক যুক্ত · প্রতিটি রোগীর স্বাস্থ্যতথ্য সুরক্ষিত"
-            : "Every clinic connected · Every patient remembered"}
-        </p>
 
-        <div className="mt-6 grid w-full gap-3 sm:grid-cols-3">
-          {STEPS.map((item, idx) => {
+        <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal-soft/60 px-3 py-1 text-[11px] font-bold text-teal-soft-foreground">
+          <RefreshCw className={cn("size-3", !allSynced && "animate-spin")} />
+          <span>
+            {bn
+              ? "অল-ইন-ওয়ান প্ল্যাটফর্ম · সব ডেটা রিয়েল-টাইম সিঙ্কড"
+              : "All-in-one platform · All data synced in real time"}
+          </span>
+        </div>
+
+        <div className="relative mt-6 grid w-full gap-3 sm:grid-cols-3">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 right-12 left-12 hidden h-0.5 -translate-y-1/2 bg-gradient-to-r from-teal/50 via-sun/50 to-pink/50 sm:block"
+          />
+          {PILLARS.map((item, idx) => {
             const Icon = item.icon;
             const current = activeStep === idx;
             const revealed = activeStep >= idx;
@@ -140,23 +157,25 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
               <div
                 key={item.enTitle}
                 className={cn(
-                  "rounded-2xl border bg-card/85 p-3.5 text-left backdrop-blur-sm transition-all duration-500",
-                  current
-                    ? "scale-[1.03] border-teal/70 shadow-pop opacity-100"
-                    : revealed
-                      ? "border-border/80 opacity-85"
-                      : "translate-y-2 border-border/40 opacity-35",
+                  "relative rounded-2xl border bg-card/90 p-4 text-left backdrop-blur-sm transition-all duration-500",
+                  allSynced
+                    ? "scale-100 border-teal/55 shadow-pop opacity-100"
+                    : current
+                      ? cn("scale-[1.04] opacity-100", item.glow)
+                      : revealed
+                        ? "border-border/80 opacity-85"
+                        : "translate-y-2 border-border/40 opacity-35",
                 )}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl border", item.tone)}>
-                    <Icon className="size-4" />
+                <div className="flex items-start gap-3">
+                  <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl border", item.tone)}>
+                    <Icon className="size-4.5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-bold text-foreground sm:text-[13px]">
+                    <div className="truncate text-xs font-extrabold text-foreground sm:text-sm">
                       {bn ? item.bnTitle : item.enTitle}
                     </div>
-                    <div className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">
+                    <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
                       {bn ? item.bnDesc : item.enDesc}
                     </div>
                   </div>
@@ -167,7 +186,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
         </div>
 
         <div className="mt-6 h-1.5 w-60 overflow-hidden rounded-full bg-muted sm:w-72">
-          <div className="h-full rounded-full bg-gradient-to-r from-teal via-sun to-pink animate-[intro-fill_3.4s_cubic-bezier(0.22,1,0.36,1)_forwards]" />
+          <div className="h-full rounded-full bg-gradient-to-r from-teal via-sun to-pink animate-[intro-fill_2.7s_cubic-bezier(0.22,1,0.36,1)_forwards]" />
         </div>
       </div>
     </div>
