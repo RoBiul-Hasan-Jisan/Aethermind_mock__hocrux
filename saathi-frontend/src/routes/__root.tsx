@@ -14,6 +14,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { HospitalShell, isHospitalPath } from "@/components/hospital/hospital-shell";
 import { BanglaDigits } from "@/lib/bn-digits";
+import { BanglaText } from "@/lib/bn-text";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -155,6 +156,7 @@ function RootComponent() {
         ) : (
           <Outlet />
         )}
+        <BanglaText />
         <BanglaDigits />
         <Toaster position="top-right" closeButton />
       </TooltipProvider>
