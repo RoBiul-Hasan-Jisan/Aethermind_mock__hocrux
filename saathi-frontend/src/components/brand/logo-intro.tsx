@@ -231,7 +231,30 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   );
 }
 
-/** Route-change indicator: a thin top bar with the loop mark, never blocking the page. */
+const LOADER_CSS = `
+@keyframes sp-bar { 0% { transform: translateX(-100%) } 100% { transform: translateX(100%) } }
+@keyframes sp-spin { to { transform: rotate(360deg) } }
+@keyframes sp-arc { 0% { stroke-dashoffset: 260 } 50% { stroke-dashoffset: 70 } 100% { stroke-dashoffset: 260 } }
+@keyframes sp-dot { 0%, 70%, 100% { opacity: .25; transform: scale(.7) } 20% { opacity: 1; transform: scale(1.25) } }
+@keyframes sp-breathe { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@keyframes sp-in { from { opacity: 0; transform: scale(.85) } to { opacity: 1; transform: none } }
+.sp-card { animation: sp-in .22s cubic-bezier(.2,.8,.2,1) both }
+.sp-ring { transform-origin: 50% 50%; animation: sp-spin 1.4s linear infinite }
+.sp-arc { stroke-dasharray: 300; animation: sp-arc 1.4s ease-in-out infinite }
+.sp-dot { transform-box: fill-box; transform-origin: center; animation: sp-dot 1.2s ease-in-out infinite }
+.sp-logo { animation: sp-breathe 1.6s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) {
+  .sp-ring, .sp-arc, .sp-dot, .sp-logo, .sp-bar { animation: none !important }
+  .sp-arc { stroke-dashoffset: 90 }
+  .sp-dot { opacity: .8 }
+}
+`;
+
+/**
+ * Loading indicator for first load and route changes: the Saathi logo inside a care-loop
+ * ring, with the four care points (patient, clinic, specialist, pharmacy) lighting in turn,
+ * plus a thin progress bar on top. It never blocks clicks.
+ */
 export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
   const lang = useLang();
   const booting = useBooting();
@@ -246,22 +269,88 @@ export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
     prevPath.current = pathname;
     if (!enabled) return undefined;
     setNavPulse(true);
-    const id = window.setTimeout(() => setNavPulse(false), 520);
+    const id = window.setTimeout(() => setNavPulse(false), 650);
     return () => window.clearTimeout(id);
   }, [pathname, enabled]);
 
   if (typeof window === "undefined" || import.meta.env.MODE === "test" || !enabled) return null;
   if (!(booting || isLoading || navPulse)) return null;
+  const bn = lang === "bn";
 
   return (
     <div
       role="status"
-      aria-label={lang === "bn" ? "সাথী প্রসেসিং হচ্ছে" : "Saathi is loading"}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[90]"
+      aria-label={bn ? "সাথী লোড হচ্ছে" : "Saathi is loading"}
+      className="pointer-events-none fixed inset-0 z-[90]"
     >
-      <style>{`@keyframes sp-bar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}`}</style>
-      <div className="h-[3px] overflow-hidden bg-primary/15">
-        <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-primary to-[#8FE3C6] motion-safe:animate-[sp-bar_.9s_cubic-bezier(.4,0,.2,1)_infinite]" />
+      <style>{LOADER_CSS}</style>
+      <div className="absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-primary/15">
+        <div className="sp-bar h-full w-1/2 animate-[sp-bar_.9s_cubic-bezier(.4,0,.2,1)_infinite] bg-gradient-to-r from-transparent via-primary to-[#8FE3C6]" />
+      </div>
+      <div className="absolute inset-0 grid place-items-center bg-background/30 backdrop-blur-[1.5px]">
+        <div className="sp-card flex flex-col items-center gap-3.5">
+          <div className="relative grid size-24 place-items-center rounded-full bg-card shadow-[0_18px_50px_-18px_rgba(16,59,53,.55),0_0_0_1px_rgba(16,59,53,.08)]">
+            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
+              <defs>
+                <linearGradient id="sp-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#087F70" />
+                  <stop offset="100%" stopColor="#8FE3C6" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="50"
+                cy="50"
+                r="44"
+                fill="none"
+                stroke="#087F70"
+                strokeOpacity=".12"
+                strokeWidth="3"
+              />
+              <g className="sp-ring">
+                <circle
+                  className="sp-arc"
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  fill="none"
+                  stroke="url(#sp-grad)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </g>
+              {[
+                [50, 6],
+                [94, 50],
+                [50, 94],
+                [6, 50],
+              ].map(([cx, cy], k) => (
+                <circle
+                  key={k}
+                  className="sp-dot"
+                  cx={cx}
+                  cy={cy}
+                  r="3.6"
+                  fill={k % 2 ? "#8FE3C6" : "#087F70"}
+                  style={{ animationDelay: `${k * 0.3}s` }}
+                />
+              ))}
+            </svg>
+            <span className="sp-logo grid size-14 place-items-center rounded-full bg-[#F8F9F4]">
+              <img
+                src={saathiLogo}
+                alt=""
+                className="h-9 w-auto object-contain"
+                draggable={false}
+              />
+            </span>
+          </div>
+          <span
+            data-no-bn
+            className="rounded-full bg-card/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm"
+          >
+            {bn ? "সাথী · লোড হচ্ছে…" : "Saathi · loading…"}
+          </span>
+        </div>
       </div>
     </div>
   );
