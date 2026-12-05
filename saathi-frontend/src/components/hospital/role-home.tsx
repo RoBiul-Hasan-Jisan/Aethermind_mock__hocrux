@@ -94,6 +94,7 @@ export function AdminHome() {
 
 /* ------------------------------------------------------------------ reception */
 export function ReceptionHome() {
+  const t = useT();
   const appts = useHospital((x) => x.appointments);
   const doctors = useHospital((x) => x.doctors);
   const invoices = useHospital((x) => x.invoices);
@@ -115,34 +116,34 @@ export function ReceptionHome() {
 
   return (
     <PageContainer>
-      <PageHeader title="Reception dashboard" subtitle={`${fmtDate(today)} · what needs attention right now.`} />
+      <PageHeader title={t("Reception dashboard")} subtitle={`${fmtDate(today)} · ${t("what needs attention right now.")}`} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <StatCard label="Today's appointments" value={todays.length} icon={CalendarCheck} />
-        <StatCard label="Pending requests" value={pending.length} icon={Inbox} />
-        <StatCard label="Waiting now" value={todays.filter((a) => a.status === "checked-in" || a.status === "waiting").length} icon={Clock} />
-        <StatCard label="Collected today" value={formatBDT(collected)} icon={CircleDollarSign} />
-        <StatCard label="Outstanding" value={formatBDT(outstanding)} icon={ClipboardList} />
+        <StatCard label={t("Today's appointments")} value={todays.length} icon={CalendarCheck} />
+        <StatCard label={t("Pending requests")} value={pending.length} icon={Inbox} />
+        <StatCard label={t("Waiting now")} value={todays.filter((a) => a.status === "checked-in" || a.status === "waiting").length} icon={Clock} />
+        <StatCard label={t("Collected today")} value={formatBDT(collected)} icon={CircleDollarSign} />
+        <StatCard label={t("Outstanding")} value={formatBDT(outstanding)} icon={ClipboardList} />
       </div>
 
       {(resched > 0 || lowStock > 0 || labOpen > 0) && (
         <div className="flex flex-wrap gap-2 text-xs">
-          {resched > 0 && <Link to={to("/reception/requests")} className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-3 py-1 text-warning"><AlertTriangle className="size-3.5" /> {resched} reschedule request(s)</Link>}
-          {labOpen > 0 && <Link to={to("/reception/lab")} className="flex items-center gap-1.5 rounded-full border bg-muted px-3 py-1"><FlaskConical className="size-3.5" /> {labOpen} lab order(s) in progress</Link>}
-          {lowStock > 0 && <Link to={to("/reception/pharmacy")} className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-3 py-1 text-warning"><Pill className="size-3.5" /> {lowStock} medicine(s) low on stock</Link>}
+          {resched > 0 && <Link to={to("/reception/requests")} className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-3 py-1 text-warning"><AlertTriangle className="size-3.5" /> {resched} {t("reschedule request(s)")}</Link>}
+          {labOpen > 0 && <Link to={to("/reception/lab")} className="flex items-center gap-1.5 rounded-full border bg-muted px-3 py-1"><FlaskConical className="size-3.5" /> {labOpen} {t("lab order(s) in progress")}</Link>}
+          {lowStock > 0 && <Link to={to("/reception/pharmacy")} className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning-soft px-3 py-1 text-warning"><Pill className="size-3.5" /> {lowStock} {t("medicine(s) low on stock")}</Link>}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title={`Pending requests (${pending.length})`} actions={<More href="/reception/requests">Open requests</More>}>
-          <ApptList items={pending.slice(0, 5)} actions={(a) => <StaffActions appt={a} />} empty="No pending requests." />
+        <Panel title={`${t("Pending requests")} (${pending.length})`} actions={<More href="/reception/requests">{t("Open requests")}</More>}>
+          <ApptList items={pending.slice(0, 5)} actions={(a) => <StaffActions appt={a} />} empty={t("No pending requests.")} />
         </Panel>
-        <Panel title={`Expected today — not arrived (${arrivals.length})`} actions={<More href="/reception/queue">Open queue</More>}>
-          <ApptList items={arrivals.slice(0, 6)} actions={(a) => <Button size="sm" onClick={() => run(() => appointmentService.checkIn(a.id), "Checked in")}>Check in</Button>} empty="Everyone confirmed for today has arrived." />
+        <Panel title={`${t("Expected today — not arrived")} (${arrivals.length})`} actions={<More href="/reception/queue">{t("Open queue")}</More>}>
+          <ApptList items={arrivals.slice(0, 6)} actions={(a) => <Button size="sm" onClick={() => run(() => appointmentService.checkIn(a.id), t("Checked in"))}>{t("Check in")}</Button>} empty={t("Everyone confirmed for today has arrived.")} />
         </Panel>
       </div>
 
-      <Panel title="Live queue" description="Who is being seen and how long the line is" actions={<More href="/reception/queue">Manage queue</More>}>
-        {doctorsToday.length === 0 ? <EmptyState icon={Stethoscope} title="No doctors have appointments today" /> : (
+      <Panel title={t("Live queue")} description={t("Who is being seen and how long the line is")} actions={<More href="/reception/queue">{t("Manage queue")}</More>}>
+        {doctorsToday.length === 0 ? <EmptyState icon={Stethoscope} title={t("No doctors have appointments today")} /> : (
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {doctorsToday.map((d) => {
               const q = queueFor(appts, d.id, today);
@@ -151,9 +152,9 @@ export function ReceptionHome() {
                   <div className="font-medium">{d.name}</div>
                   <div className="text-xs text-muted-foreground">{n.dept(d.departmentId)}</div>
                   <div className="mt-2 flex gap-4 text-xs">
-                    <span>Serving <b className="text-base tabular-nums">{serialLabel(q.current?.serial ?? null)}</b></span>
-                    <span>Waiting <b className="text-base tabular-nums">{q.waiting.length}</b></span>
-                    <span>Expected <b className="text-base tabular-nums">{q.arrivals.length}</b></span>
+                    <span>{t("Serving")} <b className="text-base tabular-nums">{serialLabel(q.current?.serial ?? null)}</b></span>
+                    <span>{t("Waiting")} <b className="text-base tabular-nums">{q.waiting.length}</b></span>
+                    <span>{t("Expected")} <b className="text-base tabular-nums">{q.arrivals.length}</b></span>
                   </div>
                 </div>
               );
@@ -208,27 +209,27 @@ export function DoctorHome() {
 
       {q.current && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal/40 bg-teal-soft p-4 text-sm">
-          <div><div className="font-semibold">In consultation now</div><div className="text-muted-foreground">{n.patient(q.current.patientId)} · Serial {serialLabel(q.current.serial)} · {q.current.reason}</div></div>
-          <Button onClick={() => open(q.current!.id)}>Open consultation</Button>
+          <div><div className="font-semibold">{t("In consultation now")}</div><div className="text-muted-foreground">{n.patient(q.current.patientId)} · {t("Serial")} {serialLabel(q.current.serial)} · {q.current.reason}</div></div>
+          <Button onClick={() => open(q.current!.id)}>{t("Open consultation")}</Button>
         </div>
       )}
-      {awaiting > 0 && <p className="text-xs text-warning">{awaiting} request(s) are still Pending — they become consultations only after reception confirms them.</p>}
+      {awaiting > 0 && <p className="text-xs text-warning">{awaiting} {t("request(s) are still Pending — they become consultations only after reception confirms them.")}</p>}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title={`Today's patients (${todays.length})`} actions={<More href="/doctor/queue">Waiting queue</More>}>
-          <ApptList items={todays} empty="No confirmed patients today."
-            actions={(a) => (a.status === "in-consultation" || a.status === "completed") ? <Button size="sm" variant="outline" onClick={() => open(a.id)}>{a.status === "completed" ? "View" : "Open"}</Button> : null} />
+        <Panel title={`${t("Today's patients")} (${todays.length})`} actions={<More href="/doctor/queue">{t("Waiting queue")}</More>}>
+          <ApptList items={todays} empty={t("No confirmed patients today.")}
+            actions={(a) => (a.status === "in-consultation" || a.status === "completed") ? <Button size="sm" variant="outline" onClick={() => open(a.id)}>{t(a.status === "completed" ? "View" : "Open")}</Button> : null} />
         </Panel>
         <div className="space-y-6">
-          <Panel title={`Reports to review (${toReview.length})`} actions={<More href="/doctor/labs">All lab orders</More>}>
-            {toReview.length === 0 ? <p className="text-sm text-muted-foreground">No new reports.</p> : (
+          <Panel title={`${t("Reports to review")} (${toReview.length})`} actions={<More href="/doctor/labs">{t("All lab orders")}</More>}>
+            {toReview.length === 0 ? <p className="text-sm text-muted-foreground">{t("No new reports.")}</p> : (
               <ul className="divide-y text-sm">
                 {toReview.slice(0, 5).map((o) => <li key={o.id} className="py-2"><span className="font-medium">{n.patient(o.patientId)}</span> — {tests.find((t) => t.id === o.testId)?.name}</li>)}
               </ul>
             )}
           </Panel>
-          <Panel title={`Follow-ups due this week (${followUps.length})`} actions={<More href="/doctor/followups">Follow-ups</More>}>
-            {followUps.length === 0 ? <p className="text-sm text-muted-foreground">No follow-ups waiting to be booked.</p> : (
+          <Panel title={`${t("Follow-ups due this week")} (${followUps.length})`} actions={<More href="/doctor/followups">{t("Follow-ups")}</More>}>
+            {followUps.length === 0 ? <p className="text-sm text-muted-foreground">{t("No follow-ups waiting to be booked.")}</p> : (
               <ul className="divide-y text-sm">
                 {followUps.slice(0, 5).map((c) => <li key={c.id} className="py-2"><span className="font-medium">{n.patient(c.patientId)}</span> — {fmtDate(c.followUpDate!)}</li>)}
               </ul>
@@ -242,23 +243,24 @@ export function DoctorHome() {
 
 /* ------------------------------------------------------------------ lab technician */
 export function LabHome() {
+  const t = useT();
   const labs = useHospital((x) => x.labOrders);
   const tests = useHospital((x) => x.labTests);
   const n = useNames();
   const open = useMemo(() => labs.filter((o) => o.status !== "delivered").sort((a, b) => (a.priority === b.priority ? a.orderedAt.localeCompare(b.orderedAt) : a.priority === "urgent" ? -1 : 1)), [labs]);
   return (
     <PageContainer>
-      <PageHeader title="Laboratory dashboard" subtitle="Orders waiting for you, urgent first." />
+      <PageHeader title={t("Laboratory dashboard")} subtitle={t("Orders waiting for you, urgent first.")} />
       <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {LAB_FLOW.map((s) => <StatCard key={s} label={LAB_LABEL[s]} value={labs.filter((o) => o.status === s).length} icon={FlaskConical} />)}
+        {LAB_FLOW.map((s) => <StatCard key={s} label={t(LAB_LABEL[s])} value={labs.filter((o) => o.status === s).length} icon={FlaskConical} />)}
       </div>
-      <Panel title={`Open orders (${open.length})`} actions={<More href="/lab/orders">Open lab orders</More>}>
-        {open.length === 0 ? <EmptyState icon={FlaskConical} title="All lab orders are delivered" /> : (
+      <Panel title={`${t("Open orders")} (${open.length})`} actions={<More href="/lab/orders">{t("Open lab orders")}</More>}>
+        {open.length === 0 ? <EmptyState icon={FlaskConical} title={t("All lab orders are delivered")} /> : (
           <ul className="divide-y text-sm">
             {open.slice(0, 8).map((o) => (
               <li key={o.id} className="flex items-center justify-between gap-3 py-2.5">
                 <div><span className="font-medium">{tests.find((t) => t.id === o.testId)?.name}</span> <span className="text-xs text-muted-foreground">· {n.patient(o.patientId)}</span></div>
-                <div className="flex items-center gap-2 text-xs">{o.priority === "urgent" && <span className="rounded-full bg-danger-soft px-2 py-0.5 font-medium text-danger">Urgent</span>}<span>{LAB_LABEL[o.status]}</span></div>
+                <div className="flex items-center gap-2 text-xs">{o.priority === "urgent" && <span className="rounded-full bg-danger-soft px-2 py-0.5 font-medium text-danger">{t("Urgent")}</span>}<span>{t(LAB_LABEL[o.status])}</span></div>
               </li>
             ))}
           </ul>
@@ -270,6 +272,7 @@ export function LabHome() {
 
 /* ------------------------------------------------------------------ pharmacist */
 export function PharmacistHome() {
+  const t = useT();
   const rx = useHospital((x) => x.prescriptions);
   const meds = useHospital((x) => x.medicines);
   const n = useNames();
@@ -279,23 +282,23 @@ export function PharmacistHome() {
   const low = meds.filter((m) => m.active && m.stock <= m.lowStockAt);
   return (
     <PageContainer>
-      <PageHeader title="Pharmacy dashboard" subtitle="Prescriptions to dispense and stock alerts." />
+      <PageHeader title={t("Pharmacy dashboard")} subtitle={t("Prescriptions to dispense and stock alerts.")} />
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="To dispense" value={pending.length} icon={Pill} />
-        <StatCard label="Dispensed today" value={dispensedToday} icon={CalendarCheck} />
-        <StatCard label="Low-stock medicines" value={low.length} icon={AlertTriangle} />
+        <StatCard label={t("To dispense")} value={pending.length} icon={Pill} />
+        <StatCard label={t("Dispensed today")} value={dispensedToday} icon={CalendarCheck} />
+        <StatCard label={t("Low-stock medicines")} value={low.length} icon={AlertTriangle} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title={`Waiting to be dispensed (${pending.length})`} actions={<More href="/pharmacist/pharmacy">Open pharmacy</More>}>
-          {pending.length === 0 ? <p className="text-sm text-muted-foreground">Nothing waiting.</p> : (
+        <Panel title={`${t("Waiting to be dispensed")} (${pending.length})`} actions={<More href="/pharmacist/pharmacy">{t("Open pharmacy")}</More>}>
+          {pending.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing waiting.")}</p> : (
             <ul className="divide-y text-sm">
-              {pending.slice(0, 6).map((r) => <li key={r.id} className="py-2"><span className="font-medium">{n.patient(r.patientId)}</span> <span className="text-xs text-muted-foreground">· {r.id} · {r.items.length} item(s)</span></li>)}
+              {pending.slice(0, 6).map((r) => <li key={r.id} className="py-2"><span className="font-medium">{n.patient(r.patientId)}</span> <span className="text-xs text-muted-foreground">· {r.id} · {r.items.length} {t("item(s)")}</span></li>)}
             </ul>
           )}
         </Panel>
-        <Panel title="Low stock">
-          {low.length === 0 ? <p className="text-sm text-muted-foreground">Stock levels are fine.</p> : (
-            <ul className="divide-y text-sm">{low.map((m) => <li key={m.id} className="flex justify-between py-2"><span>{m.name} {m.strength}</span><span className="font-medium text-danger">{m.stock} left</span></li>)}</ul>
+        <Panel title={t("Low stock")}>
+          {low.length === 0 ? <p className="text-sm text-muted-foreground">{t("Stock levels are fine.")}</p> : (
+            <ul className="divide-y text-sm">{low.map((m) => <li key={m.id} className="flex justify-between py-2"><span>{m.name} {m.strength}</span><span className="font-medium text-danger">{m.stock} {t("left")}</span></li>)}</ul>
           )}
         </Panel>
       </div>
