@@ -18,7 +18,7 @@ export function PageHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-foreground sm:text-[32px] sm:leading-none">{title}</h1>
+          <h1 className="text-[34px] leading-none font-extrabold tracking-tight text-foreground">{title}</h1>
           {demo && <DemoBadge />}
         </div>
         {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}

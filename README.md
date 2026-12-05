@@ -191,13 +191,13 @@ Disclosed as required by Aethermind rule 7.2.
 
 | Item | Use |
 | --- | --- |
-| AI coding assistants | Claude, ChatGPT and Antigravity: code scaffolding, TypeScript refactoring, UI polish, i18n review |
-| AI-generated media | None. Icons are Lucide vectors; QR codes are generated deterministically by `qrcode.react` |
-| AI/ML in the product | None in this Round 1 prototype |
-| External APIs | None. The browser requests Inter and Plus Jakarta Sans from Google Fonts at page load |
-| Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, date-fns, Vite, Vitest |
-| Fonts | Plus Jakarta Sans and Inter (Google Fonts CDN), Noto Sans Bengali (Fontsource) |
-
+| AI coding assistants | Claude, ChatGPT and Antigravity: code scaffolding, TypeScript refactoring, UI polish and i18n review. Claude also assisted in drafting this documentation. |
+| AI-generated media | The **Saathi logo**, website **hero image** and **pitch video** were generated using AI tools (ChatGPT and [actual video-generation tool]). Each is labelled "AI-generated" where it appears. The video is used only for the Round 1 submission and is not embedded in the website. The README banner (`hero.svg`), `product-flow.svg` and ER diagram were also created with Claude using SVG and Graphviz code. |
+| Not AI-generated | Icons are Lucide vectors; QR codes are generated deterministically using `qrcode.react`. |
+| AI/ML in the product | None in this Round 1 prototype. |
+| External APIs | None. The browser requests Inter and Plus Jakarta Sans from Google Fonts at page load. |
+| Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, date-fns, Vite and Vitest. |
+| Fonts | Plus Jakarta Sans and Inter (Google Fonts CDN), Noto Sans Bengali (Fontsource). |
 ## Roadmap
 
 Planned for the build window (Dec 11, 12:00 PM to Dec 20, 11:59 PM). **None of this exists in the repository today.**
