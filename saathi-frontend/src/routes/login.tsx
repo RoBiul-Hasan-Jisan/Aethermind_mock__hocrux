@@ -44,7 +44,9 @@ function LoginPage() {
       <header className="border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <div className="flex items-center gap-4">
-            <SaathiLogo subtitle="Connected Care" />
+            <Link to="/" aria-label={t("Overview")} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <SaathiLogo subtitle="Connected Care" />
+            </Link>
           </div>
           <div className="flex items-center gap-3">
             <Link

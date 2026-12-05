@@ -241,6 +241,10 @@ function Landing() {
           <Link
             to="/"
             aria-label={t("Overview")}
+            onClick={() => {
+              setActiveSection(LANDING_NAV[0].id);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <SaathiLogo subtitle={null} />
@@ -262,13 +266,13 @@ function Landing() {
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5 whitespace-nowrap text-xs"
+              className="h-10 w-10 shrink-0 p-0 text-xs sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3"
               aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               onClick={toggleTheme}
             >
               {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden lg:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+              <span className="hidden xl:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
             </Button>
             <LangToggle compact />
             <Button asChild size="sm" variant={session ? "outline" : "default"} className="hidden font-semibold sm:inline-flex">
@@ -281,7 +285,7 @@ function Landing() {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" className="shrink-0 xl:hidden" aria-label="Open navigation menu">
+                <Button variant="outline" size="icon" className="h-10 w-10 shrink-0 p-0 sm:h-11 sm:w-11 xl:hidden" aria-label="Open navigation menu">
                   <Menu aria-hidden />
                 </Button>
               </DropdownMenuTrigger>
@@ -755,7 +759,9 @@ function Landing() {
 
       <footer className="border-t border-border bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-8">
-          <SaathiLogo subtitle="Connected Care" />
+          <Link to="/" aria-label={t("Overview")} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <SaathiLogo subtitle="Connected Care" />
+          </Link>
           <nav className="flex flex-wrap items-center gap-6 text-xs font-medium text-muted-foreground" aria-label="Footer">
             <a href="#problem" className="hover:text-foreground">{t("Why Saathi")}</a>
             <a href="#sandbox" className="hover:text-foreground">{t("How it works")}</a>
