@@ -6,6 +6,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { EXTRA_BN } from "@/lib/i18n-extra";
+import { CARELOOP_BN } from "@/lib/i18n-careloop";
 
 export type Lang = "en" | "bn";
 const KEY = "saathi.lang.v1";
@@ -682,7 +683,9 @@ export function lookupBn(s: string): string | undefined {
     ? BN[s]
     : Object.prototype.hasOwnProperty.call(EXTRA_BN, s)
       ? EXTRA_BN[s]
-      : undefined;
+      : Object.prototype.hasOwnProperty.call(CARELOOP_BN, s)
+        ? CARELOOP_BN[s]
+        : undefined;
 }
 
 export function translate(l: Lang, s: string): string {
