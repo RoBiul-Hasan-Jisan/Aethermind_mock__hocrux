@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Building2, RefreshCw, Stethoscope, UserRound } from "lucide-react";
 import { SaathiMark } from "@/components/brand/logo";
+import saathiLogo from "@/assets/saathi-logo.png";
 import { useLang } from "@/lib/i18n";
 import { useBooting } from "@/services/hospital/store";
 import { cn } from "@/lib/utils";
+
+const INTRO_KEY = "saathi.intro-seen";
 
 const PILLARS = [
   {
@@ -12,54 +15,60 @@ const PILLARS = [
     tone: "text-teal bg-teal-soft border-teal/40",
     glow: "border-teal/70 shadow-pop",
     enTitle: "Patients",
-    enDesc: "One Care Passport, bookings & live records",
+    enDesc: "One Care Passport & live records",
     bnTitle: "রোগী (Patients)",
-    bnDesc: "একটি কেয়ার পাসপোর্ট, বুকিং ও লাইভ রেকর্ড",
+    bnDesc: "একটি কেয়ার পাসপোর্ট ও লাইভ রেকর্ড",
   },
   {
     icon: Stethoscope,
     tone: "text-sun bg-sun-soft border-sun/40",
     glow: "border-sun/70 shadow-pop",
     enTitle: "Doctors",
-    enDesc: "Instant consented history, Rx & referrals",
+    enDesc: "Instant consented history & Rx",
     bnTitle: "ডাক্তার (Doctors)",
-    bnDesc: "তাৎক্ষণিক রোগীর ইতিহাস, প্রেসক্রিপশন ও রেফারেল",
+    bnDesc: "তাৎক্ষণিক ইতিহাস ও প্রেসক্রিপশন",
   },
   {
     icon: Building2,
     tone: "text-pink bg-pink-soft border-pink/40",
     glow: "border-pink/70 shadow-pop",
     enTitle: "Hospitals",
-    enDesc: "Queue, lab, pharmacy & billing synced live",
+    enDesc: "Queue, lab, pharmacy synced live",
     bnTitle: "হাসপাতাল (Hospitals)",
-    bnDesc: "কিউ, ল্যাব, ফার্মেসি ও বিলিং একসাথে সিঙ্কড",
+    bnDesc: "কিউ, ল্যাব ও ফার্মেসি সিঙ্কড",
   },
 ] as const;
 
 /**
- * Fullscreen brand intro shown on initial load and browser refresh:
- * ~3s visual transition showing Patients, Doctors, and Hospitals synced in one platform.
+ * First-visit brand intro: ~2s transition highlighting Patients, Doctors, and Hospitals.
+ * Shown once per browser session so returning to the overview never repeats it.
  */
 export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   const lang = useLang();
-  const [step, setStep] = useState<0 | 1 | 2 | 3 | "exit" | "hidden">(() =>
-    typeof window === "undefined" || import.meta.env.MODE === "test" ? "hidden" : 0,
-  );
+  const [step, setStep] = useState<0 | 1 | 2 | 3 | "exit" | "hidden">(() => {
+    if (typeof window === "undefined" || import.meta.env.MODE === "test") return "hidden";
+    return window.sessionStorage.getItem(INTRO_KEY) ? "hidden" : 0;
+  });
 
   useEffect(() => {
     if (typeof window === "undefined" || import.meta.env.MODE === "test") {
       onFinish?.();
       return;
     }
+    if (window.sessionStorage.getItem(INTRO_KEY)) {
+      onFinish?.();
+      return;
+    }
 
-    const t1 = window.setTimeout(() => setStep(1), 750);
-    const t2 = window.setTimeout(() => setStep(2), 1500);
-    const t3 = window.setTimeout(() => setStep(3), 2200);
-    const tExit = window.setTimeout(() => setStep("exit"), 2750);
+    const t1 = window.setTimeout(() => setStep(1), 450);
+    const t2 = window.setTimeout(() => setStep(2), 900);
+    const t3 = window.setTimeout(() => setStep(3), 1350);
+    const tExit = window.setTimeout(() => setStep("exit"), 1700);
     const tDone = window.setTimeout(() => {
+      window.sessionStorage.setItem(INTRO_KEY, "1");
       setStep("hidden");
       onFinish?.();
-    }, 3250);
+    }, 2050);
 
     return () => {
       window.clearTimeout(t1);
@@ -73,11 +82,12 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   if (step === "hidden") return null;
 
   const dismiss = () => {
+    window.sessionStorage.setItem(INTRO_KEY, "1");
     setStep("exit");
     window.setTimeout(() => {
       setStep("hidden");
       onFinish?.();
-    }, 300);
+    }, 250);
   };
 
   const bn = lang === "bn";
@@ -89,7 +99,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-background px-5 py-8 transition-all duration-500 ease-out",
+        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-background px-5 py-8 transition-all duration-350 ease-out",
         step === "exit" && "pointer-events-none scale-[1.03] opacity-0",
       )}
     >
@@ -115,14 +125,14 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
           <span
             aria-hidden
             className={cn(
-              "absolute size-28 rounded-3xl border border-teal/40 transition-all duration-700",
+              "absolute size-28 rounded-3xl border border-teal/40 transition-all duration-500",
               allSynced ? "scale-125 opacity-0" : "animate-ping opacity-30",
             )}
           />
           <span aria-hidden className="absolute size-24 rounded-3xl bg-teal/20 blur-xl" />
           <SaathiMark
             className={cn(
-              "relative size-18 shadow-pop transition-transform duration-500 sm:size-20",
+              "relative size-18 shadow-pop transition-transform duration-300 sm:size-20",
               allSynced && "scale-105",
             )}
           />
@@ -157,7 +167,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
               <div
                 key={item.enTitle}
                 className={cn(
-                  "relative rounded-2xl border bg-card/90 p-4 text-left backdrop-blur-sm transition-all duration-500",
+                  "relative rounded-2xl border bg-card/90 p-4 text-left backdrop-blur-sm transition-all duration-300",
                   allSynced
                     ? "scale-100 border-teal/55 shadow-pop opacity-100"
                     : current
@@ -186,7 +196,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
         </div>
 
         <div className="mt-6 h-1.5 w-60 overflow-hidden rounded-full bg-muted sm:w-72">
-          <div className="h-full rounded-full bg-gradient-to-r from-teal via-sun to-pink animate-[intro-fill_2.7s_cubic-bezier(0.22,1,0.36,1)_forwards]" />
+          <div className="h-full rounded-full bg-gradient-to-r from-teal via-sun to-pink animate-[intro-fill_1.7s_cubic-bezier(0.22,1,0.36,1)_forwards]" />
         </div>
       </div>
     </div>
@@ -194,8 +204,8 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
 }
 
 /**
- * Centered Saathi logo processing indicator shown during route navigation,
- * hydration, or pending loads so the brand stays highlighted on transitions.
+ * Compact circular Saathi logo processing indicator shown during route navigation,
+ * hydration, or pending loads.
  */
 export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
   const lang = useLang();
@@ -213,7 +223,7 @@ export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
     if (!enabled) return;
 
     setNavPulse(true);
-    const id = window.setTimeout(() => setNavPulse(false), 450);
+    const id = window.setTimeout(() => setNavPulse(false), 420);
     return () => window.clearTimeout(id);
   }, [pathname, enabled]);
 
@@ -227,21 +237,17 @@ export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-background/55 backdrop-blur-sm animate-in fade-in duration-150"
+      aria-label={bn ? "সাথী প্রসেসিং হচ্ছে" : "Saathi processing"}
+      className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center animate-in fade-in duration-150"
     >
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card/95 px-7 py-5 shadow-pop backdrop-blur-md">
-        <div className="relative grid size-16 place-items-center">
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full border-2 border-teal/25 border-t-teal border-r-pink animate-spin"
-          />
-          <SaathiMark className="size-11" />
-        </div>
-        <div className="text-center">
-          <div className="text-xs font-bold tracking-wide text-foreground">
-            {bn ? "সাথী প্রসেসিং হচ্ছে…" : "Saathi · Processing…"}
-          </div>
-        </div>
+      <div className="relative grid size-14 place-items-center rounded-full border border-border/70 bg-card/90 shadow-pop backdrop-blur-md">
+        <span
+          aria-hidden
+          className="absolute inset-0.5 rounded-full border-2 border-teal/20 border-t-teal border-r-pink animate-spin"
+        />
+        <span className="grid size-9 place-items-center overflow-hidden rounded-full bg-[oklch(0.99_0.015_100)] p-1">
+          <img src={saathiLogo} alt="" className="h-5 w-auto object-contain" />
+        </span>
       </div>
     </div>
   );
