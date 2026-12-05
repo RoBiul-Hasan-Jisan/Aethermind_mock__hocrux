@@ -286,45 +286,45 @@ function Landing() {
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-teal-soft/40 via-background to-background">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
+        {/* Hero: the image fills the whole section as the background */}
+        <section className="relative isolate overflow-hidden border-b border-border bg-slate-950 text-white">
+          <HeroBackground />
+          <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-12 px-5 py-20 lg:min-h-[760px] lg:grid-cols-[1.12fr_0.88fr] lg:py-28">
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-teal-soft/75 px-3.5 py-1 text-xs font-semibold text-teal-soft-foreground">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                 <ShieldCheck className="size-3.5" aria-hidden />
                 {t("UN SDG Target 3.8 · Connected Healthcare for Bangladesh")}
               </span>
-              <h1 className="mt-5 max-w-2xl text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-white [text-shadow:0_2px_4px_rgb(0_0_0/0.6),0_4px_24px_rgb(0_0_0/0.7)] sm:text-5xl lg:text-[3.5rem]">
                 {t("One passport for every clinic, lab and pharmacy.")}
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7),0_2px_16px_rgb(0_0_0/0.7)] sm:text-lg">
                 {t("In Bangladesh a patient’s history sits in paper files and phone photos. Saathi keeps it in one place, lets the patient decide who sees it, and tracks every referral until the visit is finished.")}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg" className="gap-2 font-semibold shadow-card">
                   <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="bg-card font-semibold">
+                <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 font-semibold text-white backdrop-blur-sm hover:bg-white/20 hover:text-white">
                   <a href="#sandbox">{t("Explore product preview")}</a>
                 </Button>
               </div>
-              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border/70 pt-5">
+              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/25 pt-5">
                 <div>
-                  <div className="text-xl font-bold text-foreground tabular-nums">516+</div>
-                  <div className="text-[11px] text-muted-foreground">{t("Chattogram DGHS facilities")}</div>
+                  <div className="text-xl font-bold text-white tabular-nums">516+</div>
+                  <div className="text-[11px] text-white/90">{t("Chattogram DGHS facilities")}</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-foreground tabular-nums">6 {t("Roles")}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("One shared care network")}</div>
+                  <div className="text-xl font-bold text-white tabular-nums">6 {t("Roles")}</div>
+                  <div className="text-[11px] text-white/90">{t("One shared care network")}</div>
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-primary tabular-nums">{t("Free")}</div>
-                  <div className="text-[11px] text-muted-foreground">{t("Always free for patients")}</div>
+                  <div className="text-xl font-bold text-white tabular-nums">{t("Free")}</div>
+                  <div className="text-[11px] text-white/90">{t("Always free for patients")}</div>
                 </div>
               </div>
             </div>
             <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-              <div className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-primary/10 blur-3xl" aria-hidden />
               <PassportCardPreview />
             </div>
           </div>
@@ -763,6 +763,35 @@ function ProductSandbox() {
   );
 }
 
+/** Full-bleed hero background image with a dark overlay for text contrast.
+ *  Place it as the first child of a `relative isolate overflow-hidden` section.
+ *  File: saathi-frontend/public/saathi_care_passport_hero.jpeg */
+function HeroBackground() {
+  return (
+    <>
+      <img
+        src="/saathi_care_passport_hero.jpeg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_8%]"
+        loading="eager"
+        fetchPriority="high"
+      />
+      {/* Curved (elliptical) shadow behind the text, plus a soft bottom vignette */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background: [
+            "radial-gradient(ellipse 72% 100% at 16% 52%, rgba(2,10,14,0.92) 0%, rgba(2,10,14,0.78) 42%, rgba(2,10,14,0.38) 68%, transparent 90%)",
+            "radial-gradient(ellipse 120% 45% at 50% 108%, rgba(2,10,14,0.55) 0%, transparent 70%)",
+          ].join(", "),
+        }}
+        aria-hidden="true"
+      />
+    </>
+  );
+}
+
 /** Interactive Care Passport preview card: replays the 4-step journey and flips to show the QR code. */
 function PassportCardPreview() {
   const t = useT();
@@ -786,8 +815,8 @@ function PassportCardPreview() {
       <div className="[perspective:1400px]">
         <div className="grid transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
           {/* Front */}
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card text-foreground shadow-pop [backface-visibility:hidden] [grid-area:1/1]" aria-hidden={flipped}>
-            <div className="flex items-center justify-between bg-sidebar px-6 py-4 text-white">
+          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-card/80 text-foreground shadow-pop backdrop-blur-xl [backface-visibility:hidden] [grid-area:1/1]" aria-hidden={flipped}>
+            <div className="flex items-center justify-between bg-sidebar/85 px-6 py-4 text-white">
               <div>
                 <div className="text-[11px] font-semibold tracking-wider text-white/70 uppercase">{t("Care Passport")}</div>
                 <div className="mt-0.5 text-lg font-bold">{t("Demo Patient")}</div>
@@ -858,12 +887,12 @@ function PassportCardPreview() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between px-1">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Lock className="size-3.5 text-primary" />
+      <div className="mt-4 flex items-center justify-between rounded-2xl bg-black/30 px-3 py-2 backdrop-blur-md">
+        <div className="flex items-center gap-2 text-xs text-white/85">
+          <Lock className="size-3.5 text-teal-soft" />
           <span>{t("Access approved for 30 days")}</span>
         </div>
-        <Button type="button" variant="outline" size="sm" className="gap-1.5 bg-card font-semibold" onClick={() => setFlipped((v) => !v)} aria-pressed={flipped}>
+        <Button type="button" variant="outline" size="sm" className="gap-1.5 border-white/40 bg-white/10 font-semibold text-white hover:bg-white/20 hover:text-white" onClick={() => setFlipped((v) => !v)} aria-pressed={flipped}>
           <RefreshCw className="size-3.5" /> {flipped ? t("Show the front") : t("Flip it over")}
         </Button>
       </div>
