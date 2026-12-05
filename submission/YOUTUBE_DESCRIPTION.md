@@ -8,7 +8,7 @@ Live prototype: https://saathi-hocrux.vercel.app
 
 Disclosure:
 - Everything shown is a frontend prototype. Patients, clinics and staff are fictional, and all AI steps are pre-written, labelled illustrative states. No AI model runs in Round 1.
-- The narration is a synthetic text-to-speech voice (macOS "Samantha"). The footage is real screen recordings of the prototype and slides from our deck, assembled with ffmpeg.
+- The narration is an AI-generated voice (Kokoro TTS, open-weights model). The footage is real screen recordings of our prototype, one slide from our deck and an end card, assembled with ffmpeg. The background music is original, synthesised in code for this video.
 - Claude (Anthropic) assisted with code, research, the deck and the script.
 
 Sources for statistics: World Bank WDI / WHO GHED (out-of-pocket share, 2023); Monower et al., Global Heart 2026; Jubayer et al., Global Heart 2026; Hasan et al., BMC Health Services Research 2024.
