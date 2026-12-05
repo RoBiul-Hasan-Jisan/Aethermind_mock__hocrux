@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageContainer, PageHeader, Panel } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { ApptBadge, errMsg, run, serialLabel, useNames } from "./appt-ui";
 import { fmtDate } from "@/lib/hospital-scheduling";
 import { printPrescription } from "@/lib/hospital-print";
@@ -180,10 +181,12 @@ export function ConsultationPage({ appointmentId }: { appointmentId: string }) {
             <Panel title="Order a test">
               <div className="grid gap-3 sm:grid-cols-3">
                 <F label="Test">
-                  <Select value={testId} onValueChange={setTestId}>
-                    <SelectTrigger><SelectValue placeholder="Select test…" /></SelectTrigger>
-                    <SelectContent>{labTests.filter((t) => t.active).map((t) => <SelectItem key={t.id} value={t.id}>{t.name} ({t.category})</SelectItem>)}</SelectContent>
-                  </Select>
+                  <SearchableSelect
+                    value={testId}
+                    onValueChange={setTestId}
+                    placeholder="Search test…"
+                    options={labTests.filter((t) => t.active).map((t) => ({ value: t.id, label: t.name, hint: t.category }))}
+                  />
                 </F>
                 <F label="Reason"><Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why is it needed?" /></F>
                 <F label="Priority">

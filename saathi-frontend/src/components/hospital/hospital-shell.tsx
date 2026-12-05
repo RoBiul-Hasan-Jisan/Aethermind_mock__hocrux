@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { NotificationBell } from "@/components/hospital/notification-ui";
 import { SaathiLogo } from "@/components/brand/logo";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { LangToggle, ThemeToggle } from "@/components/hospital/lang-toggle";
 import { AccessibilityToggle } from "@/components/network/access";
 import { DemoGuideButton } from "@/components/network/demo-guide";
@@ -92,12 +93,13 @@ function RoleSwitcher({ role, userId }: { role: Role; userId: string }) {
         </SelectContent>
       </Select>
       {users.length > 0 && (
-        <Select value={userId} onValueChange={(id) => setSession({ role, userId: id })}>
-          <SelectTrigger className="h-8 w-[135px] text-xs sm:w-[180px]" aria-label="Switch user"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        <SearchableSelect
+          value={userId}
+          onValueChange={(id) => { if (id) setSession({ role, userId: id }); }}
+          placeholder={t("Switch user")}
+          options={users.map((u) => ({ value: u.id, label: u.name }))}
+          className="w-[155px] sm:w-[200px]"
+        />
       )}
     </div>
   );

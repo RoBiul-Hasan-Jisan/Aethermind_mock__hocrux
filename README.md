@@ -88,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. The landing page has an auto-playing **Live product walkthrough**, an interactive **product sandbox**, a **clinic ROI estimator** and the **business model**. Choose **Login** to register as a patient or a doctor, or use a **Quick role demo** shortcut to enter any of the six roles. Inside the app, the **role** and **user** dropdowns switch between people, **Demo guide** jumps to a step, and a **theme** button toggles light and dark. State is shared across roles in one browser; **Reset demo** restores the seed data.
+Open <http://localhost:3000>. The landing page has an auto-playing **Live product walkthrough**, an interactive **product sandbox**, a **clinic ROI estimator** and the **business model**. Choose **Login** to register as a patient or a doctor, or use a **Quick role demo** shortcut to enter any of the six roles. Inside the app, the **role** dropdown and searchable **user** selector switch between people, **Demo guide** jumps to a step, and header toggle bars switch between **Light / Dark** themes and **English / বাংলা** (with search-based autocomplete across doctor, patient, clinic and test selectors). State is shared across roles in one browser; **Reset demo** restores the seed data.
 
 Then follow the [5-minute demo](saathi-frontend/docs/usage.md#5-minute-demo): approve a consent as a patient, refer as a doctor, accept as a specialist, and watch the patient timeline update.
 

@@ -16,8 +16,9 @@ import { invoiceTotal } from "@/services/hospital/billing";
 import { getHospital, resetHospitalData, useHospital, useSession } from "@/services/hospital/store";
 
 function Bars({ rows, money }: { rows: [string, number][]; money?: boolean }) {
+  const t = useT();
   const max = Math.max(1, ...rows.map((r) => r[1]));
-  if (rows.length === 0) return <p className="text-sm text-muted-foreground">No data yet.</p>;
+  if (rows.length === 0) return <p className="text-sm text-muted-foreground">{t("No data yet.")}</p>;
   return (
     <ul className="space-y-2.5">
       {rows.map(([label, v]) => (
@@ -112,6 +113,7 @@ function useStore() {
 }
 
 function AdminReports() {
+  const t = useT();
   const s = useStore();
   const live = s.invoices.filter((i) => i.status !== "void");
   const billed = live.reduce((t, i) => t + invoiceTotal(i), 0);
@@ -126,33 +128,34 @@ function AdminReports() {
   const week = lastDays(7).map((d) => [dayLabel(d), s.appts.filter((a) => a.date === d && !["cancelled", "rejected", "rescheduled"].includes(a.status)).length] as [string, number]);
   return (
     <PageContainer>
-      <PageHeader title="Reports" subtitle="Hospital-wide statistics from the shared demo data." />
+      <PageHeader title={t("Reports")} subtitle={t("Hospital-wide statistics from the shared demo data.")} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Patients" value={s.patients.length} hint={`${s.patients.filter((p) => p.registeredAt > cutoff).length} new in 30 days`} icon={Users} />
-        <StatCard label="Appointments" value={s.appts.length} icon={CalendarCheck} />
-        <StatCard label="Collected" value={formatBDT(collected)} icon={CircleDollarSign} />
-        <StatCard label="Outstanding" value={formatBDT(billed - collected)} icon={Clock} />
+        <StatCard label={t("Patients")} value={s.patients.length} hint={`${s.patients.filter((p) => p.registeredAt > cutoff).length} ${t("new in 30 days")}`} icon={Users} />
+        <StatCard label={t("Appointments")} value={s.appts.length} icon={CalendarCheck} />
+        <StatCard label={t("Collected")} value={formatBDT(collected)} icon={CircleDollarSign} />
+        <StatCard label={t("Outstanding")} value={formatBDT(billed - collected)} icon={Clock} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <PeakCharts items={s.appts} />
-        <Panel title="Appointments — last 7 days"><Bars rows={week} /></Panel>
-        <Panel title="Appointments by status"><Bars rows={tally(s.appts, (a) => STATUS_LABEL[a.status])} /></Panel>
-        <Panel title="Patients by gender"><Bars rows={tally(s.patients, (p) => p.gender)} /></Panel>
-        <Panel title="Revenue by payment method"><Bars money rows={[...s.payments.reduce((m, p) => m.set(p.method, (m.get(p.method) ?? 0) + p.amount), new Map<string, number>()).entries()]} /></Panel>
-        <Panel title="Doctor performance" className="lg:col-span-2">
+        <Panel title={t("Appointments — last 7 days")}><Bars rows={week} /></Panel>
+        <Panel title={t("Appointments by status")}><Bars rows={tally(s.appts, (a) => STATUS_LABEL[a.status])} /></Panel>
+        <Panel title={t("Patients by gender")}><Bars rows={tally(s.patients, (p) => p.gender)} /></Panel>
+        <Panel title={t("Revenue by payment method")}><Bars money rows={[...s.payments.reduce((m, p) => m.set(p.method, (m.get(p.method) ?? 0) + p.amount), new Map<string, number>()).entries()]} /></Panel>
+        <Panel title={t("Doctor performance")} className="lg:col-span-2">
           <div className="overflow-x-auto"><table className="w-full text-sm">
-            <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">Doctor</th><th>Appointments</th><th>Completed</th><th className="text-right">Billed</th></tr></thead>
+            <thead><tr className="text-left text-xs text-muted-foreground"><th className="py-1">{t("Doctor")}</th><th>{t("Appointments")}</th><th>{t("Completed")}</th><th className="text-right">{t("Billed")}</th></tr></thead>
             <tbody>{perDoctor.map(({ d, total, done, revenue }) => <tr key={d.id} className="border-t"><td className="py-2 font-medium"><span className="inline-flex items-center gap-2"><UserAvatar name={d.name} className="size-7" />{d.name}</span></td><td>{total}</td><td>{done}</td><td className="text-right tabular-nums">{formatBDT(revenue)}</td></tr>)}</tbody>
           </table></div>
         </Panel>
-        <Panel title="Test activity — most ordered"><Bars rows={tally(s.labOrders, (o) => s.labTests.find((t) => t.id === o.testId)?.name ?? "Test").slice(0, 6)} /></Panel>
-        <Panel title="Lab orders by stage"><Bars rows={tally(s.labOrders, (o) => o.status.replace("-", " "))} /></Panel>
+        <Panel title={t("Test activity — most ordered")}><Bars rows={tally(s.labOrders, (o) => s.labTests.find((x) => x.id === o.testId)?.name ?? t("Test")).slice(0, 6)} /></Panel>
+        <Panel title={t("Lab orders by stage")}><Bars rows={tally(s.labOrders, (o) => o.status.replace("-", " "))} /></Panel>
       </div>
     </PageContainer>
   );
 }
 
 function ReceptionReports() {
+  const t = useT();
   const s = useStore();
   const today = todayYmd();
   const todays = s.appts.filter((a) => a.date === today);
@@ -162,23 +165,24 @@ function ReceptionReports() {
   const low = s.medicines.filter((m) => m.active && m.stock <= m.lowStockAt);
   return (
     <PageContainer>
-      <PageHeader title="Operational reports" subtitle="Today at a glance." />
+      <PageHeader title={t("Operational reports")} subtitle={t("Today at a glance.")} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Today's appointments" value={todays.length} icon={CalendarCheck} />
-        <StatCard label="Pending requests" value={s.appts.filter((a) => a.status === "pending").length} icon={Clock} />
-        <StatCard label="Collected today" value={formatBDT(collectedToday)} icon={CircleDollarSign} />
-        <StatCard label="Outstanding" value={formatBDT(outstanding)} icon={Activity} />
+        <StatCard label={t("Today's appointments")} value={todays.length} icon={CalendarCheck} />
+        <StatCard label={t("Pending requests")} value={s.appts.filter((a) => a.status === "pending").length} icon={Clock} />
+        <StatCard label={t("Collected today")} value={formatBDT(collectedToday)} icon={CircleDollarSign} />
+        <StatCard label={t("Outstanding")} value={formatBDT(outstanding)} icon={Activity} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="Today by status"><Bars rows={tally(todays, (a) => STATUS_LABEL[a.status])} /></Panel>
-        <Panel title="Lab orders in progress"><Bars rows={tally(s.labOrders.filter((o) => o.status !== "delivered"), (o) => o.status.replace("-", " "))} /></Panel>
-        <Panel title="Low-stock medicines">{low.length === 0 ? <p className="text-sm text-muted-foreground">Stock levels are fine.</p> : <Bars rows={low.map((m) => [m.name, m.stock] as [string, number])} />}</Panel>
+        <Panel title={t("Today by status")}><Bars rows={tally(todays, (a) => STATUS_LABEL[a.status])} /></Panel>
+        <Panel title={t("Lab orders in progress")}><Bars rows={tally(s.labOrders.filter((o) => o.status !== "delivered"), (o) => o.status.replace("-", " "))} /></Panel>
+        <Panel title={t("Low-stock medicines")}>{low.length === 0 ? <p className="text-sm text-muted-foreground">{t("Stock levels are fine.")}</p> : <Bars rows={low.map((m) => [m.name, m.stock] as [string, number])} />}</Panel>
       </div>
     </PageContainer>
   );
 }
 
 function DoctorReports() {
+  const t = useT();
   const session = useSession();
   const s = useStore();
   const me = session?.userId;
@@ -188,18 +192,18 @@ function DoctorReports() {
   const labs = s.labOrders.filter((o) => o.doctorId === me);
   return (
     <PageContainer>
-      <PageHeader title="My statistics" subtitle="Personal numbers only." />
+      <PageHeader title={t("My statistics")} subtitle={t("Personal numbers only.")} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="My appointments" value={mine.length} icon={CalendarCheck} />
-        <StatCard label="Completed" value={mine.filter((a) => a.status === "completed").length} icon={Stethoscope} />
-        <StatCard label="Prescriptions" value={rx} icon={Pill} />
-        <StatCard label="Lab orders" value={labs.length} icon={Activity} />
+        <StatCard label={t("My appointments")} value={mine.length} icon={CalendarCheck} />
+        <StatCard label={t("Completed")} value={mine.filter((a) => a.status === "completed").length} icon={Stethoscope} />
+        <StatCard label={t("Prescriptions")} value={rx} icon={Pill} />
+        <StatCard label={t("Lab orders")} value={labs.length} icon={Activity} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <PeakCharts items={mine} />
-        <Panel title="Completed — last 7 days"><Bars rows={week} /></Panel>
-        <Panel title="My appointments by status"><Bars rows={tally(mine, (a) => STATUS_LABEL[a.status])} /></Panel>
-        <Panel title="My lab orders by stage"><Bars rows={tally(labs, (o) => o.status.replace("-", " "))} /></Panel>
+        <Panel title={t("Completed — last 7 days")}><Bars rows={week} /></Panel>
+        <Panel title={t("My appointments by status")}><Bars rows={tally(mine, (a) => STATUS_LABEL[a.status])} /></Panel>
+        <Panel title={t("My lab orders by stage")}><Bars rows={tally(labs, (o) => o.status.replace("-", " "))} /></Panel>
       </div>
     </PageContainer>
   );
@@ -211,21 +215,22 @@ export function ReportsPage({ role }: { role: "admin" | "reception" | "doctor" }
 
 /* ------------------------------------------------------------------ settings (admin) */
 export function SettingsPage() {
+  const t = useT();
   const s = useStore();
-  const counts: [string, number][] = [["Patients", s.patients.length], ["Doctors", s.doctors.length], ["Appointments", s.appts.length], ["Invoices", s.invoices.length], ["Lab orders", s.labOrders.length], ["Prescriptions", s.prescriptions.length]];
+  const counts: [string, number][] = [[t("Patients"), s.patients.length], [t("Doctors"), s.doctors.length], [t("Appointments"), s.appts.length], [t("Invoices"), s.invoices.length], [t("Lab orders"), s.labOrders.length], [t("Prescriptions"), s.prescriptions.length]];
   return (
     <PageContainer>
-      <PageHeader title="Settings" subtitle="Demo data tools." demo={false} />
+      <PageHeader title={t("Settings")} subtitle={t("Demo data tools.")} demo={false} />
       <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title="Demo data" description="Everything is stored in this browser's localStorage.">
+        <Panel title={t("Demo data")} description={t("Everything is stored in this browser's localStorage.")}>
           <ul className="mb-4 grid grid-cols-2 gap-1 text-sm">{counts.map(([l, v]) => <li key={l} className="flex justify-between border-b py-1"><span className="text-muted-foreground">{l}</span><span className="font-medium">{v}</span></li>)}</ul>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" className="gap-1.5" onClick={() => downloadText(`saathi-demo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(getHospital(), null, 2))}><Download className="size-4" /> Export JSON</Button>
-            <Button variant="outline" className="gap-1.5 text-danger" onClick={() => { if (window.confirm("Reset all demo data to the sample records?")) { resetHospitalData(); toast.success("Demo data reset"); } }}><RotateCcw className="size-4" /> Reset demo data</Button>
+            <Button variant="outline" className="gap-1.5" onClick={() => downloadText(`saathi-demo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(getHospital(), null, 2))}><Download className="size-4" /> {t("Export JSON")}</Button>
+            <Button variant="outline" className="gap-1.5 text-danger" onClick={() => { if (window.confirm(t("Reset all demo data to the sample records?"))) { resetHospitalData(); toast.success(t("Demo data reset")); } }}><RotateCcw className="size-4" /> {t("Reset demo data")}</Button>
           </div>
         </Panel>
-        <Panel title="About this demo">
-          <p className="text-sm text-muted-foreground">This is a frontend-only demo. Data is shared between roles in the same browser only. It does not sync across devices and has no real authentication or medical-data protection — those need a backend. Medicine names are sample data; real treatment decisions are the doctor's.</p>
+        <Panel title={t("About this demo")}>
+          <p className="text-sm text-muted-foreground">{t("This is a frontend-only demo. Data is shared between roles in the same browser only. It does not sync across devices and has no real authentication or medical-data protection — those need a backend. Medicine names are sample data; real treatment decisions are the doctor's.")}</p>
         </Panel>
       </div>
     </PageContainer>

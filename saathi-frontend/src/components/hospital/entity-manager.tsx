@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, PageContainer, PageHeader } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { cn } from "@/lib/utils";
 
 export type FieldDef = {
@@ -124,12 +125,21 @@ export function EntityManager<T extends { id: string; active?: boolean }>({
                 {f.type === "textarea" ? (
                   <Textarea id={f.name} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} placeholder={f.placeholder} />
                 ) : f.type === "select" ? (
-                  <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)}>
-                    <SelectTrigger id={f.name}><SelectValue placeholder="Select…" /></SelectTrigger>
-                    <SelectContent>
-                      {f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  (f.options?.length ?? 0) > 4 ? (
+                    <SearchableSelect
+                      value={String(values[f.name] ?? "")}
+                      onValueChange={(v) => set(f.name, v)}
+                      placeholder="Search…"
+                      options={f.options ?? []}
+                    />
+                  ) : (
+                    <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)}>
+                      <SelectTrigger id={f.name}><SelectValue placeholder="Select…" /></SelectTrigger>
+                      <SelectContent>
+                        {f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  )
                 ) : f.type === "switch" ? (
                   <Switch checked={Boolean(values[f.name])} onCheckedChange={(v) => set(f.name, v)} />
                 ) : f.type === "days" ? (

@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState, PageContainer, PageHeader, Panel, StatCard } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { run } from "@/components/hospital/appt-ui";
 import { useT } from "@/lib/i18n";
 import {
@@ -70,18 +71,36 @@ export function NewReferralDialog({ open, onOpenChange, preset }: { open: boolea
         </DialogHeader>
         <div className="grid gap-3">
           <div className="grid gap-1.5"><Label>{t("Patient")}</Label>
-            <Select value={patientId} onValueChange={setPatientId}><SelectTrigger><SelectValue placeholder={t("Choose a patient")} /></SelectTrigger>
-              <SelectContent>{patients.map((p) => <SelectItem key={p.id} value={p.id}>{p.name} · {p.id}</SelectItem>)}</SelectContent></Select></div>
+            <SearchableSelect
+              value={patientId}
+              onValueChange={setPatientId}
+              placeholder={t("Choose a patient")}
+              options={patients.map((p) => ({ value: p.id, label: p.name, hint: p.id }))}
+            /></div>
           <div className="grid gap-1.5"><Label>{t("Receiving clinic")}</Label>
-            <Select value={clinicId} onValueChange={(v) => { setClinicId(v); setSpecialty(""); setSpecialist(""); }}><SelectTrigger><SelectValue placeholder={t("Choose a clinic")} /></SelectTrigger>
-              <SelectContent>{others.map((c) => <SelectItem key={c.id} value={c.id}>{c.name} · {c.area}</SelectItem>)}</SelectContent></Select></div>
+            <SearchableSelect
+              value={clinicId}
+              onValueChange={(v) => { setClinicId(v); setSpecialty(""); setSpecialist(""); }}
+              placeholder={t("Choose a clinic")}
+              options={others.map((c) => ({ value: c.id, label: c.name, hint: c.area }))}
+            /></div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5"><Label>{t("Specialty")}</Label>
-              <Select value={specialty} onValueChange={(v) => { setSpecialty(v); setSpecialist(""); }} disabled={!target}><SelectTrigger><SelectValue placeholder={t("Specialty")} /></SelectTrigger>
-                <SelectContent>{specialties.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}</SelectContent></Select></div>
+              <SearchableSelect
+                value={specialty}
+                onValueChange={(v) => { setSpecialty(v); setSpecialist(""); }}
+                disabled={!target}
+                placeholder={t("Specialty")}
+                options={specialties.map((x) => ({ value: x, label: x }))}
+              /></div>
             <div className="grid gap-1.5"><Label>{t("Specialist (optional)")}</Label>
-              <Select value={specialist} onValueChange={setSpecialist} disabled={people.length === 0}><SelectTrigger><SelectValue placeholder={t("Any available")} /></SelectTrigger>
-                <SelectContent>{people.map((x) => <SelectItem key={x.name} value={x.name}>{x.name}</SelectItem>)}</SelectContent></Select></div>
+              <SearchableSelect
+                value={specialist}
+                onValueChange={setSpecialist}
+                disabled={people.length === 0}
+                placeholder={t("Any available")}
+                options={people.map((x) => ({ value: x.name, label: x.name }))}
+              /></div>
           </div>
           <div className="grid gap-1.5"><Label>{t("Urgency")}</Label>
             <Select value={urgency} onValueChange={(v) => setUrgency(v as "routine" | "urgent")}><SelectTrigger><SelectValue /></SelectTrigger>
@@ -206,10 +225,22 @@ export function SpecialistDirectory({ onRefer }: { onRefer?: (c: Clinic, special
       <div className="flex flex-wrap gap-3">
         <div className="relative min-w-56 flex-1"><Search className="absolute top-2.5 left-3 size-4 text-muted-foreground" aria-hidden />
           <Input className="pl-9" placeholder={t("Search clinic or specialist")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search clinic or specialist")} /></div>
-        <Select value={spec} onValueChange={setSpec}><SelectTrigger className="w-[180px]" aria-label={t("Specialty")}><SelectValue /></SelectTrigger>
-          <SelectContent><SelectItem value="all">{t("All specialties")}</SelectItem>{specialties.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}</SelectContent></Select>
-        <Select value={area} onValueChange={setArea}><SelectTrigger className="w-[180px]" aria-label={t("Area")}><SelectValue /></SelectTrigger>
-          <SelectContent><SelectItem value="all">{t("All areas")}</SelectItem>{areas.map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}</SelectContent></Select>
+        <SearchableSelect
+          value={spec}
+          onValueChange={setSpec}
+          allLabel={t("All specialties")}
+          placeholder={t("Specialty")}
+          options={specialties.map((x) => ({ value: x, label: x }))}
+          className="sm:w-[190px]"
+        />
+        <SearchableSelect
+          value={area}
+          onValueChange={setArea}
+          allLabel={t("All areas")}
+          placeholder={t("Area")}
+          options={areas.map((x) => ({ value: x, label: x }))}
+          className="sm:w-[190px]"
+        />
       </div>
       {list.length === 0 ? <EmptyState icon={Building2} title={t("No clinics match")} description={t("Try a different specialty or area.")} /> : (
         <div className="grid gap-4 md:grid-cols-2">
