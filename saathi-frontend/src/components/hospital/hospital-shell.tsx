@@ -137,7 +137,7 @@ export function HospitalShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-r border-sidebar-border">
         <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3">
-          <Link to={roleHome(session.role) as never} aria-label={t("Dashboard")} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Link to="/" aria-label={t("Overview")} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <SaathiLogo onDark />
           </Link>
         </SidebarHeader>

@@ -7,7 +7,7 @@ import { useLang } from "@/lib/i18n";
 import { useBooting } from "@/services/hospital/store";
 import { cn } from "@/lib/utils";
 
-const INTRO_KEY = "saathi.intro-seen";
+const INTRO_KEY = "saathi.intro-seen.v2";
 
 const PILLARS = [
   {
