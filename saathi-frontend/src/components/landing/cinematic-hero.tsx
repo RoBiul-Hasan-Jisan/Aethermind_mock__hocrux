@@ -11,11 +11,14 @@ const HERO_CSS = `
 @keyframes ch-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
 @keyframes ch-wave { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
 .ch-rise { animation: ch-rise .8s cubic-bezier(.2,.8,.2,1) both }
+@keyframes ch-slide { from { transform: translateY(22px) } to { transform: none } }
+/* The headline is the largest paint: it slides but never starts invisible. */
+.ch-slide { animation: ch-slide .8s cubic-bezier(.2,.8,.2,1) both }
 .ch-pop { animation: ch-pop .7s cubic-bezier(.2,.8,.2,1) both }
 .ch-draw { stroke-dasharray: 1700; animation: ch-draw 1.8s cubic-bezier(.65,0,.35,1) .3s both }
 .ch-float { animation: ch-float 7s ease-in-out infinite }
 .ch-wave span { transform-origin: center; animation: ch-wave 1.2s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .ch-rise, .ch-pop, .ch-draw, .ch-float, .ch-wave span { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .ch-rise, .ch-slide, .ch-pop, .ch-draw, .ch-float, .ch-wave span { animation: none !important } }
 `;
 
 const LOOP_D =
@@ -63,7 +66,7 @@ export function CinematicHero({ demoTo, t }: { demoTo: string; t: (s: string) =>
           </p>
           <h1
             id="hero-title"
-            className="ch-rise mt-6 font-display text-[clamp(2.7rem,5.4vw,5rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
+            className="ch-slide mt-6 font-display text-[clamp(2.7rem,5.4vw,5rem)] leading-[0.98] font-extrabold tracking-[-0.035em]"
             style={{ animationDelay: ".08s" }}
           >
             {t("Care should not end when the appointment does.")}
