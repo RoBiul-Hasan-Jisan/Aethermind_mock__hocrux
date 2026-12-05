@@ -37,6 +37,24 @@ describe("Bangla text translation", () => {
     expect(screen.getByText("Appointments")).toBeTruthy();
     expect(screen.getByPlaceholderText("Search patient ID, phone or name…")).toBeTruthy();
   });
+
+  it("keeps the bilingual brand name unchanged in Bangla mode", async () => {
+    const { container } = render(
+      <>
+        <BanglaText />
+        <div data-no-bn translate="no">
+          <span lang="en">Saathi</span>{" "}
+          <span lang="bn">সাথী</span>
+        </div>
+      </>,
+    );
+    const brand = container.querySelector("[data-no-bn]");
+
+    await act(async () => setLang("bn"));
+    expect(brand?.textContent).toBe("Saathi সাথী");
+    await act(async () => setLang("en"));
+    expect(brand?.textContent).toBe("Saathi সাথী");
+  });
 });
 
 describe("Bangla sentence patterns", () => {

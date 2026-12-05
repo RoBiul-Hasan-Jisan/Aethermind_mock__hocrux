@@ -29,8 +29,9 @@ export function SaathiLogo({
       <SaathiMark className="shrink-0" />
       {!collapsed && (
         <div className="min-w-0 leading-tight">
-          <div className={cn("truncate text-xl font-extrabold tracking-tight [font-stretch:85%]", onDark ? "text-[oklch(0.97_0.04_100)]" : "text-foreground")}>
-            Saathi <span className={onDark ? "text-sun" : "text-pink"}>সাথী</span>
+          <div translate="no" data-no-bn className={cn("truncate text-xl font-extrabold tracking-tight [font-stretch:85%]", onDark ? "text-[oklch(0.97_0.04_100)]" : "text-foreground")}>
+            <span lang="en">Saathi</span>{" "}
+            <span lang="bn" className={onDark ? "text-sun" : "text-pink"}>সাথী</span>
           </div>
           {subtitle && <div className={cn("truncate text-[11px] font-medium", onDark ? "text-[oklch(0.8_0.04_285)]" : "text-muted-foreground")}>{t(subtitle)}</div>}
         </div>
