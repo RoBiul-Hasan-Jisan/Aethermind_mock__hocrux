@@ -1,6 +1,6 @@
 # Storyboard
 
-Every shot is 1920×1080 at 30 fps, with a slow push-in and 0.3 s fades between shots.
+Every shot is 1920×1080 at 30 fps. Prototype recordings sit pixel-stable inside a framed screen on a branded background (no camera zoom, so no jitter). Shots change with 0.5 s crossfade and slide transitions. A section chip (The problem, How it works, Architecture and technology, Future plan) and a progress bar animate along the bottom; captions sit in a band below the screen. The SDG slide and the end card are rendered frame by frame from HTML with staggered animation.
 
 | Time | Section | Shot |
 | --- | --- | --- |
