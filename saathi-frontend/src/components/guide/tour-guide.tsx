@@ -46,6 +46,15 @@ const STEPS: Step[] = [
   },
   {
     route: "/",
+    target: "#network",
+    title: "Everyone in one loop",
+    text: "Select any person in this network to see what they do, what they can see, and what always needs the patient's consent.",
+    titleBn: "সবাই এক লুপে",
+    textBn:
+      "এই নেটওয়ার্কের যে কাউকে বেছে নিন: তিনি কী করেন, কী দেখতে পান, আর কোন কিছুর জন্য সবসময় রোগীর সম্মতি লাগে।",
+  },
+  {
+    route: "/",
     target: "#problem",
     title: "The problem",
     text: "Patients leave with paper prescriptions and referral slips. After that, nobody owns the follow-up.",

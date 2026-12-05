@@ -82,7 +82,7 @@ export function CareLoopSection() {
               id="careloop-title"
               className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              Care should not end when the appointment does.
+              Follow one patient from visit to finished follow-up.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
               Follow one fictional patient through a full follow-up cycle. All people, clinics and

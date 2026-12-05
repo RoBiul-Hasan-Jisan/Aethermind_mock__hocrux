@@ -115,7 +115,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
       </button>
 
       <div className="relative flex flex-col items-center text-center">
-        <svg viewBox="-30 -10 460 420" className="h-[min(46vh,340px)] w-auto" aria-hidden>
+        <svg viewBox="-120 -10 640 420" className="h-[min(46vh,340px)] max-w-[92vw] w-auto" aria-hidden>
           <defs>
             <linearGradient id="si-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#8FE3C6" />
