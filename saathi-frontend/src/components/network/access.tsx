@@ -22,8 +22,8 @@ export function AccessibilityToggle() {
     try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* storage unavailable */ }
   }, [on]);
   return (
-    <Button variant={on ? "default" : "ghost"} size="sm" className="gap-1.5 text-xs" aria-label={t("Large text")} aria-pressed={on} onClick={() => setOn((v) => !v)} title={t("Larger text")}>
-      <Type className="size-3.5" /> <span className="hidden lg:inline">{t("Large text")}</span>
+    <Button variant={on ? "default" : "ghost"} size="sm" className="h-10 w-10 shrink-0 p-0 text-xs sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3" aria-label={t("Large text")} aria-pressed={on} onClick={() => setOn((v) => !v)} title={t("Larger text")}>
+      <Type className="size-3.5" /> <span className="hidden xl:inline">{t("Large text")}</span>
     </Button>
   );
 }

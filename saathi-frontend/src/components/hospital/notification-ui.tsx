@@ -32,7 +32,7 @@ export function NotificationBell() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative" aria-label={`Notifications (${unread.length} unread)`}>
+        <Button variant="ghost" size="icon" className="relative size-10 shrink-0 sm:size-11 xl:size-9" aria-label={`Notifications (${unread.length} unread)`}>
           <Bell className="size-4" />
           {unread.length > 0 && (
             <span className="absolute -top-0.5 -right-0.5 grid size-4 place-items-center rounded-full bg-danger text-[10px] font-semibold text-white">{unread.length > 9 ? "9+" : unread.length}</span>

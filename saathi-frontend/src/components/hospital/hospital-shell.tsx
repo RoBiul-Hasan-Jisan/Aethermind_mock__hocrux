@@ -151,42 +151,42 @@ export function HospitalShell({ children }: { children: ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
-        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-background/95 px-2.5 py-2 backdrop-blur-sm sm:px-5">
-          <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
+        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/95 px-2.5 py-2 backdrop-blur-sm sm:px-5">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-1 sm:gap-2 xl:w-auto">
             <SidebarTrigger />
             <RoleSwitcher role={session.role} userId={session.userId} />
           </div>
-          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 sm:gap-1.5">
+          <div className="ml-auto flex w-full min-w-0 flex-wrap items-center justify-end gap-1 rounded-xl border border-border/70 bg-card/60 p-1 xl:w-auto xl:gap-1.5 xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0">
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5 text-xs"
+              className="h-10 w-10 shrink-0 p-0 text-xs sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3"
               aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
               onClick={toggleTheme}
             >
               {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden lg:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+              <span className="hidden xl:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
             </Button>
             <DemoGuideButton />
             <AccessibilityToggle />
             <LangToggle compact />
             <NotificationBell />
             <Button
-              variant="ghost" size="sm" className="gap-1.5 px-2 text-xs sm:px-3"
+              variant="ghost" size="sm" className="h-10 w-10 shrink-0 p-0 text-xs sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3"
               aria-label={t("Reset demo")}
               title={t("Reset demo")}
               onClick={() => { resetHospitalData(); toast.success(t("Demo data reset")); }}
             >
-              <RotateCcw className="size-3.5" /> <span className="hidden lg:inline">{t("Reset demo")}</span>
+              <RotateCcw className="size-3.5" /> <span className="hidden xl:inline">{t("Reset demo")}</span>
             </Button>
             <Button
-              variant="outline" size="sm" className="gap-1.5 px-2 text-xs sm:px-3"
+              variant="outline" size="sm" className="h-10 w-10 shrink-0 p-0 text-xs sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3"
               aria-label={t("Sign out")}
               title={t("Sign out")}
               onClick={() => { setSession(null); navigate({ to: "/login" }); }}
             >
-              <LogOut className="size-3.5" /> <span className="hidden lg:inline">{t("Sign out")}</span>
+              <LogOut className="size-3.5" /> <span className="hidden xl:inline">{t("Sign out")}</span>
             </Button>
           </div>
         </header>

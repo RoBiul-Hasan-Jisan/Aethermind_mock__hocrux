@@ -83,11 +83,11 @@ export function DemoGuideButton() {
       <Button
         variant="outline"
         size="sm"
-        className="gap-1.5 border-2 border-edge bg-sun text-xs font-bold text-night hover:bg-pink"
+        className="h-10 w-10 shrink-0 border-2 border-edge bg-sun p-0 text-xs font-bold text-night hover:bg-pink sm:h-11 sm:w-11 xl:h-8 xl:w-auto xl:gap-1.5 xl:px-3"
         onClick={() => setOpen(true)}
       >
         <Compass className="size-3.5" aria-hidden />
-        <span className="hidden lg:inline">{t("Demo guide")}</span>
+        <span className="hidden xl:inline">{t("Demo guide")}</span>
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
