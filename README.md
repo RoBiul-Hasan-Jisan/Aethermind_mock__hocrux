@@ -1,27 +1,177 @@
 <div align="center">
 
-# Saathi
+<img src="docs/assets/hero.svg" alt="Saathi: connected healthcare network for Bangladesh" width="100%"/>
 
-### Every clinic connected. Every patient remembered. Every journey completed.
+**Every clinic connected. Every patient remembered. Every journey completed.**
 
-A connected healthcare platform prototype for Bangladesh, built for **Aethermind 2026 · Round 1**.
-
-![Status](https://img.shields.io/badge/status-static%20prototype-0d9488)
-![Frontend](https://img.shields.io/badge/frontend-React%2019%20%2B%20TanStack%20Start-1f2937)
-![Data](https://img.shields.io/badge/data-sample%20only-f59e0b)
+![Status](https://img.shields.io/badge/status-clickable%20prototype-0d9488)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TanStack Start](https://img.shields.io/badge/TanStack-Start%20%2B%20Router-1f2937)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-none-lightgrey)
+![Data](https://img.shields.io/badge/data-fictional%20only-f59e0b)
+![License](https://img.shields.io/badge/license-MIT-16a34a)
+
+[Live prototype](https://saathi-frontend-two.vercel.app) · [Quick start](#quick-start) · [Architecture](docs/architecture.md) · [Usage guide](docs/usage.md)
 
 </div>
+
+> **Prototype notice.** This repository is a clickable frontend prototype built for **Aethermind 2026 · Round 1**. There is no backend, database, external API or AI/ML. All people, clinics and numbers are fictional and live in the browser's `localStorage`. Anything simulated is labelled **Prototype** or **Sample data** in the UI. The only third-party request the app makes is for web fonts (Inter and Plus Jakarta Sans from Google Fonts).
+
+---
+
+## 📚 Documentation
+
+| | |
+|---|---|
+| [⚙️ Architecture](docs/architecture.md) | System design, state model, consent and referral rules, request flow |
+| [📁 Structure](docs/structure.md) | Directory layout, layer rules and where new code goes |
+| [🚀 Installation](docs/installation.md) | Requirements, setup, scripts, production build, troubleshooting |
+| [📖 Usage guide](docs/usage.md) | Roles, the 5-minute demo walkthrough, edge cases |
+| [🔌 Service API](docs/api.md) | In-process domain API: commands, preconditions, errors, side effects |
+| [🧪 Testing](docs/testing.md) | What is covered, how to run it, verified status and known issues |
+| [🧠 Technical decisions](docs/decisions.md) | Trade-offs and the reasoning behind them |
+
+Product and planning documents live next to the app in [`saathi-frontend/docs/`](saathi-frontend/docs): [`PRODUCT`](saathi-frontend/docs/PRODUCT.md), [`FEATURES`](saathi-frontend/docs/FEATURES.md), [`ARCHITECTURE-TARGET`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) (backend and AI design), [`AI-ROADMAP`](saathi-frontend/docs/AI-ROADMAP.md), [`COMPETITION-REVIEW`](saathi-frontend/docs/COMPETITION-REVIEW.md) and [`DESIGN`](saathi-frontend/DESIGN.md).
 
 ---
 
 ## Overview
 
-Saathi is **not** a hospital management system. It is a connected healthcare ecosystem where one patient identity links clinics, specialists, laboratories and pharmacies.
+Saathi is **not** a hospital management system. It is a connected healthcare layer in which **one patient identity links independent clinics, specialists, laboratories and pharmacies**, and the patient decides who sees what.
 
-Today, a patient's history is scattered across clinics, paper files and phone photos. Referrals get lost, tests are repeated, and nobody checks whether the patient actually completed the journey. Saathi connects these pieces around a single **Care Passport**, with the patient in control of who sees what.
+In Bangladesh today, care does not follow the patient. Specialists are far from the patient, records live in paper files and phone photos, referrals get lost, tests are repeated, and nobody checks whether the patient completed the journey.
 
-> **Prototype notice.** This repository is a clickable frontend prototype. There is no backend, no database, no API integration and no AI/ML. All people, clinics and numbers are fictional and live in your browser's `localStorage`. Anything simulated is labelled **Prototype** or **Sample data** in the interface.
+| Problem | Saathi module |
+| --- | --- |
+| Specialists are far away | Referral Network, Specialist Network |
+| Records are scattered | Care Passport, Privacy & Permissions |
+| Referrals get lost | Referral Network, CareLoop |
+| Pharmacies are disconnected | Medicine Finder, pharmacist stock updates |
+
+<div align="center">
+<img src="docs/assets/product-flow.svg" alt="Product flow from registration to a completed care journey" width="100%"/>
+</div>
+
+## Core modules
+
+| Module | What it does |
+| --- | --- |
+| **Care Passport** | Portable patient identity: QR code, emergency card, care timeline. The QR carries only a passport ID. |
+| **Privacy & Permissions** | Patients approve, time-limit and withdraw access per clinic and per scope (`history`, `prescriptions`, `labs`). Every access is logged. |
+| **Referral Network** | A doctor refers a patient. The patient approves sharing; the specialist accepts, books, consults and sends a summary back. |
+| **CareLoop** | Follow-up tracking for overdue and missed items, with reminders and mark-as-done. |
+| **Medicine Finder** | Search which pharmacies have a medicine. Stock older than 24 h is shown as **Unverified, call to confirm**. |
+| **Healthcare Impact** | Admin analytics from sample records. Unmeasured figures say **Not measured yet**. |
+
+Beneath the network modules sits a full clinic workflow layer (appointments, queue, consultations, prescriptions, lab, pharmacy, billing, reports) that the network connects.
+
+## Roles
+
+| Role | Focus |
+| --- | --- |
+| Patient | Sign-up or phone sign-in, Care Passport, privacy controls, referrals, CareLoop, Medicine Finder |
+| Doctor | Sign-up with a BMDC number, passport scanner, consultations, referral management, specialist network, My Statistics |
+| Reception | Appointments, queue, reminders (billing, lab and pharmacy governed by per-receptionist switches) |
+| Lab | Lab orders and reports |
+| Pharmacist | Stock updates, availability, patient requests |
+| Admin | Clinic network, referral analytics, medicine network, impact, plans (status only, never clinical notes) |
+
+## Quick start
+
+Requires **Node.js 20.19+ or 22.12+** and npm.
+
+```bash
+git clone https://github.com/RoBiul-Hasan-Jisan/Aethermind_mock__hocrux.git
+cd Aethermind_mock__hocrux/saathi-frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. The landing page has an auto-playing **Live product walkthrough**, an interactive **product sandbox**, a **clinic ROI estimator** and the **business model**. Choose **Login** to register as a patient or a doctor, or use a **Quick role demo** shortcut to enter any of the six roles. Inside the app, the **role** and **user** dropdowns switch between people, **Demo guide** jumps to a step, and a **theme** button toggles light and dark. State is shared across roles in one browser; **Reset demo** restores the seed data.
+
+Then follow the [5-minute demo](docs/usage.md#5-minute-demo): approve a consent as a patient, refer as a doctor, accept as a specialist, and watch the patient timeline update.
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Dev server on port 3000 |
+| `npm run build` | Production build into `.output/` |
+| `npm start` | Serve the production build (`node .output/server/index.mjs`) |
+| `npm test` | Vitest: domain logic, scheduling, theme hook and route matching |
+| `npm run lint` | ESLint (with Prettier as a lint rule) |
+| `npm run format` | Prettier write |
+
+Full details: [docs/installation.md](docs/installation.md).
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+  R[Routes<br/>role.$section] --> C[Screens<br/>components/hospital · network]
+  C -->|commands| S[Domain services<br/>services/hospital]
+  S -->|mutate| ST[(Shared store<br/>useSyncExternalStore)]
+  ST -->|selectors| C
+  ST <--> LS[(localStorage)]
+  C --> I[i18n EN / বাংলা]
+```
+
+- **One shared, immutable state tree** is read through `useHospital(selector)` and changed only through `mutate()`, so an action by one role re-renders every other role's screen.
+- **Business rules live in `services/`**, not in components: consent, the referral state machine, CareLoop and stock freshness are plain functions that throw `BookingError` on violations and are unit-tested without rendering.
+- **Everything is client-side by design**: role routes set `ssr: false`; the TanStack Start/Nitro server only serves the shell and an error page.
+
+<div align="center">
+<img src="docs/assets/er-core.svg" alt="Core entity-relationship diagram" width="100%"/>
+</div>
+
+Deep dive: [docs/architecture.md](docs/architecture.md).
+
+## Rules the code enforces
+
+| Area | Rule | Where |
+| --- | --- | --- |
+| Identity | The QR holds only the passport ID | `passportId()`, `patientByPassport()` |
+| Consent | Access needs an active, unexpired grant for that clinic **and** scope; expiry is derived from the date, not a timer | `activeConsent()`, `consentState()` |
+| Emergency card | Visible on scan only if the patient left the switch on (default on) | `emergencyQrOn()` |
+| Referral | `sent → accepted → scheduled → consulted → completed` (or `rejected` with a reason); only a doctor of a linked clinic can refer, never to their own clinic | `services/hospital/network.ts` |
+| CareLoop | Only `scheduled` tasks past their due date are overdue | `taskIsOverdue()` |
+| Medicine | A line is *confirmed* only if updated within 24 h; no substitution advice | `isFresh()` |
+| Roles | Admins see referral status, never clinical text; reception sees reminders, not notes | views + `permissions.ts` |
+| Accounts | **Demo only.** Phone sign-in, no password or OTP. A doctor's BMDC number is stored and checked for uniqueness, **not verified** against any registry | `services/hospital/accounts.ts` |
+
+> The consent gate on clinical content is enforced in the **view layer** in this prototype. A real deployment must enforce it server-side. See [Security posture](docs/architecture.md#security-posture).
+
+## Tech stack
+
+| Category | Choice |
+| --- | --- |
+| Framework | React 19, TanStack Start + Router (file-based routing), Nitro SSR shell |
+| Language | TypeScript with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` |
+| UI | Tailwind CSS 4, shadcn/ui-style components on Radix primitives, OKLCH design tokens in a clinical teal palette with a light and dark theme toggle, initials avatars, Lucide icons |
+| Data and forms | In-browser store (`useSyncExternalStore` + `localStorage`), TanStack Query, React Hook Form, Zod, date-fns |
+| Visuals | Recharts, `qrcode.react` |
+| i18n and a11y | English and বাংলা (Bangla digits), Large text mode, Plus Jakarta Sans (headings) + Inter (body) from Google Fonts, Noto Sans Bengali via Fontsource |
+| Tooling | Vite 8, Vitest + Testing Library + jsdom, ESLint 9, Prettier |
+
+## Project structure
+
+```
+.
+├── README.md
+├── docs/                         Engineering documentation (this set)
+│   └── assets/                   hero, product-flow and ER diagrams
+└── saathi-frontend/
+    ├── docs/                     Product, target architecture, AI roadmap, review
+    ├── public/
+    └── src/
+        ├── components/           ui/ · common/ · hospital/ · network/
+        ├── routes/               one file per role and section
+        ├── services/hospital/    store, seed data, domain rules
+        ├── lib/                  i18n, formatting, scheduling, print, nav
+        ├── types/                hospital.ts · network.ts
+        └── test/                 route-matching tests and setup
+```
+
+Layer rules and "where does this go?": [docs/structure.md](docs/structure.md).
 
 ## Aethermind 2026 submission
 
@@ -29,178 +179,55 @@ Today, a patient's history is scattered across clinics, paper files and phone ph
 | --- | --- |
 | Category | 2.2 Medical & Healthcare |
 | Problems addressed | Few specialist doctors outside Dhaka; disconnected pharmacies and emergency supply |
-| UN SDG target | Target 3.8 (access to quality essential health-care services and safe, effective, affordable essential medicines) |
-| Team | **Team Hocrux** (East Delta University) · A K M Asifuzzaman, Robiul Hasan Jisan, Muhammad Abdullah Al Jamee, Efti Hasan |
-| Live prototype | https://saathi-frontend-two.vercel.app |
-| Pitch deck | Google Drive PDF (link added in official Round 1 submission form) |
-| Video pitch | YouTube (link added in official Round 1 submission form) |
+| UN SDG target | 3.8: access to quality essential health-care services and safe, effective, affordable essential medicines |
+| Team | **Team Hocrux** (East Delta University): A K M Asifuzzaman, Robiul Hasan Jisan, Muhammad Abdullah Al Jamee, Efti Hasan |
+| Live prototype | <https://saathi-frontend-two.vercel.app> |
+| Pitch deck | Google Drive PDF (link in the official Round 1 submission form) |
+| Video pitch | YouTube (link in the official Round 1 submission form) |
 
-## Core modules
+### AI and third-party tools
 
-| Module | What it does |
-| --- | --- |
-| **Care Passport** | One portable patient identity with a QR code, an emergency card and a care timeline. The QR carries only a passport ID. |
-| **Privacy & Permissions** | Patients approve, time-limit and withdraw access per clinic and per scope (history, prescriptions, labs). Every access is logged. |
-| **Referral Network** | A doctor refers a patient to a specialist. The patient approves sharing, the specialist accepts, books, consults and sends a summary back. |
-| **CareLoop** | Follow-up tracking for overdue and missed items, with reminders and mark-as-done. |
-| **Medicine Finder** | Patients search medicine availability across pharmacies. Stock older than 24 h is shown as **Unverified, call to confirm**. |
-| **Healthcare Impact** | Admin analytics computed from sample records. Unmeasured figures are marked **Not measured yet**. |
-
-The clinic workflow screens (appointments, queue, billing, lab, prescriptions, profiles) form the day-to-day layer that the network modules connect, and navigation shows only what each role may use.
-
-
-## Roles
-
-| Role | Focus |
-| --- | --- |
-| Patient | Care Passport, privacy controls, referrals, CareLoop, Medicine Finder |
-| Doctor | Passport scanner, consultations, referral management, specialist network |
-| Reception | Appointments, queue, reminders |
-| Lab | Lab orders and reports |
-| Pharmacist | Stock updates, availability, patient requests |
-| Admin | Clinic network, referral analytics, medicine network, impact, plans & pricing (admins see referral status, never clinical notes) |
-
-## Tech stack
-
-- **Framework:** React 19, TanStack Start and TanStack Router (file-based routing)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 4, shadcn/ui-style components on Radix primitives, OKLCH design tokens (light and dark)
-- **Data and forms:** TanStack Query, React Hook Form, Zod
-- **Charts and visuals:** Recharts, `qrcode.react`, Lucide icons
-- **Tooling:** Vite, Vitest, ESLint, Prettier
-- **Look and feel:** modern clinical health-tech UI (clean off-white canvas, hairline borders, soft layered elevation, clinical teal accents, deterministic initials avatars) with English and বাংলা typography (`Plus Jakarta Sans` + `Inter` + `Noto Sans Bengali`) and a Large text accessibility mode.
-- **SSR shell note:** `src/server.ts` is strictly the TanStack Start SSR entry point for rendering the static frontend prototype — there is **no** backend API, database, or AI/ML code in this Round 1 repository.
-- **Languages in the UI:** English and বাংলা, with a Large text mode
-
-## Getting started
-
-**Requirements:** Node.js 20 or newer and npm.
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/RoBiul-Hasan-Jisan/Aethermind_mock__hocrux.git
-cd Aethermind_mock__hocrux
-
-# 2. Install and run the frontend
-cd saathi-frontend
-npm install
-npm run dev
-```
-
-Open the URL that Vite prints (usually `http://localhost:3000`).
-
-The route tree (`src/routeTree.gen.ts`) is generated by the TanStack plugin on `dev` or `build`; do not edit it by hand.
-
-### Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
-| `npm run preview` | Preview the build locally |
-| `npm test` | Run logic and route-matching tests |
-| `npm run lint` | Lint the project |
-| `npm run format` | Format with Prettier |
-
-## Try it: 5-minute demo
-
-On the landing page (`/`), explore the auto-playing **Live Product Walkthrough**, **Interactive Sandbox**, **Clinic ROI Estimator**, and **Business Model** cards. Click **Login** in the top bar to sign in or register as a **Patient** (name, phone, age, blood group) or **Doctor** (with **BMDC registration number**), or pick any of the 6 role shortcuts. Use the **Demo guide** button in the top bar to jump straight to any step—data syncs across browser tabs via `localStorage`, and **Reset demo** restores everything.
-
-1. **Patient** (*Demo Patient*): open *My Care Passport* to see the QR code, medical alert strip, **Paper Rx OCR (Preview)**, and care timeline.
-2. **Patient → Privacy & Permissions**: approve the neurology request (7/30/90 days) and review the access history.
-3. **Doctor**: in *Care Passport Scanner*, scan a QR in the viewfinder, open a locked record, and choose *Ask the patient to approve*. Check *My Statistics* for **Peak booking hours** and **Busiest days** charts.
-4. **Receiving specialist**: switch to *Dr. Sarah Ahmed* (Port City Heart Centre). Accept the referral, book, record the consultation, then *Send summary back & close*. The patient timeline updates.
-5. **CareLoop** (Reception or Doctor): filter by *Needs attention*, send reminders, mark done.
-6. **Patient → Medicine Finder**: search by brand or **generic molecule**, filter by *Verified < 24h*, tap *Ask pharmacy*, then reply from **Pharmacist → Patient Requests**.
-7. **Admin**: explore *Reports* (with peak hours & busiest day charts), *Healthcare Impact*, *Referral Analytics*, *Clinic Network*, *Medicine Network* and *Plans & Pricing*.
-
-Also try the **EN / বাংলা** switch and **Large text** in the top bar.
-
-## AI and third-party tools
-
-Listed as required by Aethermind rule 7.2.
+Disclosed as required by Aethermind rule 7.2.
 
 | Item | Use |
 | --- | --- |
-| AI coding assistants | Claude, ChatGPT, and Antigravity (code scaffolding, TypeScript refactoring, UI polish, and i18n review) |
-| AI-generated media | None — all icons are Lucide vector icons and QR codes are generated deterministically via `qrcode.react`. |
+| AI coding assistants | Claude, ChatGPT and Antigravity: code scaffolding, TypeScript refactoring, UI polish, i18n review |
+| AI-generated media | None. Icons are Lucide vectors; QR codes are generated deterministically by `qrcode.react` |
 | AI/ML in the product | None in this Round 1 prototype |
-| External APIs | None |
-| Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, Vite, Vitest |
-| Fonts | Plus Jakarta Sans, Inter, Noto Sans Bengali |
-
-## Privacy by design
-
-- The QR code holds only the passport ID.
-- Scanning shows the **emergency card** only if the patient left that switch on.
-- The full record opens only through an active, unexpired permission for that clinic, limited to the scopes the patient allowed.
-- Clinical content stays hidden from a receiving clinic until the patient approves.
-- Admins see referral status, not clinical summaries. Reception sees reminders, not notes.
-
-## Project structure
-
-```
-.
-├── README.md                  You are here
-└── saathi-frontend/
-    ├── docs/                  Architecture, features, product, AI roadmap, competition review
-    ├── public/                Favicon and static files
-    └── src/
-        ├── components/
-        │   ├── ui/            Base UI components (shadcn/Radix)
-        │   ├── common/        Shared page layout, badges, table tools
-        │   ├── hospital/      Role dashboards and clinic screens
-        │   └── network/       Passport, referral, CareLoop, medicine, impact
-        ├── routes/            File-based routes (one per role and section)
-        ├── services/hospital/ In-browser store, seed data, business logic
-        ├── lib/               Helpers: i18n, formatting, scheduling, printing
-        ├── types/             Shared TypeScript types
-        └── styles.css         Design tokens (light and dark)
-```
-
-## Documentation
-
-| Document | Contents |
-| --- | --- |
-| [`ARCHITECTURE.md`](saathi-frontend/docs/ARCHITECTURE.md) | What is built vs planned, layers, domain model, rules enforced in code, target backend and AI architecture |
-| [`ARCHITECTURE-TARGET.md`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) | Target design: consent engine, tamper-evident audit, offline-first, OCR pipeline, threat model, 10-day scope |
-| [`FEATURES.md`](saathi-frontend/docs/FEATURES.md) | Every feature by module and role, plus planned features |
-| [`PRODUCT.md`](saathi-frontend/docs/PRODUCT.md) | Vision, modules, roles, the connected patient journey, data model |
-| [`DESIGN.md`](saathi-frontend/DESIGN.md) | Brand, layout, typography, color tokens, UI rules |
-| [`AI-ROADMAP.md`](saathi-frontend/docs/AI-ROADMAP.md) | AI planned for after Dec 11, 12:00 PM (nothing implemented yet) |
-| [`COMPETITION-REVIEW.md`](saathi-frontend/docs/COMPETITION-REVIEW.md) | Problem-solution fit, market research, pilot pricing (clinic BDT 1,200 / pharmacy BDT 700 per month, assumptions), break-even, SDG 3.8, gaps |
-
-## Business model (planning assumptions, not validated)
-
-Free for patients; clinics and pharmacies pay. Pilot assumptions: clinic BDT 1,200/month, pharmacy BDT 700/month; about BDT 350 variable cost per active clinic/month and BDT 40,000 fixed monthly cost give a break-even of 48 paying clinics. Primary interviews with clinic owners, specialists and pharmacists are the next step. Details: [`COMPETITION-REVIEW.md`](saathi-frontend/docs/COMPETITION-REVIEW.md).
+| External APIs | None. The browser requests Inter and Plus Jakarta Sans from Google Fonts at page load |
+| Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, date-fns, Vite, Vitest |
+| Fonts | Plus Jakarta Sans and Inter (Google Fonts CDN), Noto Sans Bengali (Fontsource) |
 
 ## Roadmap
 
-Planned for the build window (Dec 11, 12:00 PM to Dec 20, 11:59 PM): days 1–3 backend, database, auth, consent model; days 4–7 OCR and extraction, referral flow live; days 8–10 forecasting, reminders, testing, demo polish. None of this exists in the repository today.
+Planned for the build window (Dec 11, 12:00 PM to Dec 20, 11:59 PM). **None of this exists in the repository today.**
 
-- Clinical document digitisation: Bangla and English OCR for paper prescriptions and reports, feeding the Care Passport (our main AI feature)
-- Bangla clinical information extraction
-- Medicine demand forecasting
-- Appointment no-show prediction
-- Consent-only history summarisation for authorised doctors
-- Real backend, database and authentication
+| Days | Work |
+| --- | --- |
+| 1–3 | Backend, database, authentication, server-side consent engine |
+| 4–7 | Bangla + English document OCR with staff confirmation; live referral flow |
+| 8–10 | Reminders over SMS, forecasting and no-show baselines, testing, demo polish |
 
-AI supports healthcare professionals. A clinician always decides.
+AI supports healthcare professionals; a clinician always decides. Design, evaluation plans and guardrails: [`ARCHITECTURE-TARGET.md`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) and [`AI-ROADMAP.md`](saathi-frontend/docs/AI-ROADMAP.md).
+
+### Business model (planning assumptions, not validated)
+
+Free for patients; clinics and pharmacies pay. The landing page shows pharmacy BDT 700/month (7,000/year), independent clinic BDT 1,200/month (12,000/year) and custom pricing for multi-branch networks. Pilot assumptions: clinic BDT 1,200/month, pharmacy BDT 700/month, about BDT 350 variable cost per active clinic per month and BDT 40,000 fixed monthly cost, giving a break-even of 48 paying clinics. Details and sources: [`COMPETITION-REVIEW.md`](saathi-frontend/docs/COMPETITION-REVIEW.md).
 
 ## Contributing
 
-1. Create a branch from `main`.
-2. Keep changes consistent with [`DESIGN.md`](saathi-frontend/DESIGN.md): semantic tokens, shared components, accessible labels.
-3. Run `npm run lint` and `npm test` before opening a pull request.
-4. Keep every demo record clearly labelled as sample data. Never add real patient names or numbers.
+1. Branch from `main`.
+2. Put business rules in `services/`, not in components ([structure](docs/structure.md#where-does-new-code-go)).
+3. Follow [`DESIGN.md`](saathi-frontend/DESIGN.md): semantic tokens, shared components, accessible labels, status never conveyed by color alone.
+4. Run `npm test` and `npm run build` before opening a pull request (see [testing](docs/testing.md) for current lint status).
+5. Keep every demo record clearly labelled as sample data. Never add real patient names or numbers.
 
 ## License
 
 Released under the [MIT License](LICENSE).
 
----
-
 <div align="center">
+
 Built for Aethermind 2026 · All data is fictional
+
 </div>
