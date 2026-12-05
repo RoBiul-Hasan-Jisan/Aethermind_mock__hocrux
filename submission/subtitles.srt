@@ -12,22 +12,23 @@ Here's the problem.
 
 4
 00:00:08,580 --> 00:00:12,334
-In Bangladesh, care often stops when the appointment ends.
+In Bangladesh, care often stops when the
+appointment ends.
 
 5
 00:00:12,334 --> 00:00:16,477
-Households pay nearly eighty percent of health costs
-themselves.
+Households pay nearly eighty percent of health
+costs themselves.
 
 6
 00:00:16,477 --> 00:00:21,008
-Only one in five adults with high blood pressure has it
-under control.
+Only one in five adults with high blood pressure
+has it under control.
 
 7
 00:00:21,008 --> 00:00:25,992
-And at two large hospitals, almost six in ten patients
-came with no referral.
+And at two large hospitals, almost six in ten
+patients came with no referral.
 
 8
 00:00:25,992 --> 00:00:28,775
@@ -35,8 +36,8 @@ After the visit, nobody owns the follow-up.
 
 9
 00:00:30,200 --> 00:00:36,150
-Saathi gives a clinic one place to run follow-ups and
-referrals until they're actually finished.
+Saathi gives a clinic one place to run follow-ups
+and referrals until they're actually finished.
 
 10
 00:00:36,150 --> 00:00:37,700
@@ -44,8 +45,8 @@ Let's follow one patient.
 
 11
 00:00:38,133 --> 00:00:44,072
-This is Rokeya, fifty-eight, from Sitakunda, living with
-diabetes and high blood pressure.
+This is Rokeya, fifty-eight, from Sitakunda,
+living with diabetes and high blood pressure.
 
 12
 00:00:44,072 --> 00:00:45,128
@@ -62,8 +63,8 @@ schedules what the doctor approved.
 
 15
 00:00:52,300 --> 00:00:57,830
-Three days later, Rokeya replies in Bangla, by voice, the
-way she'd talk to a neighbour.
+Three days later, Rokeya replies in Bangla, by
+voice, the way she'd talk to a neighbour.
 
 16
 00:00:57,830 --> 00:00:59,778
@@ -71,12 +72,13 @@ This transcript is pre-written;
 
 17
 00:00:59,778 --> 00:01:03,925
-in the build phase, a speech model will draft it for her
-to check.
+in the build phase, a speech model will draft it
+for her to check.
 
 18
 00:01:04,367 --> 00:01:08,182
-A language model then drafts a short note for the clinic.
+A language model then drafts a short note for the
+clinic.
 
 19
 00:01:08,182 --> 00:01:10,926
@@ -84,7 +86,8 @@ Every line links back to her exact words.
 
 20
 00:01:10,926 --> 00:01:14,740
-If she didn't say it, it's marked unknown, never guessed.
+If she didn't say it, it's marked unknown, never
+guessed.
 
 21
 00:01:14,740 --> 00:01:17,217
@@ -92,8 +95,8 @@ And a coordinator approves each line.
 
 22
 00:01:17,633 --> 00:01:21,788
-Approved gaps become tasks, each with an owner and a due
-date.
+Approved gaps become tasks, each with an owner and
+a due date.
 
 23
 00:01:21,788 --> 00:01:23,530
@@ -105,21 +108,22 @@ Book the eye check closer to home.
 
 25
 00:01:26,233 --> 00:01:30,686
-When the specialist is done, the summary comes straight
-back to her doctor.
+When the specialist is done, the summary comes
+straight back to her doctor.
 
 26
 00:01:30,686 --> 00:01:33,833
-The loop closes, and nobody falls through the cracks.
+The loop closes, and nobody falls through the
+cracks.
 
 27
-00:01:34,267 --> 00:01:42,164
-Doctors, coordinators, specialists, labs, pharmacies and
-family caregivers each see only what they need, and only
+00:01:34,267 --> 00:01:40,417
+Doctors, coordinators, specialists, labs,
+pharmacies and family caregivers each see only
 
 28
-00:01:42,164 --> 00:01:43,492
-what Rokeya allows.
+00:01:40,417 --> 00:01:43,492
+what they need, and only what Rokeya allows.
 
 29
 00:01:43,933 --> 00:01:46,187
@@ -127,8 +131,8 @@ Each role gets its own workspace:
 
 30
 00:01:46,187 --> 00:01:52,608
-a Care Passport and Bangla reminders for Rokeya, and a
-queue of open referrals for her doctor.
+a Care Passport and Bangla reminders for Rokeya,
+and a queue of open referrals for her doctor.
 
 31
 00:01:53,033 --> 00:01:54,580
@@ -139,13 +143,13 @@ Now, the architecture.
 AI only does the language work:
 
 33
-00:01:56,760 --> 00:02:04,424
-Bangla speech to text, using open models like Whisper
-fine-tunes, and evidence-linked extraction into a fixed
+00:01:56,760 --> 00:02:03,510
+Bangla speech to text, using open models like
+Whisper fine-tunes, and evidence-linked extraction
 
 34
-00:02:04,424 --> 00:02:04,916
-schema.
+00:02:03,510 --> 00:02:04,916
+into a fixed schema.
 
 35
 00:02:04,916 --> 00:02:08,361
@@ -156,54 +160,63 @@ Deciding what's overdue is plain, auditable code.
 And a person signs off on every draft.
 
 37
-00:02:11,467 --> 00:02:18,891
-The prototype is React, TypeScript and Tailwind on Vercel,
-with illustrative data and no AI running yet.
+00:02:11,467 --> 00:02:18,572
+The prototype is React, TypeScript and Tailwind on
+Vercel, with illustrative data and no AI running
 
 38
-00:02:18,891 --> 00:02:24,817
-From December eleventh, we build the backend, database and
-AI pipeline in ten days.
+00:02:18,572 --> 00:02:18,859
+yet.
 
 39
-00:02:25,533 --> 00:02:28,432
-Saathi supports SDG target three point eight:
+00:02:18,859 --> 00:02:24,817
+From December eleventh, we build the backend,
+database and AI pipeline in ten days.
 
 40
-00:02:28,432 --> 00:02:30,107
-universal health coverage.
+00:02:25,533 --> 00:02:28,443
+Saathi supports SDG target three point eight:
 
 41
-00:02:30,107 --> 00:02:34,873
-It keeps people inside care they've already started, and
-already paid for.
+00:02:28,443 --> 00:02:30,125
+universal health coverage.
 
 42
-00:02:34,873 --> 00:02:41,958
-We'll measure on-time follow-ups, completed referrals and
-time to review, against a baseline we collect first.
+00:02:30,125 --> 00:02:34,910
+It keeps people inside care they've already
+started, and already paid for.
 
 43
-00:02:44,933 --> 00:02:48,397
-We'll pilot with five to ten clinics in Chattogram.
+00:02:34,910 --> 00:02:40,859
+We'll measure on-time follow-ups, completed
+referrals and time to review, against a baseline
 
 44
+00:02:40,859 --> 00:02:41,958
+we collect first.
+
+45
+00:02:44,933 --> 00:02:48,397
+We'll pilot with five to ten clinics in
+Chattogram.
+
+46
 00:02:48,397 --> 00:02:50,094
 Patients use Saathi free;
 
-45
+47
 00:02:50,094 --> 00:02:56,070
-clinics pay twelve hundred taka a month, and we break even
-at about forty-eight clinics.
+clinics pay twelve hundred taka a month, and we
+break even at about forty-eight clinics.
 
-46
+48
 00:02:56,070 --> 00:02:57,700
 Then, the whole country.
 
-47
+49
 00:02:57,700 --> 00:02:58,175
 Saathi:
 
-48
+50
 00:02:58,175 --> 00:02:59,533
 care that continues.
