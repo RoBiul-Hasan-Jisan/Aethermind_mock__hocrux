@@ -91,6 +91,8 @@ npm run dev
 
 Open <http://localhost:3000>. Your first visit in a session plays a brief 2-second **Saathi** intro showing **Patients**, **Doctors**, and **Hospitals** connecting in one platform (with a **Skip** button, stored per session so returning to the overview does not repeat it), and route transitions show a compact circular loader. The landing page pairs the interactive **Care Passport** preview (with QR flip) with a 3-step visual **Problem → Solution → Connected Care** strip, an auto-playing **Live product walkthrough**, an interactive **product sandbox**, a **clinic ROI estimator**, and a 1-year / 2-year **business model** comparison. Choose **Login** to register as a patient or a doctor, or use a **Quick role demo** shortcut to enter any of the six roles. Inside the app, the **role** dropdown and searchable **user** selector switch between people, **Demo guide** jumps to a step, and header toggle bars switch between **Light / Dark** themes and **English / বাংলা** (with search-based autocomplete across doctor, patient, clinic and test selectors). State is shared across roles in one browser; **Reset demo** restores the seed data.
 
+The floating **Saathi Care Guide** offers English/Bangla sample questions with prepared frontend replies only; it has no AI or backend connection.
+
 Then follow the [5-minute demo](saathi-frontend/docs/usage.md#5-minute-demo): approve a consent as a patient, refer as a doctor, accept as a specialist, and watch the patient timeline update.
 
 | Command | Description |

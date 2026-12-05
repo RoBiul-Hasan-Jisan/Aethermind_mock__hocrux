@@ -45,6 +45,7 @@ Everything below is **built in the Round 1 prototype** unless marked *Planned*. 
 ## Accessibility and UX
 
 - English and বাংলা UI (Bangla digits supported), Large text mode, light and dark tokens
+- Floating Saathi Care Guide with bilingual sample questions and prepared frontend replies (no AI or backend)
 - Role-based navigation: each role sees only what it may use
 - Print and download helpers for clinical documents
 - 5-minute demo guide in the app and in the README

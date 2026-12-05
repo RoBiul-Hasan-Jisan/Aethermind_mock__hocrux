@@ -14,6 +14,7 @@ import { useCallback, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { HospitalShell, isHospitalPath } from "@/components/hospital/hospital-shell";
 import { LogoIntro, LogoProcessing } from "@/components/brand/logo-intro";
+import { SaathiAssistant } from "@/components/network/saathi-assistant";
 import { BanglaDigits } from "@/lib/bn-digits";
 import { BanglaText } from "@/lib/bn-text";
 import { Toaster } from "@/components/ui/sonner";
@@ -163,6 +164,7 @@ function RootComponent() {
         <BanglaDigits />
         <LogoIntro onFinish={handleIntroFinish} />
         <LogoProcessing enabled={introDone} />
+        <SaathiAssistant />
         <Toaster position="top-right" closeButton />
       </TooltipProvider>
     </QueryClientProvider>
