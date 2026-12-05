@@ -9,10 +9,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { HospitalShell, isHospitalPath } from "@/components/hospital/hospital-shell";
+import { LogoIntro, LogoProcessing } from "@/components/brand/logo-intro";
 import { BanglaDigits } from "@/lib/bn-digits";
 import { BanglaText } from "@/lib/bn-text";
 import { Toaster } from "@/components/ui/sonner";
@@ -142,6 +143,8 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const bare = pathname === "/" || pathname.startsWith("/login");
   const hospital = isHospitalPath(pathname);
+  const [introDone, setIntroDone] = useState(false);
+  const handleIntroFinish = useCallback(() => setIntroDone(true), []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -158,6 +161,8 @@ function RootComponent() {
         )}
         <BanglaText />
         <BanglaDigits />
+        <LogoIntro onFinish={handleIntroFinish} />
+        <LogoProcessing enabled={introDone} />
         <Toaster position="top-right" closeButton />
       </TooltipProvider>
     </QueryClientProvider>
