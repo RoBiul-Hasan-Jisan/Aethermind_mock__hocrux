@@ -20,17 +20,17 @@
 
 ---
 
-## 📚 Documentation
+##  Documentation
 
 | | |
 |---|---|
-| [⚙️ Architecture](saathi-frontend/docs/system-design.md) | System design, state model, consent and referral rules, request flow |
-| [📁 Structure](saathi-frontend/docs/structure.md) | Directory layout, layer rules and where new code goes |
-| [🚀 Installation](saathi-frontend/docs/installation.md) | Requirements, setup, scripts, production build, troubleshooting |
-| [📖 Usage guide](saathi-frontend/docs/usage.md) | Roles, the 5-minute demo walkthrough, edge cases |
-| [🔌 Service API](saathi-frontend/docs/api.md) | In-process domain API: commands, preconditions, errors, side effects |
-| [🧪 Testing](saathi-frontend/docs/testing.md) | What is covered, how to run it, verified status and known issues |
-| [🧠 Technical decisions](saathi-frontend/docs/decisions.md) | Trade-offs and the reasoning behind them |
+| [ Architecture](saathi-frontend/docs/system-design.md) | System design, state model, consent and referral rules, request flow |
+| [ Structure](saathi-frontend/docs/structure.md) | Directory layout, layer rules and where new code goes |
+| [ Installation](saathi-frontend/docs/installation.md) | Requirements, setup, scripts, production build, troubleshooting |
+| [ Usage guide](saathi-frontend/docs/usage.md) | Roles, the 5-minute demo walkthrough, edge cases |
+| [ Service API](saathi-frontend/docs/api.md) | In-process domain API: commands, preconditions, errors, side effects |
+| [ Testing](saathi-frontend/docs/testing.md) | What is covered, how to run it, verified status and known issues |
+| [ Technical decisions](saathi-frontend/docs/decisions.md) | Trade-offs and the reasoning behind them |
 
 All documentation lives in [`saathi-frontend/docs/`](saathi-frontend/docs). The seven guides above describe the code as built. The product and planning documents sit beside them: [`PRODUCT`](saathi-frontend/docs/PRODUCT.md), [`FEATURES`](saathi-frontend/docs/FEATURES.md), [`ARCHITECTURE`](saathi-frontend/docs/ARCHITECTURE.md) (short overview), [`ARCHITECTURE-TARGET`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) (backend and AI design), [`AI-ROADMAP`](saathi-frontend/docs/AI-ROADMAP.md), [`COMPETITION-REVIEW`](saathi-frontend/docs/COMPETITION-REVIEW.md) and [`DESIGN`](saathi-frontend/DESIGN.md).
 
