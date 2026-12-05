@@ -8,6 +8,7 @@ import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
 import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
+import { HeroStoryStrip, JourneyFlowVector, ProblemFlowVector } from "@/components/brand/vector-visuals";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
@@ -163,7 +164,8 @@ function Landing() {
   const session = useSession();
   const { theme, toggleTheme } = useSaathiTheme("light");
   const [activeSection, setActiveSection] = useState<(typeof LANDING_NAV)[number]["id"]>("problem");
-  const [annual, setAnnual] = useState(false);
+  const [billing, setBilling] = useState<"monthly" | "1y" | "2y">("2y");
+  const [clientTier, setClientTier] = useState<"pharmacy" | "clinic" | "network">("clinic");
   const [isNavbarScrolled, setIsNavbarScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -286,47 +288,50 @@ function Landing() {
       </header>
 
       <main>
-        {/* Hero: the image fills the whole section as the background */}
-        <section className="relative isolate overflow-hidden border-b border-border bg-slate-950 text-white">
+        {/* Hero: warm, airy healthcare canvas */}
+        <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-br from-teal-soft/45 via-background to-pink-soft/30 text-foreground">
           <HeroBackground />
-          <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-12 px-5 py-20 lg:min-h-[760px] lg:grid-cols-[1.12fr_0.88fr] lg:py-28">
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                <ShieldCheck className="size-3.5" aria-hidden />
-                {t("UN SDG Target 3.8 · Connected Healthcare for Bangladesh")}
-              </span>
-              <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-white [text-shadow:0_2px_4px_rgb(0_0_0/0.6),0_4px_24px_rgb(0_0_0/0.7)] sm:text-5xl lg:text-[3.5rem]">
-                {t("One passport for every clinic, lab and pharmacy.")}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7),0_2px_16px_rgb(0_0_0/0.7)] sm:text-lg">
-                {t("In Bangladesh a patient’s history sits in paper files and phone photos. Saathi keeps it in one place, lets the patient decide who sees it, and tracks every referral until the visit is finished.")}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="gap-2 font-semibold shadow-card">
-                  <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 font-semibold text-white backdrop-blur-sm hover:bg-white/20 hover:text-white">
-                  <a href="#sandbox">{t("Explore product preview")}</a>
-                </Button>
+          <div className="relative z-10 mx-auto max-w-7xl px-5 py-10 lg:py-14">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-teal-soft/75 px-3.5 py-1 text-xs font-semibold text-teal-soft-foreground">
+                  <ShieldCheck className="size-3.5 text-primary" aria-hidden />
+                  {t("UN SDG Target 3.8 · Connected Healthcare for Bangladesh")}
+                </span>
+                <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
+                  {t("One passport for every clinic, lab and pharmacy.")}
+                </h1>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  {t("In Bangladesh a patient’s history sits in paper files and phone photos. Saathi keeps it in one place, lets the patient decide who sees it, and tracks every referral until the visit is finished.")}
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button asChild size="lg" className="gap-2 font-semibold shadow-card">
+                    <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="bg-card/80 font-semibold backdrop-blur-sm">
+                    <a href="#sandbox">{t("Explore product preview")}</a>
+                  </Button>
+                </div>
+                <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-5">
+                  <div>
+                    <div className="text-xl font-bold text-foreground tabular-nums">516+</div>
+                    <div className="text-[11px] text-muted-foreground">{t("Chattogram DGHS facilities")}</div>
+                  </div>
+                  <div>
+                    <div className="text-xl font-bold text-foreground tabular-nums">6 {t("Roles")}</div>
+                    <div className="text-[11px] text-muted-foreground">{t("One shared care network")}</div>
+                  </div>
+                  <div>
+                    <div className="text-xl font-bold text-foreground tabular-nums">{t("Free")}</div>
+                    <div className="text-[11px] text-muted-foreground">{t("Always free for patients")}</div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/25 pt-5">
-                <div>
-                  <div className="text-xl font-bold text-white tabular-nums">516+</div>
-                  <div className="text-[11px] text-white/90">{t("Chattogram DGHS facilities")}</div>
-                </div>
-                <div>
-                  <div className="text-xl font-bold text-white tabular-nums">6 {t("Roles")}</div>
-                  <div className="text-[11px] text-white/90">{t("One shared care network")}</div>
-                </div>
-                <div>
-                  <div className="text-xl font-bold text-white tabular-nums">{t("Free")}</div>
-                  <div className="text-[11px] text-white/90">{t("Always free for patients")}</div>
-                </div>
+              <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
+                <PassportCardPreview />
               </div>
             </div>
-            <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-              <PassportCardPreview />
-            </div>
+            <HeroStoryStrip />
           </div>
         </section>
 
@@ -398,27 +403,35 @@ function Landing() {
 
         {/* Problem vs Solution */}
         <section id="problem" className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Why Saathi")}</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Care in Bangladesh should follow the patient, not stay in paper files.")}</h2>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {PROBLEM_VS_SOLUTION.map((item) => (
-              <div key={item.problem} className="grid gap-3 rounded-2xl border border-border bg-card p-5 shadow-card sm:grid-cols-2">
-                <div className="rounded-xl bg-danger-soft/65 p-3.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-danger uppercase">
-                    <FileWarning className="size-3.5" aria-hidden /> {t("Today")}
-                  </div>
-                  <p className="mt-1.5 text-sm font-medium text-foreground">{t(item.problem)}</p>
-                </div>
-                <div className="rounded-xl bg-teal-soft/65 p-3.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-teal-soft-foreground uppercase">
-                    <Check className="size-3.5" aria-hidden /> {t("With Saathi")}
-                  </div>
-                  <p className="mt-1.5 text-sm font-medium text-foreground">{t(item.solution)}</p>
-                </div>
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <div className="space-y-5">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Why Saathi")}</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Care in Bangladesh should follow the patient, not stay in paper files.")}</h2>
               </div>
-            ))}
+
+              <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
+                <ProblemFlowVector />
+              </div>
+            </div>
+            <div className="grid gap-3.5">
+              {PROBLEM_VS_SOLUTION.map((item) => (
+                <div key={item.problem} className="grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-card sm:grid-cols-2">
+                  <div className="rounded-xl bg-danger-soft/65 p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-danger uppercase">
+                      <FileWarning className="size-3.5" aria-hidden /> {t("Today")}
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-foreground">{t(item.problem)}</p>
+                  </div>
+                  <div className="rounded-xl bg-teal-soft/65 p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-teal-soft-foreground uppercase">
+                      <Check className="size-3.5" aria-hidden /> {t("With Saathi")}
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-foreground">{t(item.solution)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -436,16 +449,21 @@ function Landing() {
 
         {/* Journey */}
         <section id="journey" className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Patient journey")}</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("One patient, six steps, nothing lost in between.")}</h2>
-            <p className="mt-3 text-base text-muted-foreground">{t("The dashboard’s “My care journey” panel is computed from the same records, so it moves as other roles act.")}</p>
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Patient journey")}</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("One patient, six steps, nothing lost in between.")}</h2>
+              <p className="mt-3 text-base text-muted-foreground">{t("The dashboard’s “My care journey” panel is computed from the same records, so it moves as other roles act.")}</p>
+            </div>
+            <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
+              <JourneyFlowVector />
+            </div>
           </div>
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {JOURNEY.map((s, i) => (
               <li
                 key={s.title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop"
+                className="rounded-2xl border border-border bg-card p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop"
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-bold text-teal-soft-foreground">
@@ -453,8 +471,8 @@ function Landing() {
                   </span>
                   <span className="text-xl font-bold text-muted-foreground/30 tabular-nums">0{i + 1}</span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-foreground">{t(s.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(s.text)}</p>
+                <h3 className="mt-3.5 text-base font-bold text-foreground">{t(s.title)}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(s.text)}</p>
               </li>
             ))}
           </ol>
@@ -469,9 +487,10 @@ function Landing() {
                 <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Free for patients. Affordable subscriptions for clinics & pharmacies.")}</h2>
                 <p className="mt-3 text-sm text-muted-foreground">{t("Pilot pricing assumptions: break-even at ~48 paying clinics with BDT 350 variable cost per active clinic.")}</p>
               </div>
-              <div className="inline-flex rounded-xl border border-border bg-card p-1 text-xs font-semibold">
-                <button type="button" onClick={() => setAnnual(false)} className={`rounded-lg px-3 py-1.5 transition-colors ${!annual ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("Monthly")}</button>
-                <button type="button" onClick={() => setAnnual(true)} className={`rounded-lg px-3 py-1.5 transition-colors ${annual ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("Yearly (2 months free)")}</button>
+              <div className="inline-flex flex-wrap rounded-xl border border-border bg-card p-1 text-xs font-semibold">
+                <button type="button" onClick={() => setBilling("monthly")} className={`rounded-lg px-3 py-1.5 transition-colors ${billing === "monthly" ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("Monthly")}</button>
+                <button type="button" onClick={() => setBilling("1y")} className={`rounded-lg px-3 py-1.5 transition-colors ${billing === "1y" ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("1-Year (Save 17%)")}</button>
+                <button type="button" onClick={() => setBilling("2y")} className={`rounded-lg px-3 py-1.5 transition-colors ${billing === "2y" ? "bg-primary text-white" : "text-muted-foreground"}`}>{t("2-Year (Save 28%)")}</button>
               </div>
             </div>
 
@@ -490,10 +509,12 @@ function Landing() {
               <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card">
                 <span className="text-xs font-bold text-info uppercase">{t("Pharmacy")}</span>
                 <div className="mt-3 text-3xl font-extrabold text-foreground tabular-nums">
-                  {annual ? "BDT 7,000" : "BDT 700"}
-                  <span className="text-xs font-normal text-muted-foreground">/{annual ? t("yr") : t("mo")}</span>
+                  {billing === "2y" ? "BDT 12,000" : billing === "1y" ? "BDT 7,000" : "BDT 700"}
+                  <span className="text-xs font-normal text-muted-foreground">/{billing === "2y" ? t("2 yrs") : billing === "1y" ? t("yr") : t("mo")}</span>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{t("Neighbourhood pharmacies")}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {billing === "2y" ? t("Effective BDT 500/mo · Save BDT 4,800") : t("Neighbourhood pharmacies")}
+                </p>
                 <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
                   <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("24h verified stock badge")}</li>
                   <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Direct patient stock requests")}</li>
@@ -505,10 +526,12 @@ function Landing() {
                 <span className="absolute -top-3 right-5 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">{t("Core wedge")}</span>
                 <span className="text-xs font-bold text-primary uppercase">{t("Independent Clinic")}</span>
                 <div className="mt-3 text-3xl font-extrabold text-foreground tabular-nums">
-                  {annual ? "BDT 12,000" : "BDT 1,200"}
-                  <span className="text-xs font-normal text-muted-foreground">/{annual ? t("yr") : t("mo")}</span>
+                  {billing === "2y" ? "BDT 20,700" : billing === "1y" ? "BDT 12,000" : "BDT 1,200"}
+                  <span className="text-xs font-normal text-muted-foreground">/{billing === "2y" ? t("2 yrs") : billing === "1y" ? t("yr") : t("mo")}</span>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{t("District clinics & specialists")}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {billing === "2y" ? t("Effective BDT 863/mo · Save BDT 8,100") : t("District clinics & specialists")}
+                </p>
                 <ul className="mt-5 space-y-2 text-xs text-muted-foreground">
                   <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("QR Passport scanner & history")}</li>
                   <li className="flex items-center gap-2"><Check className="size-3.5 text-primary" /> {t("Specialist referral & summaries")}</li>
@@ -526,6 +549,101 @@ function Landing() {
                   <li className="flex items-center gap-2"><Check className="size-3.5 text-teal-soft" /> {t("SDG 3.8 impact reporting")}</li>
                 </ul>
               </div>
+            </div>
+
+            <div className="mt-8 rounded-3xl border border-border bg-card p-6 shadow-pop lg:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Interactive savings & retention model")}</p>
+                  <h3 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">{t("Why clinics & pharmacies choose the 2-Year Plan")}</h3>
+                </div>
+                <div className="inline-flex flex-wrap gap-1 rounded-xl border border-border bg-muted p-1 text-xs font-semibold">
+                  {(
+                    [
+                      ["pharmacy", "Neighbourhood Pharmacy"],
+                      ["clinic", "Independent Clinic"],
+                      ["network", "Multi-branch Network"],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setClientTier(id)}
+                      className={`rounded-lg px-3 py-1.5 transition-colors ${
+                        clientTier === id ? "bg-card text-foreground shadow-card" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {t(label)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {(() => {
+                const tiers = {
+                  pharmacy: { monthly24: 16800, y1x2: 14000, y2: 12000, bonus: "Free 24h stock badge + QR counter kit" },
+                  clinic: { monthly24: 28800, y1x2: 24000, y2: 20700, bonus: "Free CareLoop setup + staff onboarding (worth BDT 3,500)" },
+                  network: { monthly24: 84000, y1x2: 70000, y2: 59000, bonus: "Cross-branch Care Passport sync + dedicated SLA" },
+                }[clientTier];
+                const saveVsMonthly = tiers.monthly24 - tiers.y2;
+                const extraVs1Y = tiers.y1x2 - tiers.y2;
+                const rows = [
+                  { label: t("Monthly (24 mos total)"), cost: tiers.monthly24, pct: 100, tone: "bg-muted-foreground/35", tag: t("Standard rate") },
+                  { label: t("1-Year Plan (renewed 2×)"), cost: tiers.y1x2, pct: Math.round((tiers.y1x2 / tiers.monthly24) * 100), tone: "bg-sun", tag: `${t("Save")} BDT ${(tiers.monthly24 - tiers.y1x2).toLocaleString()}` },
+                  { label: t("2-Year Growth Lock"), cost: tiers.y2, pct: Math.round((tiers.y2 / tiers.monthly24) * 100), tone: "bg-gradient-to-r from-teal to-emerald-500", tag: `${t("Best Value · Save")} BDT ${saveVsMonthly.toLocaleString()}`, highlight: true },
+                ];
+                return (
+                  <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+                    <div className="space-y-4">
+                      {rows.map((r) => (
+                        <div
+                          key={r.label}
+                          className={`rounded-2xl border p-4 transition-all ${
+                            r.highlight ? "border-primary/60 bg-teal-soft/25 shadow-card" : "border-border/70 bg-muted/25"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                            <span className="font-bold text-foreground">{r.label}</span>
+                            <div className="flex items-center gap-2">
+                              <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${r.highlight ? "bg-primary text-white" : "bg-muted text-muted-foreground"}`}>
+                                {r.tag}
+                              </span>
+                              <span className="font-extrabold text-foreground tabular-nums">BDT {r.cost.toLocaleString()}</span>
+                            </div>
+                          </div>
+                          <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-muted">
+                            <div className={`h-full rounded-full transition-all duration-500 ${r.tone}`} style={{ width: `${r.pct}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-col justify-between gap-5 rounded-2xl border border-primary/40 bg-teal-soft/35 p-6">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-white uppercase">
+                          {t("2-Year Advantage")}
+                        </span>
+                        <div className="mt-4 text-3xl font-extrabold text-foreground tabular-nums">
+                          + BDT {extraVs1Y.toLocaleString()}
+                        </div>
+                        <p className="mt-1 text-sm font-semibold text-teal-soft-foreground">
+                          {t("Extra profit saved vs picking 1-Year twice")}
+                        </p>
+                        <ul className="mt-4 space-y-2 text-xs text-foreground/85">
+                          <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> {t(tiers.bonus)}</li>
+                          <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> {t("24-month price lock — zero renewal hikes")}</li>
+                          <li className="flex items-center gap-2"><Check className="size-4 shrink-0 text-primary" /> {t("Priority referral & CareLoop retention analytics")}</li>
+                        </ul>
+                      </div>
+                      <Button asChild size="lg" className="w-full gap-2 font-bold">
+                        <Link to="/login">
+                          {t("Lock 2-Year Pilot Rate")} <ArrowRight className="size-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
             <ClinicRoiCalculator />
@@ -763,32 +881,12 @@ function ProductSandbox() {
   );
 }
 
-/** Full-bleed hero background image with a dark overlay for text contrast.
- *  Place it as the first child of a `relative isolate overflow-hidden` section.
- *  File: saathi-frontend/public/saathi_care_passport_hero.jpeg */
 function HeroBackground() {
   return (
-    <>
-      <img
-        src="/saathi_care_passport_hero.jpeg"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_8%]"
-        loading="eager"
-        fetchPriority="high"
-      />
-      {/* Curved (elliptical) shadow behind the text, plus a soft bottom vignette */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background: [
-            "radial-gradient(ellipse 72% 100% at 16% 52%, rgba(2,10,14,0.92) 0%, rgba(2,10,14,0.78) 42%, rgba(2,10,14,0.38) 68%, transparent 90%)",
-            "radial-gradient(ellipse 120% 45% at 50% 108%, rgba(2,10,14,0.55) 0%, transparent 70%)",
-          ].join(", "),
-        }}
-        aria-hidden="true"
-      />
-    </>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute -top-24 -right-24 size-[460px] rounded-full bg-teal-soft/50 blur-3xl dark:bg-teal-soft/20" />
+      <div className="absolute -bottom-28 -left-20 size-[380px] rounded-full bg-pink-soft/45 blur-3xl dark:bg-pink-soft/15" />
+    </div>
   );
 }
 
