@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmptyState, PageContainer, PageHeader, Panel, StatCard } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { run } from "@/components/hospital/appt-ui";
 import { useT } from "@/lib/i18n";
 import { todayYmd } from "@/lib/hospital-scheduling";
@@ -72,8 +73,12 @@ export function ScheduleCareDialog({ open, onOpenChange }: { open: boolean; onOp
         <DialogHeader><DialogTitle>{t("Schedule a reminder")}</DialogTitle><DialogDescription>{t("The patient sees this in My CareLoop and gets a notification.")}</DialogDescription></DialogHeader>
         <div className="grid gap-3">
           <div className="grid gap-1.5"><Label>{t("Patient")}</Label>
-            <Select value={patientId} onValueChange={setPatientId}><SelectTrigger><SelectValue placeholder={t("Choose a patient")} /></SelectTrigger>
-              <SelectContent>{patients.map((p) => <SelectItem key={p.id} value={p.id}>{p.name} · {p.id}</SelectItem>)}</SelectContent></Select></div>
+            <SearchableSelect
+              value={patientId}
+              onValueChange={setPatientId}
+              placeholder={t("Choose a patient")}
+              options={patients.map((p) => ({ value: p.id, label: p.name, hint: p.id }))}
+            /></div>
           <div className="grid gap-1.5"><Label>{t("Type")}</Label>
             <Select value={kind} onValueChange={(v) => setKind(v as CareTaskKind)}><SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>{(Object.keys(KIND_LABEL) as CareTaskKind[]).map((k) => <SelectItem key={k} value={k}>{t(KIND_LABEL[k])}</SelectItem>)}</SelectContent></Select></div>

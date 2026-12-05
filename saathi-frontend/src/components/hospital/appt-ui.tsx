@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Panel } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { printSlip } from "@/lib/hospital-print";
 import { formatTime12 } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -114,33 +115,35 @@ export function BookDialog({
           {!fixedPatientId && (
             <div className="grid gap-1.5">
               <Label>Patient</Label>
-              <Select value={patientId} onValueChange={setPatientId}>
-                <SelectTrigger><SelectValue placeholder="Select patient…" /></SelectTrigger>
-                <SelectContent>
-                  {patients.filter((p) => p.active).map((p) => <SelectItem key={p.id} value={p.id}>{p.name} · {p.id}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <SearchableSelect
+                value={patientId}
+                onValueChange={setPatientId}
+                placeholder="Search patient…"
+                options={patients.filter((p) => p.active).map((p) => ({ value: p.id, label: p.name, hint: p.id }))}
+              />
             </div>
           )}
           <div className="grid gap-1.5">
             <Label>Department</Label>
-            <Select value={dep} onValueChange={(v) => { setDep(v); setDocId(""); setPickedDate(""); }}>
-              <SelectTrigger><SelectValue placeholder="Select department…" /></SelectTrigger>
-              <SelectContent>
-                {departments.filter((d) => d.active).map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
-              </SelectContent>
-            </Select>
+            <SearchableSelect
+              value={dep}
+              onValueChange={(v) => { setDep(v); setDocId(""); setPickedDate(""); }}
+              placeholder="Search department…"
+              options={departments.filter((d) => d.active).map((d) => ({ value: d.id, label: d.name }))}
+            />
           </div>
           <div className="grid gap-1.5">
             <Label>Doctor</Label>
-            <Select value={docId} onValueChange={(v) => { setDocId(v); setPickedDate(""); }}>
-              <SelectTrigger><SelectValue placeholder="Select doctor…" /></SelectTrigger>
-              <SelectContent>
-                {doctors.filter((d) => d.active && d.departmentId === dep).map((d) => (
-                  <SelectItem key={d.id} value={d.id}>{d.name} · {formatTime12(d.startTime)}–{formatTime12(d.endTime)}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SearchableSelect
+              value={docId}
+              onValueChange={(v) => { setDocId(v); setPickedDate(""); }}
+              placeholder="Search doctor…"
+              options={doctors.filter((d) => d.active && d.departmentId === dep).map((d) => ({
+                value: d.id,
+                label: d.name,
+                hint: `${formatTime12(d.startTime)}–${formatTime12(d.endTime)}`,
+              }))}
+            />
           </div>
           {!walkIn && (
             <div className="grid gap-1.5">

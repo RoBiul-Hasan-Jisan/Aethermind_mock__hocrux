@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageContainer, PageHeader } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { ActiveBadge } from "@/components/common/badges";
 import { AppointmentTable, BookDialog, QueueBoard, StaffActions, useNames } from "./appt-ui";
 import { formatBDT, formatTime12 } from "@/lib/format";
@@ -53,13 +54,14 @@ export function AppointmentsPage({ role }: { role: "admin" | "reception" }) {
       />
       <div className="flex flex-wrap gap-2">
         <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-9 w-44" aria-label="Filter by date" />
-        <Select value={doctor} onValueChange={setDoctor}>
-          <SelectTrigger className="h-9 w-52"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All doctors</SelectItem>
-            {doctors.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
-          </SelectContent>
-        </Select>
+        <SearchableSelect
+          value={doctor}
+          onValueChange={setDoctor}
+          allLabel="All doctors"
+          placeholder="Search doctor..."
+          options={doctors.map((d) => ({ value: d.id, label: d.name }))}
+          className="sm:w-56"
+        />
         <Select value={status} onValueChange={setStatus}>
           <SelectTrigger className="h-9 w-44"><SelectValue /></SelectTrigger>
           <SelectContent>
