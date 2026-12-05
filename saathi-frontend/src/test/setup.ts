@@ -19,7 +19,14 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
-if (typeof window.localStorage?.clear !== "function") {
+// Node 25 ships a global localStorage that throws on access unless --localstorage-file is set.
+let usable = false;
+try {
+  usable = typeof window.localStorage?.clear === "function";
+} catch {
+  usable = false;
+}
+if (!usable) {
   const store = new Map<string, string>();
   const storage = {
     get length() {
@@ -35,6 +42,6 @@ if (typeof window.localStorage?.clear !== "function") {
       store.set(key, String(value));
     },
   };
-  Object.defineProperty(window, "localStorage", { writable: true, value: storage });
-  Object.defineProperty(globalThis, "localStorage", { writable: true, value: storage });
+  Object.defineProperty(window, "localStorage", { configurable: true, writable: true, value: storage });
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, writable: true, value: storage });
 }
