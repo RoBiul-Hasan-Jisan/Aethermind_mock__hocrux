@@ -5,6 +5,7 @@
  *   otherwise the English text, so untranslated screens never break.
  */
 import { useEffect, useSyncExternalStore } from "react";
+import { EXTRA_BN } from "@/lib/i18n-extra";
 
 export type Lang = "en" | "bn";
 const KEY = "saathi.lang.v1";
@@ -568,8 +569,17 @@ const BN: Record<string, string> = {
   "Follow-ups kept in CareLoop": "কেয়ারলুপে ধরে রাখা ফলো-আপ",
 };
 
+/** Dictionary lookup (main dictionary first, then the extra one). */
+export function lookupBn(s: string): string | undefined {
+  return Object.prototype.hasOwnProperty.call(BN, s)
+    ? BN[s]
+    : Object.prototype.hasOwnProperty.call(EXTRA_BN, s)
+      ? EXTRA_BN[s]
+      : undefined;
+}
+
 export function translate(l: Lang, s: string): string {
-  return l === "bn" ? (BN[s] ?? s) : s;
+  return l === "bn" ? (lookupBn(s) ?? s) : s;
 }
 
 /** React hook: `const t = useT(); t("Dashboard")`. Re-renders on language change. */
