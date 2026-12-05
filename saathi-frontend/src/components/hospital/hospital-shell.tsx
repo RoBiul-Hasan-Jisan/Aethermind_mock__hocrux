@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LogOut, RotateCcw } from "lucide-react";
+import { LogOut, Moon, RotateCcw, Sun } from "lucide-react";
 import { toast } from "sonner";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { NotificationBell } from "@/components/hospital/notification-ui";
 import { SaathiLogo } from "@/components/brand/logo";
-import { LangToggle, ThemeToggle } from "@/components/hospital/lang-toggle";
+import { LangToggle } from "@/components/hospital/lang-toggle";
 import { AccessibilityToggle } from "@/components/network/access";
 import { DemoGuideButton } from "@/components/network/demo-guide";
 import { useT } from "@/lib/i18n";
@@ -86,14 +86,14 @@ function RoleSwitcher({ role, userId }: { role: Role; userId: string }) {
           navigate({ to: roleHome(r as Role) as never });
         }}
       >
-        <SelectTrigger className="h-8 w-[112px] text-xs sm:w-[140px]" aria-label="Switch role"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="h-8 w-[140px] text-xs" aria-label="Switch role"><SelectValue /></SelectTrigger>
         <SelectContent>
           {ROLES.map((r) => <SelectItem key={r.role} value={r.role}>{t(r.label)}</SelectItem>)}
         </SelectContent>
       </Select>
       {users.length > 0 && (
         <Select value={userId} onValueChange={(id) => setSession({ role, userId: id })}>
-          <SelectTrigger className="h-8 w-[135px] text-xs sm:w-[180px]" aria-label="Switch user"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="h-8 w-[180px] text-xs" aria-label="Switch user"><SelectValue /></SelectTrigger>
           <SelectContent>
             {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
           </SelectContent>
@@ -150,12 +150,22 @@ export function HospitalShell({ children }: { children: ReactNode }) {
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
         <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur-sm sm:px-5">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2">
             <SidebarTrigger />
             <RoleSwitcher role={session.role} userId={session.userId} />
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <div className="flex items-center gap-1.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 text-xs"
+              aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+            </Button>
             <DemoGuideButton />
             <AccessibilityToggle />
             <LangToggle />

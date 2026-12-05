@@ -5,7 +5,6 @@
  *   otherwise the English text, so untranslated screens never break.
  */
 import { useEffect, useSyncExternalStore } from "react";
-import { EXTRA_BN } from "@/lib/i18n-extra";
 
 export type Lang = "en" | "bn";
 const KEY = "saathi.lang.v1";
@@ -567,43 +566,10 @@ const BN: Record<string, string> = {
   "Repeat tests avoided / mo": "মাসে এড়ানো পুনরাবৃত্ত পরীক্ষা",
   "Est. patient savings / mo": "রোগীদের আনুমানিক সাশ্রয় / মাস",
   "Follow-ups kept in CareLoop": "কেয়ারলুপে ধরে রাখা ফলো-আপ",
-  "reminder(s) sent": "টি রিমাইন্ডার পাঠানো হয়েছে",
-  "Your notifications": "আপনার বিজ্ঞপ্তি",
-  "new in 30 days": "গত ৩০ দিনে নতুন",
-  "what needs attention right now.": "এই মুহূর্তে যা মনোযোগ প্রয়োজন।",
-  "Expected today — not arrived": "আজ আসার কথা — এখনো আসেননি",
-  "Follow-ups due this week": "এই সপ্তাহের বকেয়া ফলো-আপ",
-  "Open orders": "চলমান অর্ডার",
-  "Waiting to be dispensed": "বিতরণের অপেক্ষায়",
-  "summary returned to": "সারসংক্ষেপ ফেরত পাঠানো হয়েছে:",
-  sample: "নমুনা",
-  "in range": "নির্ধারিত সময়ে",
-  total: "মোট",
-  "A made-up trend to show the chart layout. It is not data.": "চার্টের লেআউট দেখানোর জন্য একটি নমুনা ধারা; এটি প্রকৃত ডেটা নয়।",
-  "1. Doctor scans SCP-1001": "১. ডাক্তার SCP-1001 স্ক্যান করেন",
-  "2. Patient taps 'Allow 30 days'": "২. রোগী '৩০ দিন অনুমতি দিন' চাপেন",
-  "14-day follow-up reminder": "১৪ দিনের ফলো-আপ রিমাইন্ডার",
-  "pharmacies listed": "টি ফার্মেসি তালিকাভুক্ত",
-  "what patients see in Medicine Finder": "মেডিসিন ফাইন্ডারে রোগীরা যা দেখেন",
-  "lines are older than 24 hours and show as Unverified to patients.": "টি লাইন ২৪ ঘণ্টার বেশি পুরোনো এবং রোগীদের কাছে 'অযাচাইকৃত' হিসেবে দেখায়।",
-  "A record of every change you made to what patients see.": "রোগীরা যা দেখেন তাতে আপনার করা প্রতিটি পরিবর্তনের রেকর্ড।",
-  "lines in total": "মোট লাইন",
-  "A clinic asked to see part of your record.": "একটি ক্লিনিক আপনার রেকর্ডের একটি অংশ দেখার অনুরোধ করেছে।",
-  "asked by": "অনুরোধ করেছেন",
-  "English text": "ইংরেজি লেখা",
 };
 
-/** Dictionary lookup (main dictionary first, then the extra one). */
-export function lookupBn(s: string): string | undefined {
-  return Object.prototype.hasOwnProperty.call(BN, s)
-    ? BN[s]
-    : Object.prototype.hasOwnProperty.call(EXTRA_BN, s)
-      ? EXTRA_BN[s]
-      : undefined;
-}
-
 export function translate(l: Lang, s: string): string {
-  return l === "bn" ? (lookupBn(s) ?? s) : s;
+  return l === "bn" ? (BN[s] ?? s) : s;
 }
 
 /** React hook: `const t = useT(); t("Dashboard")`. Re-renders on language change. */
