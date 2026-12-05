@@ -245,7 +245,7 @@ A stock line is a claim with an age, not a fact.
 | Clinic ROI estimator | A slider from 10 to 150 patients per day. See the note below |
 | Business model | Monthly and yearly toggle: pharmacy BDT 700 / 7,000, independent clinic BDT 1,200 / 12,000, multi-branch *Custom*, patients free (yearly is ten months of monthly) |
 
-**ROI estimator model.** All inputs are hard-coded planning assumptions, not measurements: 26 working days per month, 8% of monthly patients avoid a repeat test, BDT 850 saved per avoided test, and 12% of patients retained in follow-up. The copy labels it an illustrative planning model. It is separate from the in-app **Healthcare Impact** screen, which says *Not measured yet* where no data exists.
+**ROI estimator model.** All inputs are hard-coded planning assumptions, not measurements: 26 working days per month, 8% of monthly patients avoid a repeat test, BDT 900 saved per avoided test, and 12% of patients retained in follow-up. The copy labels it an illustrative planning model. It is separate from the in-app **Healthcare Impact** screen, which says *Not measured yet* where no data exists.
 
 `routes/login.tsx` renders `PatientAuthCard` (patient and doctor sign-in and registration) next to the **Quick role demo** shortcuts.
 
