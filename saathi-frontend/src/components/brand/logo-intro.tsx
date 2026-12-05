@@ -192,7 +192,10 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
           {/* The team's logo, as a real image so every browser renders it, on a glowing tile at the loop's centre. */}
           <div
             className="si-core absolute inset-0 m-auto grid place-items-center rounded-[30%] bg-[#F8F9F4] shadow-[0_0_0_6px_rgba(143,227,198,.18),0_0_60px_10px_rgba(143,227,198,.35)]"
-            style={{ height: "calc(min(46vh, 340px) * 0.3)", width: "calc(min(46vh, 340px) * 0.3)" }}
+            style={{
+              height: "calc(min(46vh, 340px) * 0.3)",
+              width: "calc(min(46vh, 340px) * 0.3)",
+            }}
           >
             <img
               src={saathiLogo}
