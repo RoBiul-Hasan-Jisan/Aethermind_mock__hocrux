@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import {
-  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Moon, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, Sun, UserRound, X,
+  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Menu, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, UserRound, X,
 } from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
 import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
-import { LangToggle } from "@/components/hospital/lang-toggle";
+import { LangToggle, ThemeToggle } from "@/components/hospital/lang-toggle";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
@@ -164,6 +164,7 @@ function Landing() {
   const { theme, toggleTheme } = useSaathiTheme("light");
   const [activeSection, setActiveSection] = useState<(typeof LANDING_NAV)[number]["id"]>("problem");
   const [annual, setAnnual] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     hydrateHospital();
@@ -189,7 +190,7 @@ function Landing() {
   return (
     <div className={`landing-page min-h-screen overflow-x-clip bg-background text-foreground ${theme === "dark" ? "dark" : ""}`}>
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-5">
           <SaathiLogo subtitle={null} />
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex" aria-label="Sections">
             {LANDING_NAV.map(({ id, label }) => (
@@ -204,29 +205,54 @@ function Landing() {
               </a>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1.5 text-xs"
-              aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
-              title={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
-              onClick={toggleTheme}
-            >
-              {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
-            </Button>
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <LangToggle />
             <Button asChild size="sm" variant={session ? "outline" : "default"} className="font-semibold">
               <Link to="/login">{t("Login")}</Link>
             </Button>
             {session && (
-              <Button asChild size="sm" className="font-semibold">
+              <Button asChild size="sm" className="hidden font-semibold sm:inline-flex">
                 <Link to={demoTo}>{t("Open dashboard")}</Link>
               </Button>
             )}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-8 lg:hidden"
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            </Button>
           </div>
         </div>
+        {menuOpen && (
+          <nav className="border-t border-border bg-background px-4 py-3 lg:hidden" aria-label="Mobile sections">
+            <div className="flex flex-col gap-2 text-sm font-medium">
+              {LANDING_NAV.map(({ id, label }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={() => {
+                    setActiveSection(id);
+                    setMenuOpen(false);
+                  }}
+                  className={`rounded-lg px-2 py-1.5 ${activeSection === id ? "bg-teal-soft text-teal-soft-foreground font-semibold" : "text-muted-foreground hover:bg-muted"}`}
+                >
+                  {t(label)}
+                </a>
+              ))}
+              {session && (
+                <Link to={demoTo} onClick={() => setMenuOpen(false)} className="rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground sm:hidden">
+                  {t("Open dashboard")}
+                </Link>
+              )}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
@@ -683,19 +709,19 @@ function ProductSandbox() {
             </div>
             <div className="rounded-2xl border border-border bg-muted/30 p-4 text-xs">
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between rounded-lg bg-card p-3 shadow-sm">
-                  <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card p-3 shadow-sm">
+                  <div className="min-w-0">
                     <div className="font-bold">Chawkbazar Care Pharmacy</div>
-                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3" /> Seclo 20mg (Omeprazole) · Updated 2h ago</div>
+                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3 shrink-0" /> Seclo 20mg (Omeprazole) · Updated 2h ago</div>
                   </div>
-                  <span className="rounded-full bg-success-soft px-2.5 py-0.5 font-semibold text-success">In stock</span>
+                  <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 font-semibold text-success">In stock</span>
                 </div>
-                <div className="flex items-center justify-between rounded-lg bg-card p-3 shadow-sm">
-                  <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-card p-3 shadow-sm">
+                  <div className="min-w-0">
                     <div className="font-bold">Agrabad Medico</div>
-                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3" /> Seclo 20mg (Omeprazole) · Updated 3d ago</div>
+                    <div className="flex items-center gap-1 text-muted-foreground"><MapPin className="size-3 shrink-0" /> Seclo 20mg (Omeprazole) · Updated 3d ago</div>
                   </div>
-                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 font-semibold text-warning">Unverified</span>
+                  <span className="shrink-0 rounded-full bg-warning-soft px-2.5 py-0.5 font-semibold text-warning">Unverified</span>
                 </div>
               </div>
             </div>
@@ -720,9 +746,13 @@ function HeroBackground() {
         loading="eager"
         fetchPriority="high"
       />
-      {/* Curved (elliptical) shadow behind the text, plus a soft bottom vignette */}
+      {/* Mobile vertical scrim + desktop radial scrim for consistent text contrast */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950/90 lg:hidden"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
         style={{
           background: [
             "radial-gradient(ellipse 72% 100% at 16% 52%, rgba(2,10,14,0.92) 0%, rgba(2,10,14,0.78) 42%, rgba(2,10,14,0.38) 68%, transparent 90%)",
