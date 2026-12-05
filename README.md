@@ -13,7 +13,7 @@
 ![Data](https://img.shields.io/badge/data-fictional%20only-f59e0b)
 ![License](https://img.shields.io/badge/license-MIT-16a34a)
 
-[Live prototype](https://saathi-frontend-two.vercel.app) · [Quick start](#quick-start) · [Architecture](saathi-frontend/docs/system-design.md) · [Usage guide](saathi-frontend/docs/usage.md)
+[Live prototype](https://saathi-hocrux.vercel.app) · [Quick start](#quick-start) · [Architecture](saathi-frontend/docs/system-design.md) · [Usage guide](saathi-frontend/docs/usage.md)
 
 </div>
 
@@ -184,7 +184,7 @@ Layer rules and "where does this go?": [saathi-frontend/docs/structure.md](saath
 | Problems addressed | Few specialist doctors outside Dhaka; disconnected pharmacies and emergency supply |
 | UN SDG target | 3.8: access to quality essential health-care services and safe, effective, affordable essential medicines |
 | Team | **Team Hocrux** (East Delta University): A K M Asifuzzaman, Robiul Hasan Jisan, Muhammad Abdullah Al Jamee, Efti Hasan |
-| Live prototype | <https://saathi-frontend-two.vercel.app> |
+| Live prototype | <https://saathi-hocrux.vercel.app> |
 | Pitch deck | Google Drive PDF (link in the official Round 1 submission form) |
 | Video pitch | YouTube (link in the official Round 1 submission form) |
 
@@ -195,9 +195,9 @@ Disclosed as required by Aethermind rule 7.2.
 | Item | Use |
 | --- | --- |
 | AI coding assistants | Claude, ChatGPT and Antigravity: code scaffolding, TypeScript refactoring, UI polish and i18n review. Claude also assisted in drafting this documentation. |
-| AI-generated media | The **Saathi logo**, website **hero image** and **pitch video** were generated using AI tools (ChatGPT and [actual video-generation tool]). Each is labelled "AI-generated" where it appears. The video is used only for the Round 1 submission and is not embedded in the website. The README banner (`hero.svg`), `product-flow.svg` and ER diagram were also created with Claude using SVG and Graphviz code. |
+| AI-generated media | The **Saathi logo** and website **hero image** were generated with ChatGPT and are labelled "AI-generated" where they appear. The **pitch video** is not AI-generated footage: it was assembled with ffmpeg from real screen recordings of this prototype (captured with Playwright), one deck slide and an end card. Its **narration is an AI-generated voice** (Kokoro TTS, open-weights model under Apache 2.0, voice "af_heart", run locally), labelled on screen and in the video description. The **background music** is original, synthesised in code for the video. Claude (Anthropic) helped write the narration script, the deck layout and the recording scripts. The video is used only for the Round 1 submission and is not embedded in the website. The README banner (`hero.svg`), `product-flow.svg` and ER diagram were also created with Claude using SVG and Graphviz code. |
 | Not AI-generated | Icons are Lucide vectors; QR codes are generated deterministically using `qrcode.react`. |
-| AI/ML in the product | None in this Round 1 prototype. |
+| AI/ML in the product | None in this Round 1 prototype. CareLoop, the judge demo (`/judge-demo`) and the Intelligence Lab (`/intelligence`) show **predetermined, labelled illustrative states** (fixed sample text and fixed extracted fields). No model runs, no OCR, no speech recognition. |
 | External APIs | None. The browser requests Inter and Plus Jakarta Sans from Google Fonts at page load. |
 | Open-source libraries | React, TanStack Start / Router / Query, Tailwind CSS, Radix UI, shadcn/ui-style components, React Hook Form, Zod, Recharts, qrcode.react, Lucide, date-fns, Vite and Vitest. |
 | Fonts | Plus Jakarta Sans and Inter (Google Fonts CDN), Noto Sans Bengali (Fontsource). |
@@ -205,11 +205,13 @@ Disclosed as required by Aethermind rule 7.2.
 
 Planned for the build window (Dec 11, 12:00 PM to Dec 20, 11:59 PM). **None of this exists in the repository today.**
 
-| Days | Work |
-| --- | --- |
-| 1–3 | Backend, database, authentication, server-side consent engine |
-| 4–7 | Bangla + English document OCR with staff confirmation; live referral flow |
-| 8–10 | Reminders over SMS, forecasting and no-show baselines, testing, demo polish |
+| Phase | Dates (2026) | Work |
+| --- | --- | --- |
+| P0 | Dec 11–16 | Backend, database, authentication, server-side consent; follow-up plans and clinic task queue; rules engine for escalation |
+| P1 | Dec 17–20 | Bangla message extraction drafts with human review, document OCR with staff confirmation, live referral loop, SMS reminders |
+| P2 | After the competition | Voice check-ins, no-show forecasting, evaluation with real clinics |
+
+The same phases appear in the Intelligence Lab (`/intelligence`).
 
 AI supports healthcare professionals; a clinician always decides. Design, evaluation plans and guardrails: [`ARCHITECTURE-TARGET.md`](saathi-frontend/docs/ARCHITECTURE-TARGET.md) and [`AI-ROADMAP.md`](saathi-frontend/docs/AI-ROADMAP.md).
 
