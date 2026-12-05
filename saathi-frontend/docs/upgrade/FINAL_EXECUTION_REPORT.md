@@ -9,7 +9,7 @@
 - **Boot intro.** Care-loop animation with the team logo, skippable, shown once per session.
 - **Bangla.** All new sections are translated. A hydration error that appeared when the site loaded in Bangla was found and fixed.
 - **Fixes.** Mobile overflow on the login and Intelligence Lab headers; price unified at BDT 900 per repeated test; the README now has the live URL, an honest video disclosure and the P0/P1/P2 roadmap; Lighthouse accessibility issues; the Node 25 test-setup crash.
-- **Submission files.** 7-slide deck (PDF and PPTX), a 179.8-second video (1080p, 30 fps) that follows the rulebook time plan, with a human-sounding AI narration, original music and SRT subtitles; the video script and storyboard, the video script, the YouTube description and the upload checklist.
+- **Submission files.** 7-slide deck (PDF and PPTX), a 179.8-second video (1080p, 30 fps) that follows the rulebook time plan, with a human-sounding AI narration, original music and SRT subtitles; the video script, storyboard, YouTube description and the upload checklist.
 
 ## Not done
 
