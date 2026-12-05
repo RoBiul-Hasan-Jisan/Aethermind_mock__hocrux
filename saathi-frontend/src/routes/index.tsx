@@ -8,8 +8,11 @@ import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
 import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
-import { HeroStoryStrip, JourneyFlowVector, ProblemFlowVector } from "@/components/brand/vector-visuals";
+import { JourneyFlowVector, ProblemFlowVector } from "@/components/brand/vector-visuals";
 import { LangToggle } from "@/components/hospital/lang-toggle";
+import { ArchitectureSection, CareLoopSection } from "@/components/careloop/careloop-section";
+import { CinematicHero } from "@/components/landing/cinematic-hero";
+import { CareNetwork } from "@/components/landing/care-network";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
 import {
@@ -96,6 +99,7 @@ const LANDING_NAV = [
   { id: "problem", label: "Why Saathi" },
   { id: "sandbox", label: "How it works" },
   { id: "journey", label: "Patient journey" },
+  { id: "careloop", label: "CareLoop" },
   { id: "business", label: "Business model" },
   { id: "roles", label: "Live demo" },
 ] as const;
@@ -330,118 +334,14 @@ function Landing() {
       </header>
 
       <main>
-        {/* Hero: warm, airy healthcare canvas */}
-        <section className="relative isolate overflow-hidden border-b border-border bg-gradient-to-br from-teal-soft/45 via-background to-pink-soft/30 text-foreground">
-          <HeroBackground />
-          <div className="relative z-10 mx-auto max-w-7xl px-5 py-10 lg:py-14">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-teal-soft/75 px-3.5 py-1 text-xs font-semibold text-teal-soft-foreground">
-                  <ShieldCheck className="size-3.5 text-primary" aria-hidden />
-                  {t("UN SDG Target 3.8 · Connected Healthcare for Bangladesh")}
-                </span>
-                <h1 className="mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-                  {t("One passport for every clinic, lab and pharmacy.")}
-                </h1>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  {t("In Bangladesh a patient’s history sits in paper files and phone photos. Saathi keeps it in one place, lets the patient decide who sees it, and tracks every referral until the visit is finished.")}
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Button asChild size="lg" className="gap-2 font-semibold shadow-card">
-                    <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="bg-card/80 font-semibold backdrop-blur-sm">
-                    <a href="#sandbox">{t("Explore product preview")}</a>
-                  </Button>
-                </div>
-                <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-5">
-                  <div>
-                    <div className="text-xl font-bold text-foreground tabular-nums">516+</div>
-                    <div className="text-[11px] text-muted-foreground">{t("Chattogram DGHS facilities")}</div>
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-foreground tabular-nums">6 {t("Roles")}</div>
-                    <div className="text-[11px] text-muted-foreground">{t("One shared care network")}</div>
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-foreground tabular-nums">{t("Free")}</div>
-                    <div className="text-[11px] text-muted-foreground">{t("Always free for patients")}</div>
-                  </div>
-                </div>
-              </div>
-              <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-                <PassportCardPreview />
-              </div>
-            </div>
-            <HeroStoryStrip />
-          </div>
-        </section>
+        <CinematicHero demoTo={demoTo as string} t={t} />
 
         {/* Auto-playing Live Walkthrough (Why, How, Who Benefits) */}
-        <section className="mx-auto max-w-7xl px-5 pt-12 pb-4 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
+        <section className="mx-auto max-w-7xl px-5 pt-14 pb-4">
           <LiveWalkthroughPlayer />
         </section>
 
-        {/* Visual Core Features Bento */}
-        <section className="mx-auto max-w-7xl px-5 pt-14 pb-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Built for everyone in care")}</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("Why patients, doctors, and pharmacies join Saathi.")}</h2>
-          </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-success-soft text-success"><UserRound className="size-5" /></span>
-                  <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-bold text-success">{t("Free forever")}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold">{t("For Patients")}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Never lose a prescription or repeat an expensive lab test again. Keep your Care Passport free forever and control who sees your history.")}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">QR Passport</span>
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">7d / 30d / 90d Consent</span>
-                </div>
-              </div>
-              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
-                <Link to="/login">{t("Create patient Care Passport")} <ArrowRight className="ml-1 size-3.5" /></Link>
-              </Button>
-            </div>
-            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-teal-soft text-teal-soft-foreground"><Stethoscope className="size-5" /></span>
-                  <span className="rounded-full bg-teal-soft px-2.5 py-0.5 text-[11px] font-bold text-teal-soft-foreground">BMDC Verified</span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold">{t("For Doctors & Clinics")}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Scan any patient's QR for instant allergies & consented history, send tracked specialist referrals, and keep follow-ups in CareLoop.")}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Allergy Alerts</span>
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Referral Loop</span>
-                </div>
-              </div>
-              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
-                <Link to="/login">{t("Register with BMDC")} <ArrowRight className="ml-1 size-3.5" /></Link>
-              </Button>
-            </div>
-            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-warning-soft text-warning"><Pill className="size-5" /></span>
-                  <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-[11px] font-bold text-warning">24h Verified</span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold">{t("For Pharmacies")}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Show 24-hour verified stock to nearby patients searching for urgent medicines and answer direct availability requests in seconds.")}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Generic Search</span>
-                  <span className="rounded-md bg-muted px-2 py-1 font-semibold">Direct Requests</span>
-                </div>
-              </div>
-              <Button asChild variant="outline" size="sm" className="mt-5 w-fit font-semibold">
-                <Link to="/login">{t("Explore pharmacy portal")} <ArrowRight className="ml-1 size-3.5" /></Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+        <CareNetwork t={t} />
 
         {/* Problem vs Solution */}
         <section id="problem" className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
@@ -521,6 +421,8 @@ function Landing() {
         </section>
 
         {/* Sustainable Business Model & Pilot Pricing */}
+        <CareLoopSection />
+
         <section id="business" className="border-t border-border bg-muted/35">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -693,6 +595,8 @@ function Landing() {
         </section>
 
         {/* Roles */}
+        <ArchitectureSection />
+
         <section id="roles" className="border-t border-border bg-background">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
             <div className="max-w-2xl">
@@ -761,6 +665,8 @@ function Landing() {
             <a href="#sandbox" className="hover:text-foreground">{t("How it works")}</a>
             <a href="#business" className="hover:text-foreground">{t("Business model")}</a>
             <a href="#roles" className="hover:text-foreground">{t("Live demo")}</a>
+            <a href="#careloop" className="hover:text-foreground">{t("CareLoop")}</a>
+            <Link to="/intelligence" className="hover:text-foreground">{t("Intelligence Lab")}</Link>
           </nav>
           <p className="text-xs text-muted-foreground">
             © 2026 Saathi
@@ -923,119 +829,3 @@ function ProductSandbox() {
   );
 }
 
-function HeroBackground() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute -top-24 -right-24 size-[460px] rounded-full bg-teal-soft/50 blur-3xl dark:bg-teal-soft/20" />
-      <div className="absolute -bottom-28 -left-20 size-[380px] rounded-full bg-pink-soft/45 blur-3xl dark:bg-pink-soft/15" />
-    </div>
-  );
-}
-
-/** Interactive Care Passport preview card: replays the 4-step journey and flips to show the QR code. */
-function PassportCardPreview() {
-  const t = useT();
-  const [step, setStep] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setStep(4);
-      return;
-    }
-    const id = window.setInterval(() => setStep((n) => (n + 1) % 7), 1500);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const done = Math.min(step, 4);
-  const complete = done === 4;
-
-  return (
-    <div className="relative mx-auto w-full max-w-md" aria-label="Care Passport preview">
-      <div className="[perspective:1400px]">
-        <div className="grid transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: flipped ? "rotateY(180deg)" : "none" }}>
-          {/* Front */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-card/80 text-foreground shadow-pop backdrop-blur-xl [backface-visibility:hidden] [grid-area:1/1]" aria-hidden={flipped}>
-            <div className="flex items-center justify-between bg-sidebar/85 px-6 py-4 text-white">
-              <div>
-                <div className="text-[11px] font-semibold tracking-wider text-white/70 uppercase">{t("Care Passport")}</div>
-                <div className="mt-0.5 text-lg font-bold">{t("Demo Patient")}</div>
-              </div>
-              <span className="rounded-full bg-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">SCP-1001</span>
-            </div>
-
-            <div className="p-6">
-              <div className="rounded-2xl border border-danger/20 bg-danger-soft/70 p-3.5 text-xs">
-                <p className="font-bold tracking-wide text-danger uppercase">{t("Emergency card")}</p>
-                <dl className="mt-2 grid grid-cols-3 gap-2">
-                  <div>
-                    <dt className="text-muted-foreground">{t("Blood group")}</dt>
-                    <dd className="mt-0.5 font-bold text-foreground">B+</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">{t("Allergy")}</dt>
-                    <dd className="mt-0.5 font-bold text-foreground">{t("Penicillin")}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-muted-foreground">{t("Condition")}</dt>
-                    <dd className="mt-0.5 font-bold text-foreground">{t("Type 2 diabetes")}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between text-xs font-medium text-muted-foreground">
-                <span>{t("Referral journey")}</span>
-                <span className="font-semibold text-primary tabular-nums">{done}/4</span>
-              </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={4} aria-valuenow={done} aria-label="Journey progress">
-                <div className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${(done / 4) * 100}%` }} />
-              </div>
-
-              <ol className="mt-4 space-y-2.5">
-                {PASSPORT_EVENTS.map((e, i) => {
-                  const isDone = i < done;
-                  return (
-                    <li key={e.text} className="flex items-center gap-3 text-sm">
-                      <span className={`grid size-6 shrink-0 place-items-center rounded-full transition-colors duration-300 ${isDone ? "bg-primary text-white" : "border border-border bg-muted text-muted-foreground"}`}>
-                        {isDone ? <Check className="size-3.5" strokeWidth={2.5} /> : <Clock className="size-3.5" />}
-                      </span>
-                      <span className={isDone ? "font-medium text-foreground" : "text-muted-foreground"}>{t(e.text)}</span>
-                    </li>
-                  );
-                })}
-              </ol>
-
-              {complete && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-success/25 bg-success-soft px-3 py-2 text-xs font-semibold text-success" aria-live="polite">
-                  <BadgeCheck className="size-4 shrink-0" />
-                  <span>{t("Journey complete")} · {t("Summary sent to referring doctor")}</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Back */}
-          <div className="grid place-items-center rounded-3xl border border-border bg-sidebar p-8 text-white shadow-pop [backface-visibility:hidden] [grid-area:1/1] [transform:rotateY(180deg)]" aria-hidden={!flipped}>
-            <div className="text-center">
-              <div className="mx-auto inline-block rounded-2xl bg-white p-4 shadow-md">
-                <QRCodeSVG value="SAMPLE-ID-0001" size={184} bgColor="#ffffff" fgColor="#0f172a" />
-              </div>
-              <p className="mt-5 text-xl font-bold text-white">{t("The code holds an ID. Nothing else.")}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-white/75">{t("Names, history and results never travel inside it.")}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-center justify-between rounded-2xl bg-black/30 px-3 py-2 backdrop-blur-md">
-        <div className="flex items-center gap-2 text-xs text-white/85">
-          <Lock className="size-3.5 text-teal-soft" />
-          <span>{t("Access approved for 30 days")}</span>
-        </div>
-        <Button type="button" variant="outline" size="sm" className="gap-1.5 border-white/40 bg-white/10 font-semibold text-white hover:bg-white/20 hover:text-white" onClick={() => setFlipped((v) => !v)} aria-pressed={flipped}>
-          <RefreshCw className="size-3.5" /> {flipped ? t("Show the front") : t("Flip it over")}
-        </Button>
-      </div>
-    </div>
-  );
-}

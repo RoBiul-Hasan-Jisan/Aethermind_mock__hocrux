@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Building2, Stethoscope, UserRound } from "lucide-react";
-import { SaathiMark } from "@/components/brand/logo";
 import saathiLogo from "@/assets/saathi-logo.png";
 import { useLang } from "@/lib/i18n";
 import { useBooting } from "@/services/hospital/store";
@@ -9,189 +7,211 @@ import { cn } from "@/lib/utils";
 
 const INTRO_KEY = "saathi.intro-seen.v2";
 
-const PILLARS = [
-  {
-    icon: UserRound,
-    tone: "text-teal bg-teal-soft border-teal/40",
-    glow: "border-teal/70 shadow-pop",
-    enTitle: "Patients",
-    enDesc: "One Care Passport & live records",
-    bnTitle: "রোগী (Patients)",
-    bnDesc: "একটি কেয়ার পাসপোর্ট ও লাইভ রেকর্ড",
-  },
-  {
-    icon: Stethoscope,
-    tone: "text-sun bg-sun-soft border-sun/40",
-    glow: "border-sun/70 shadow-pop",
-    enTitle: "Doctors",
-    enDesc: "Instant consented history & Rx",
-    bnTitle: "ডাক্তার (Doctors)",
-    bnDesc: "তাৎক্ষণিক ইতিহাস ও প্রেসক্রিপশন",
-  },
-  {
-    icon: Building2,
-    tone: "text-pink bg-pink-soft border-pink/40",
-    glow: "border-pink/70 shadow-pop",
-    enTitle: "Hospitals",
-    enDesc: "Queue, lab, pharmacy synced live",
-    bnTitle: "হাসপাতাল (Hospitals)",
-    bnDesc: "কিউ, ল্যাব ও ফার্মেসি সিঙ্কড",
-  },
+/** Four people in one care journey; the loop lights each as it passes. */
+const NODES = [
+  { en: "Patient", bn: "রোগী", x: 200, y: 40 },
+  { en: "Clinic", bn: "ক্লিনিক", x: 360, y: 200 },
+  { en: "Specialist", bn: "বিশেষজ্ঞ", x: 200, y: 360 },
+  { en: "Pharmacy", bn: "ফার্মেসি", x: 40, y: 200 },
 ] as const;
 
+const LOOP = "M200 40 A160 160 0 1 1 199.9 40";
+const LEN = 1006; // circumference of r=160
+
+const INTRO_CSS = `
+.si-root { --em:#137D70; --mint:#8FE3C6; --forest:#0D2F2A; }
+@keyframes si-draw { from { stroke-dashoffset: ${LEN} } to { stroke-dashoffset: 0 } }
+@keyframes si-node { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes si-label { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes si-rise { from { opacity: 0; transform: translateY(28px); filter: blur(6px) } to { opacity: 1; transform: none; filter: blur(0) } }
+@keyframes si-core { 0% { transform: scale(.6); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes si-pulse { 0% { r: 46; opacity: .55 } 100% { r: 120; opacity: 0 } }
+@keyframes si-curtain { to { clip-path: inset(0 0 100% 0) } }
+.si-loop { stroke-dasharray: ${LEN}; animation: si-draw 1.05s cubic-bezier(.65,0,.35,1) .1s both }
+.si-node { transform-box: fill-box; transform-origin: center; animation: si-node .42s cubic-bezier(.3,1.4,.5,1) both }
+.si-label { animation: si-label .35s ease-out both }
+.si-core { transform-box: fill-box; transform-origin: center; animation: si-core .5s cubic-bezier(.2,.9,.3,1.2) .95s both }
+.si-ring { animation: si-pulse 1.1s ease-out 1.15s both }
+.si-word span { display: inline-block; animation: si-rise .6s cubic-bezier(.2,.8,.2,1) both }
+.si-exit { animation: si-curtain .62s cubic-bezier(.76,0,.24,1) both }
+@media (prefers-reduced-motion: reduce) {
+  .si-loop, .si-node, .si-label, .si-core, .si-ring, .si-word span { animation: none !important; stroke-dashoffset: 0 }
+  .si-exit { animation: none; opacity: 0 }
+}
+`;
+
 /**
- * First-visit brand intro: ~2s transition highlighting Patients, Doctors, and Hospitals.
- * Shown once per browser session so returning to the overview never repeats it.
+ * First-visit brand intro (~1.9s, skippable, once per session): the care loop draws itself through
+ * patient, clinic, specialist and pharmacy, the bilingual wordmark rises, then a curtain lifts.
  */
 export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   const lang = useLang();
-  const [step, setStep] = useState<0 | 1 | 2 | 3 | "exit" | "hidden">("hidden");
+  const [phase, setPhase] = useState<"play" | "exit" | "hidden">("hidden");
 
   useEffect(() => {
-    if (typeof window === "undefined" || import.meta.env.MODE === "test") {
+    if (
+      typeof window === "undefined" ||
+      import.meta.env.MODE === "test" ||
+      window.sessionStorage.getItem(INTRO_KEY)
+    ) {
       onFinish?.();
       return;
     }
-    if (window.sessionStorage.getItem(INTRO_KEY)) {
-      onFinish?.();
-      return;
-    }
-
-    setStep(0);
-    const t1 = window.setTimeout(() => setStep(1), 450);
-    const t2 = window.setTimeout(() => setStep(2), 900);
-    const t3 = window.setTimeout(() => setStep(3), 1350);
-    const tExit = window.setTimeout(() => setStep("exit"), 1700);
-    const tDone = window.setTimeout(() => {
-      window.sessionStorage.setItem(INTRO_KEY, "1");
-      setStep("hidden");
-      onFinish?.();
-    }, 2050);
-
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPhase("play");
+    const tExit = window.setTimeout(() => setPhase("exit"), reduced ? 500 : 1700);
+    const tDone = window.setTimeout(
+      () => {
+        window.sessionStorage.setItem(INTRO_KEY, "1");
+        setPhase("hidden");
+        onFinish?.();
+      },
+      reduced ? 560 : 2320,
+    );
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
       window.clearTimeout(tExit);
       window.clearTimeout(tDone);
     };
   }, [onFinish]);
 
-  if (step === "hidden") return null;
-
-  const dismiss = () => {
-    window.sessionStorage.setItem(INTRO_KEY, "1");
-    setStep("exit");
-    window.setTimeout(() => {
-      setStep("hidden");
-      onFinish?.();
-    }, 250);
-  };
+  if (phase === "hidden") return null;
 
   const bn = lang === "bn";
-  const activeStep = typeof step === "number" ? step : 3;
-  const allSynced = activeStep === 3;
+  const skip = () => {
+    window.sessionStorage.setItem(INTRO_KEY, "1");
+    setPhase("hidden");
+    onFinish?.();
+  };
 
   return (
     <div
       role="status"
-      aria-live="polite"
+      aria-label={bn ? "সাথী লোড হচ্ছে" : "Saathi is loading"}
       className={cn(
-        "fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-background px-5 py-8 transition-all duration-350 ease-out",
-        step === "exit" && "pointer-events-none scale-[1.03] opacity-0",
+        "si-root fixed inset-0 z-[100] grid place-items-center overflow-hidden px-6",
+        phase === "exit" && "si-exit pointer-events-none",
       )}
+      style={{
+        background:
+          "radial-gradient(60rem 40rem at 50% 45%, #15524A 0%, #0D2F2A 55%, #071F1B 100%)",
+      }}
     >
+      <style>{INTRO_CSS}</style>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 48rem 26rem at 20% 20%, oklch(0.62 0.12 182 / 0.18), transparent 70%), radial-gradient(ellipse 44rem 26rem at 82% 78%, oklch(0.68 0.14 24 / 0.14), transparent 70%)",
+            "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
         }}
       />
-
       <button
         type="button"
-        onClick={dismiss}
-        className="absolute top-5 right-5 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur-sm transition-colors hover:bg-accent hover:text-foreground"
+        onClick={skip}
+        className="absolute top-5 right-5 min-h-10 rounded-full border border-white/20 px-4 text-xs font-semibold text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        {bn ? "এড়িয়ে যান" : "Skip"}
+        {bn ? "এড়িয়ে যান" : "Skip intro"}
       </button>
 
-      <div className="relative flex w-full max-w-2xl flex-col items-center text-center">
-        <div className="relative grid place-items-center">
-          <span
-            aria-hidden
-            className={cn(
-              "absolute size-28 rounded-3xl border border-teal/40 transition-all duration-500",
-              allSynced ? "scale-125 opacity-0" : "animate-ping opacity-30",
-            )}
+      <div className="relative flex flex-col items-center text-center">
+        <svg viewBox="-120 -10 640 420" className="h-[min(46vh,340px)] max-w-[92vw] w-auto" aria-hidden>
+          <defs>
+            <linearGradient id="si-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#8FE3C6" />
+              <stop offset="1" stopColor="#137D70" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="200"
+            cy="200"
+            r="160"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity=".08"
+            strokeWidth="2"
           />
-          <span aria-hidden className="absolute size-24 rounded-3xl bg-teal/20 blur-xl" />
-          <SaathiMark
-            className={cn(
-              "relative size-18 shadow-pop transition-transform duration-300 sm:size-20",
-              allSynced && "scale-105",
-            )}
+          <path
+            className="si-loop"
+            d={LOOP}
+            fill="none"
+            stroke="url(#si-g)"
+            strokeWidth="5"
+            strokeLinecap="round"
           />
-        </div>
-
-        <div className="mt-4 flex items-baseline justify-center gap-2">
-          <span className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Saathi
-          </span>
-          <span className="font-bn text-2xl font-bold text-teal sm:text-3xl">সাথী</span>
-        </div>
-
-        <div className="relative mt-6 grid w-full gap-3 sm:grid-cols-3">
-          {PILLARS.map((item, idx) => {
-            const Icon = item.icon;
-            const current = activeStep === idx;
-            const revealed = activeStep >= idx;
+          <circle
+            className="si-ring"
+            cx="200"
+            cy="200"
+            r="46"
+            fill="none"
+            stroke="#8FE3C6"
+            strokeWidth="2"
+          />
+          <g className="si-core">
+            <circle cx="200" cy="200" r="50" fill="#F8F9F4" />
+            <image href={saathiLogo} x="166" y="173" width="68" height="54" />
+          </g>
+          {NODES.map((n, i) => {
+            const delay = 0.1 + i * 0.26;
+            const lx = n.x === 200 ? 200 : n.x > 200 ? n.x + 26 : n.x - 26;
+            const ly = n.y === 200 ? 205 : n.y < 200 ? n.y - 22 : n.y + 34;
+            const anchor = n.x === 200 ? "middle" : n.x > 200 ? "start" : "end";
             return (
-              <div
-                key={item.enTitle}
-                className={cn(
-                  "relative rounded-2xl border bg-card/90 p-4 text-left backdrop-blur-sm transition-all duration-300",
-                  allSynced
-                    ? "scale-100 border-teal/55 shadow-pop opacity-100"
-                    : current
-                      ? cn("scale-[1.04] opacity-100", item.glow)
-                      : revealed
-                        ? "border-border/80 opacity-85"
-                        : "translate-y-2 border-border/40 opacity-35",
-                )}
-              >
-                <div className="flex items-start gap-3">
-                  <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl border", item.tone)}>
-                    <Icon className="size-4.5" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-extrabold text-foreground sm:text-sm">
-                      {bn ? item.bnTitle : item.enTitle}
-                    </div>
-                    <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground">
-                      {bn ? item.bnDesc : item.enDesc}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <g key={n.en}>
+                <circle
+                  className="si-node"
+                  style={{ animationDelay: `${delay}s` }}
+                  cx={n.x}
+                  cy={n.y}
+                  r="13"
+                  fill="#0D2F2A"
+                  stroke="#8FE3C6"
+                  strokeWidth="4"
+                />
+                <text
+                  className="si-label"
+                  style={{
+                    animationDelay: `${delay + 0.12}s`,
+                    fontFamily: bn ? "var(--font-bn)" : "var(--font-sans)",
+                  }}
+                  x={lx}
+                  y={ly}
+                  textAnchor={anchor}
+                  fill="#D8F3E9"
+                  fontSize="17"
+                  fontWeight="600"
+                >
+                  {bn ? n.bn : n.en}
+                </text>
+              </g>
             );
           })}
-        </div>
+        </svg>
 
-        <div className="mt-6 h-1.5 w-60 overflow-hidden rounded-full bg-muted sm:w-72">
-          <div className="h-full rounded-full bg-gradient-to-r from-teal via-sun to-pink animate-[intro-fill_1.7s_cubic-bezier(0.22,1,0.36,1)_forwards]" />
-        </div>
+        <p data-no-bn className="si-word mt-4 flex items-baseline gap-3 font-display text-5xl font-extrabold tracking-tight text-[#F8F9F4] sm:text-6xl">
+          <span style={{ animationDelay: "0.85s" }}>Saathi</span>
+          <span
+            lang="bn"
+            className="font-bn font-bold text-[#8FE3C6]"
+            style={{ animationDelay: "1s" }}
+          >
+            সাথী
+          </span>
+        </p>
+        <p className="si-word mt-3 text-sm font-medium text-[#B8D6CC] sm:text-base">
+          <span style={{ animationDelay: "1.15s" }}>
+            {bn
+              ? "প্রতিটি রোগী। প্রতিটি রেফারেল। প্রতিটি ফলো-আপ।"
+              : "Every patient. Every referral. Every follow-up."}
+          </span>
+        </p>
       </div>
     </div>
   );
 }
 
-/**
- * Compact circular Saathi logo processing indicator shown during route navigation,
- * hydration, or pending loads.
- */
+/** Route-change indicator: a thin top bar with the loop mark, never blocking the page. */
 export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
   const lang = useLang();
   const booting = useBooting();
@@ -201,38 +221,27 @@ export function LogoProcessing({ enabled = true }: { enabled?: boolean }) {
   const prevPath = useRef(pathname);
 
   useEffect(() => {
-    if (typeof window === "undefined" || import.meta.env.MODE === "test") return;
-    if (prevPath.current === pathname) return;
+    if (typeof window === "undefined" || import.meta.env.MODE === "test") return undefined;
+    if (prevPath.current === pathname) return undefined;
     prevPath.current = pathname;
-
-    if (!enabled) return;
-
+    if (!enabled) return undefined;
     setNavPulse(true);
-    const id = window.setTimeout(() => setNavPulse(false), 420);
+    const id = window.setTimeout(() => setNavPulse(false), 520);
     return () => window.clearTimeout(id);
   }, [pathname, enabled]);
 
   if (typeof window === "undefined" || import.meta.env.MODE === "test" || !enabled) return null;
-  const active = booting || isLoading || navPulse;
-  if (!active) return null;
-
-  const bn = lang === "bn";
+  if (!(booting || isLoading || navPulse)) return null;
 
   return (
     <div
       role="status"
-      aria-live="polite"
-      aria-label={bn ? "সাথী প্রসেসিং হচ্ছে" : "Saathi processing"}
-      className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center animate-in fade-in duration-150"
+      aria-label={lang === "bn" ? "সাথী প্রসেসিং হচ্ছে" : "Saathi is loading"}
+      className="pointer-events-none fixed inset-x-0 top-0 z-[90]"
     >
-      <div className="relative grid size-14 place-items-center rounded-full border border-border/70 bg-card/90 shadow-pop backdrop-blur-md">
-        <span
-          aria-hidden
-          className="absolute inset-0.5 rounded-full border-2 border-teal/20 border-t-teal border-r-pink animate-spin"
-        />
-        <span className="grid size-9 place-items-center overflow-hidden rounded-full bg-[oklch(0.99_0.015_100)] p-1">
-          <img src={saathiLogo} alt="" className="h-5 w-auto object-contain" />
-        </span>
+      <style>{`@keyframes sp-bar{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}`}</style>
+      <div className="h-[3px] overflow-hidden bg-primary/15">
+        <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-primary to-[#8FE3C6] motion-safe:animate-[sp-bar_.9s_cubic-bezier(.4,0,.2,1)_infinite]" />
       </div>
     </div>
   );
