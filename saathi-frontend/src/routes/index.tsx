@@ -10,6 +10,8 @@ import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
 import { HeroStoryStrip, JourneyFlowVector, ProblemFlowVector } from "@/components/brand/vector-visuals";
 import { LangToggle } from "@/components/hospital/lang-toggle";
+import { ArchitectureSection, CareLoopSection } from "@/components/careloop/careloop-section";
+import { startTour } from "@/components/guide/tour-guide";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
 import {
@@ -96,6 +98,7 @@ const LANDING_NAV = [
   { id: "problem", label: "Why Saathi" },
   { id: "sandbox", label: "How it works" },
   { id: "journey", label: "Patient journey" },
+  { id: "careloop", label: "CareLoop" },
   { id: "business", label: "Business model" },
   { id: "roles", label: "Live demo" },
 ] as const;
@@ -345,7 +348,7 @@ function Landing() {
                     <Link to={demoTo}>{t("Try the interactive demo")} <ArrowRight className="size-4" /></Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="bg-card/80 font-semibold backdrop-blur-sm">
-                    <a href="#sandbox">{t("Explore product preview")}</a>
+                    <button type="button" onClick={startTour} data-tour="tour-start">{t("Take the guided tour")}</button>
                   </Button>
                 </div>
                 <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-5">
@@ -515,6 +518,8 @@ function Landing() {
         </section>
 
         {/* Sustainable Business Model & Pilot Pricing */}
+        <CareLoopSection />
+
         <section id="business" className="border-t border-border bg-muted/35">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -687,6 +692,8 @@ function Landing() {
         </section>
 
         {/* Roles */}
+        <ArchitectureSection />
+
         <section id="roles" className="border-t border-border bg-background">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
             <div className="max-w-2xl">
@@ -755,6 +762,8 @@ function Landing() {
             <a href="#sandbox" className="hover:text-foreground">{t("How it works")}</a>
             <a href="#business" className="hover:text-foreground">{t("Business model")}</a>
             <a href="#roles" className="hover:text-foreground">{t("Live demo")}</a>
+            <a href="#careloop" className="hover:text-foreground">{t("CareLoop")}</a>
+            <Link to="/intelligence" className="hover:text-foreground">{t("Intelligence Lab")}</Link>
           </nav>
           <p className="text-xs text-muted-foreground">
             © 2026 Saathi
