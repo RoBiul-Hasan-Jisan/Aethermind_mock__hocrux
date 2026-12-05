@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Building2, RefreshCw, Stethoscope, UserRound } from "lucide-react";
+import { Building2, Stethoscope, UserRound } from "lucide-react";
 import { SaathiMark } from "@/components/brand/logo";
 import saathiLogo from "@/assets/saathi-logo.png";
 import { useLang } from "@/lib/i18n";
@@ -141,15 +141,6 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
             Saathi
           </span>
           <span className="font-bn text-2xl font-bold text-teal sm:text-3xl">সাথী</span>
-        </div>
-
-        <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal/35 bg-teal-soft/60 px-3 py-1 text-[11px] font-bold text-teal-soft-foreground">
-          <RefreshCw className={cn("size-3", !allSynced && "animate-spin")} />
-          <span>
-            {bn
-              ? "অল-ইন-ওয়ান প্ল্যাটফর্ম · সব ডেটা রিয়েল-টাইম সিঙ্কড"
-              : "All-in-one platform · All data synced in real time"}
-          </span>
         </div>
 
         <div className="relative mt-6 grid w-full gap-3 sm:grid-cols-3">
