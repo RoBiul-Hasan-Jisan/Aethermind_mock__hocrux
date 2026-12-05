@@ -13,11 +13,48 @@
 ![Data](https://img.shields.io/badge/data-fictional%20only-f59e0b)
 ![License](https://img.shields.io/badge/license-MIT-16a34a)
 
-[Live prototype](https://saathi-hocrux.vercel.app) · [Quick start](#quick-start) · [Architecture](saathi-frontend/docs/system-design.md) · [Usage guide](saathi-frontend/docs/usage.md)
+[Live prototype](https://saathi-hocrux.vercel.app) · [Judge demo](https://saathi-hocrux.vercel.app/judge-demo) · [Intelligence Lab](https://saathi-hocrux.vercel.app/intelligence) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](saathi-frontend/docs/system-design.md) · [Usage guide](saathi-frontend/docs/usage.md)
 
 </div>
 
-> **Prototype notice.** This repository is a clickable frontend prototype built for **Aethermind 2026 · Round 1**. There is no backend, database, external API or AI/ML. All people, clinics and numbers are fictional and live in the browser's `localStorage`. Anything simulated is labelled **Prototype** or **Sample data** in the UI. The only third-party request the app makes is for web fonts (Inter and Plus Jakarta Sans from Google Fonts).
+> **Prototype notice.** This repository is a clickable frontend prototype built for **Aethermind 2026 · Round 1**. There is no backend, database, external API or AI/ML. All people, clinics and numbers are fictional and live in the browser's `localStorage`. Anything simulated is labelled **Prototype** or **Sample data** in the UI. Every AI step on screen (Bangla transcript, drafted summary, extracted fields) is a pre-written, labelled illustrative state; no model runs. The only third-party request the app makes is for web fonts (Inter and Plus Jakarta Sans from Google Fonts).
+
+---
+
+## Try it in two minutes
+
+| Start here | What you will see |
+| --- | --- |
+| [**Judge demo**](https://saathi-hocrux.vercel.app/judge-demo) | An eight-scene, self-running walkthrough (about two minutes): the problem, one patient's follow-up from plan to closed referral, pricing, architecture and SDG 3.8. Play, pause, skip; no login. |
+| [**Landing page**](https://saathi-hocrux.vercel.app) | The story of one fictional patient, Rokeya. Press **Take the guided tour** for an animated guide that walks the whole site in English or Bangla. |
+| [**Intelligence Lab**](https://saathi-hocrux.vercel.app/intelligence) | The proposed AI pipeline: which steps are an AI model, which are plain code, and where a person decides. |
+| [**Dashboards**](https://saathi-hocrux.vercel.app/login) | Patient, doctor, reception, lab, pharmacy and admin workspaces with sample data. Pick a role; no password. |
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="saathi-frontend/docs/assets/screens/01-boot-intro.jpg" alt="Boot intro: the care loop draws around the Saathi logo, linking patient, clinic, specialist and pharmacy"/><br/><sub><b>Boot intro.</b> The care loop links patient, clinic, specialist and pharmacy.</sub></td>
+<td width="50%"><img src="saathi-frontend/docs/assets/screens/02-landing-hero.jpg" alt="Landing hero: Care should not end when the appointment does"/><br/><sub><b>Landing hero.</b> A Bangla check-in becomes a reviewed clinic task.</sub></td>
+</tr>
+<tr>
+<td><img src="saathi-frontend/docs/assets/screens/03-careloop.jpg" alt="CareLoop section with sourced problem statistics and the six-step patient journey"/><br/><sub><b>CareLoop.</b> Sourced problem evidence and the six-step journey of one patient.</sub></td>
+<td><img src="saathi-frontend/docs/assets/screens/04-care-network.jpg" alt="Care network diagram showing what each role does, sees and needs consent for"/><br/><sub><b>Care network.</b> What each role does, sees, and needs the patient's consent for.</sub></td>
+</tr>
+<tr>
+<td><img src="saathi-frontend/docs/assets/screens/05-judge-demo-evidence.jpg" alt="Judge demo evidence review: selecting a summary line highlights the Bangla words it came from"/><br/><sub><b>Evidence review.</b> Every drafted line points to the Bangla words it came from; a person approves it.</sub></td>
+<td><img src="saathi-frontend/docs/assets/screens/06-judge-demo-referral.jpg" alt="Judge demo referral timeline returning to the referring doctor"/><br/><sub><b>Referral closed.</b> The specialist's summary returns to the doctor who referred.</sub></td>
+</tr>
+<tr>
+<td><img src="saathi-frontend/docs/assets/screens/07-intelligence-lab.jpg" alt="Intelligence Lab animated pipeline map with AI, plain-code and human steps"/><br/><sub><b>Intelligence Lab.</b> AI drafts, code runs the workflow, people approve.</sub></td>
+<td><img src="saathi-frontend/docs/assets/screens/08-patient-dashboard.jpg" alt="Patient dashboard with care journey progress and Care Passport"/><br/><sub><b>Patient portal.</b> Care Passport, care journey and reminders.</sub></td>
+</tr>
+<tr>
+<td><img src="saathi-frontend/docs/assets/screens/09-doctor-dashboard.jpg" alt="Doctor dashboard with today's patients, reports to review and follow-ups"/><br/><sub><b>Doctor dashboard.</b> Today's queue, reports to review, follow-ups due.</sub></td>
+<td>
+<img src="saathi-frontend/docs/assets/screens/10-mobile-bangla.jpg" alt="Mobile landing page in Bangla" width="48%"/> <img src="saathi-frontend/docs/assets/screens/11-mobile-judge-demo.jpg" alt="Mobile judge demo, Bangla voice check-in scene" width="48%"/><br/><sub><b>Mobile and Bangla.</b> Every page works from 320 px, in English and Bangla.</sub></td>
+</tr>
+</table>
 
 ---
 
