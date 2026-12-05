@@ -44,17 +44,17 @@ export function Panel({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("brut-card rounded-2xl border bg-card", className)}>
+    <section className={cn("brut-card min-w-0 rounded-2xl border bg-card", className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-5 py-3.5">
-          <div>
+          <div className="min-w-0">
             {title && <h2 className="text-base font-bold text-foreground">{title}</h2>}
             {description && <p className="text-xs text-muted-foreground">{description}</p>}
           </div>
           {actions}
         </header>
       )}
-      <div className={cn("p-5", bodyClassName)}>{children}</div>
+      <div className={cn("min-w-0 p-5", bodyClassName)}>{children}</div>
     </section>
   );
 }

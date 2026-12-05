@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { setLang, useLang } from "@/lib/i18n";
 
 /** English / বাংলা switch for the top bar and the login page. */
-export function LangToggle() {
+export function LangToggle({ compact = false }: { compact?: boolean }) {
   const lang = useLang();
   const next = lang === "en" ? "bn" : "en";
   return (
@@ -15,7 +15,7 @@ export function LangToggle() {
       onClick={() => setLang(next)}
     >
       <Languages className="size-3.5" />
-      {lang === "en" ? "বাংলা" : "English"}
+      <span className={compact ? "hidden sm:inline" : undefined}>{lang === "en" ? "বাংলা" : "English"}</span>
     </Button>
   );
 }

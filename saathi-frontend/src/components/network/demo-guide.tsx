@@ -87,7 +87,7 @@ export function DemoGuideButton() {
         onClick={() => setOpen(true)}
       >
         <Compass className="size-3.5" aria-hidden />
-        <span className="hidden md:inline">{t("Demo guide")}</span>
+        <span className="hidden lg:inline">{t("Demo guide")}</span>
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>

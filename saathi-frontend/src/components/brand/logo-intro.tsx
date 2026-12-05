@@ -45,10 +45,7 @@ const PILLARS = [
  */
 export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
   const lang = useLang();
-  const [step, setStep] = useState<0 | 1 | 2 | 3 | "exit" | "hidden">(() => {
-    if (typeof window === "undefined" || import.meta.env.MODE === "test") return "hidden";
-    return window.sessionStorage.getItem(INTRO_KEY) ? "hidden" : 0;
-  });
+  const [step, setStep] = useState<0 | 1 | 2 | 3 | "exit" | "hidden">("hidden");
 
   useEffect(() => {
     if (typeof window === "undefined" || import.meta.env.MODE === "test") {
@@ -60,6 +57,7 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
       return;
     }
 
+    setStep(0);
     const t1 = window.setTimeout(() => setStep(1), 450);
     const t2 = window.setTimeout(() => setStep(2), 900);
     const t3 = window.setTimeout(() => setStep(3), 1350);
@@ -155,10 +153,6 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
         </div>
 
         <div className="relative mt-6 grid w-full gap-3 sm:grid-cols-3">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-12 left-12 hidden h-0.5 -translate-y-1/2 bg-gradient-to-r from-teal/50 via-sun/50 to-pink/50 sm:block"
-          />
           {PILLARS.map((item, idx) => {
             const Icon = item.icon;
             const current = activeStep === idx;

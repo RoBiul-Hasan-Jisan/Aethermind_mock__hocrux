@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import {
-  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Moon, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, Sun, UserRound, X,
+  Activity, ArrowRight, BadgeCheck, Building2, Check, Clock, FileWarning, FlaskConical, Handshake, KeyRound, Lock, MapPin, Menu, Moon, Pill, QrCode, RefreshCw, Route as RouteIcon, ShieldCheck, Stethoscope, Sun, UserRound, X,
 } from "lucide-react";
 import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
@@ -12,6 +12,13 @@ import { HeroStoryStrip, JourneyFlowVector, ProblemFlowVector } from "@/componen
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -231,7 +238,13 @@ function Landing() {
             isNavbarScrolled ? "h-14 py-2" : "h-16"
           }`}
         >
-          <SaathiLogo subtitle={null} className="shrink-0" />
+          <Link
+            to="/"
+            aria-label={t("Overview")}
+            className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <SaathiLogo subtitle={null} />
+          </Link>
           <nav className="hidden shrink-0 items-center gap-5 text-sm font-medium text-muted-foreground xl:flex" aria-label="Sections">
             {LANDING_NAV.map(({ id, label }) => (
               <a
@@ -245,7 +258,7 @@ function Landing() {
               </a>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -255,17 +268,40 @@ function Landing() {
               onClick={toggleTheme}
             >
               {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+              <span className="hidden lg:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
             </Button>
-            <LangToggle />
-            <Button asChild size="sm" variant={session ? "outline" : "default"} className="font-semibold">
+            <LangToggle compact />
+            <Button asChild size="sm" variant={session ? "outline" : "default"} className="hidden font-semibold sm:inline-flex">
               <Link to="/login">{t("Login")}</Link>
             </Button>
             {session && (
-              <Button asChild size="sm" className="font-semibold">
+              <Button asChild size="sm" className="hidden font-semibold sm:inline-flex">
                 <Link to={demoTo}>{t("Open dashboard")}</Link>
               </Button>
             )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" className="shrink-0 xl:hidden" aria-label="Open navigation menu">
+                  <Menu aria-hidden />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                {LANDING_NAV.map(({ id, label }) => (
+                  <DropdownMenuItem key={id} asChild>
+                    <a href={`#${id}`} onClick={() => setActiveSection(id)}>{t(label)}</a>
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator className="sm:hidden" />
+                <DropdownMenuItem asChild className="sm:hidden">
+                  <Link to="/login">{t("Login")}</Link>
+                </DropdownMenuItem>
+                {session && (
+                  <DropdownMenuItem asChild className="sm:hidden">
+                    <Link to={demoTo}>{t("Open dashboard")}</Link>
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
         <div

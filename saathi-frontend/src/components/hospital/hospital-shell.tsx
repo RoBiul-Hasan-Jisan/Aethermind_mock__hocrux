@@ -78,7 +78,7 @@ function RoleSwitcher({ role, userId }: { role: Role; userId: string }) {
     role === "doctor" ? doctors : role === "patient" ? patients : role === "reception" ? receptionists : role === "lab" ? labTechs : role === "pharmacist" ? pharmacists : [];
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-1 sm:gap-2">
       <Select
         value={role}
         onValueChange={(r) => {
@@ -86,14 +86,14 @@ function RoleSwitcher({ role, userId }: { role: Role; userId: string }) {
           navigate({ to: roleHome(r as Role) as never });
         }}
       >
-        <SelectTrigger className="h-8 w-[140px] text-xs" aria-label="Switch role"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="h-8 w-[min(32vw,136px)] text-xs sm:w-[140px]" aria-label="Switch role"><SelectValue /></SelectTrigger>
         <SelectContent>
           {ROLES.map((r) => <SelectItem key={r.role} value={r.role}>{t(r.label)}</SelectItem>)}
         </SelectContent>
       </Select>
       {users.length > 0 && (
         <Select value={userId} onValueChange={(id) => setSession({ role, userId: id })}>
-          <SelectTrigger className="h-8 w-[180px] text-xs" aria-label="Switch user"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="h-8 w-[min(40vw,168px)] text-xs sm:w-[180px]" aria-label="Switch user"><SelectValue /></SelectTrigger>
           <SelectContent>
             {users.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
           </SelectContent>
@@ -137,7 +137,9 @@ export function HospitalShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-r border-sidebar-border">
         <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3">
-          <Link to={roleHome(session.role) as never}><SaathiLogo onDark /></Link>
+          <Link to={roleHome(session.role) as never} aria-label={t("Dashboard")} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <SaathiLogo onDark />
+          </Link>
         </SidebarHeader>
         <SidebarContent className="px-2 pt-3">
           <SidebarGroup>
@@ -149,12 +151,12 @@ export function HospitalShell({ children }: { children: ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
-        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur-sm sm:px-5">
-          <div className="flex items-center gap-2">
+        <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-border bg-background/95 px-2.5 py-2 backdrop-blur-sm sm:px-5">
+          <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
             <SidebarTrigger />
             <RoleSwitcher role={session.role} userId={session.userId} />
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 sm:gap-1.5">
             <Button
               variant="outline"
               size="sm"
@@ -164,23 +166,27 @@ export function HospitalShell({ children }: { children: ReactNode }) {
               onClick={toggleTheme}
             >
               {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-              <span className="hidden sm:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
+              <span className="hidden lg:inline">{t(theme === "dark" ? "Light theme" : "Dark theme")}</span>
             </Button>
             <DemoGuideButton />
             <AccessibilityToggle />
-            <LangToggle />
+            <LangToggle compact />
             <NotificationBell />
             <Button
-              variant="ghost" size="sm" className="gap-1.5 text-xs"
+              variant="ghost" size="sm" className="gap-1.5 px-2 text-xs sm:px-3"
+              aria-label={t("Reset demo")}
+              title={t("Reset demo")}
               onClick={() => { resetHospitalData(); toast.success(t("Demo data reset")); }}
             >
-              <RotateCcw className="size-3.5" /> <span className="hidden sm:inline">{t("Reset demo")}</span>
+              <RotateCcw className="size-3.5" /> <span className="hidden lg:inline">{t("Reset demo")}</span>
             </Button>
             <Button
-              variant="outline" size="sm" className="gap-1.5 text-xs"
+              variant="outline" size="sm" className="gap-1.5 px-2 text-xs sm:px-3"
+              aria-label={t("Sign out")}
+              title={t("Sign out")}
               onClick={() => { setSession(null); navigate({ to: "/login" }); }}
             >
-              <LogOut className="size-3.5" /> <span className="hidden sm:inline">{t("Sign out")}</span>
+              <LogOut className="size-3.5" /> <span className="hidden lg:inline">{t("Sign out")}</span>
             </Button>
           </div>
         </header>
