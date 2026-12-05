@@ -100,6 +100,13 @@ export function CinematicHero({ demoTo, t }: { demoTo: string; t: (s: string) =>
               {t("Take the guided tour")}
             </button>
             <Link
+              to="/judge-demo"
+              search={{ scene: 1 }}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#8FE3C6]/60 bg-white/5 px-5 text-base font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {t("Start judge demo")}
+            </Link>
+            <Link
               to={demoTo as never}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/25 px-5 text-base font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >

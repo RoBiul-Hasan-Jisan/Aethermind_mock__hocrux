@@ -76,7 +76,7 @@ Admins can switch individual reception capabilities (appointments, registration,
 | Impact numbers | Computed from sample records. Waiting time and duplicate tests avoided say **Not measured yet**; the weekly trend is labelled **Illustrative** |
 | Pricing | Only the pilot assumptions are shown (clinic BDT 1,200, pharmacy BDT 700 per month), labelled as not validated |
 | QR scanning, Paper Rx OCR and voice input | Simulated and labelled as such (*Simulate scan*, *Preview*, *Simulated extraction output*) |
-| Clinic ROI estimator (landing page) | Illustrative only. It multiplies the slider by fixed assumptions (26 days, 8% repeat tests avoided, BDT 850 per test, 12% follow-ups retained), unlike the in-app *Healthcare Impact* screen |
+| Clinic ROI estimator (landing page) | Illustrative only. It multiplies the slider by fixed assumptions (26 days, 8% repeat tests avoided, BDT 900 per test, 12% follow-ups retained), unlike the in-app *Healthcare Impact* screen |
 | Pricing on the landing page | Pharmacy BDT 700 and clinic BDT 1,200 per month (BDT 7,000 and 12,000 per year); multi-branch is *Custom*. Planning assumptions, not validated |
 | Sharing between browsers | Not supported. State lives in each browser's `localStorage` |
 

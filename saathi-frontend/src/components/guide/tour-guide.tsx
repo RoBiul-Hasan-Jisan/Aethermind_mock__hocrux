@@ -46,15 +46,6 @@ const STEPS: Step[] = [
   },
   {
     route: "/",
-    target: "#network",
-    title: "Everyone in one loop",
-    text: "Select any person in this network to see what they do, what they can see, and what always needs the patient's consent.",
-    titleBn: "সবাই এক লুপে",
-    textBn:
-      "এই নেটওয়ার্কের যে কাউকে বেছে নিন: তিনি কী করেন, কী দেখতে পান, আর কোন কিছুর জন্য সবসময় রোগীর সম্মতি লাগে।",
-  },
-  {
-    route: "/",
     target: "#problem",
     title: "The problem",
     text: "Patients leave with paper prescriptions and referral slips. After that, nobody owns the follow-up.",
@@ -134,12 +125,12 @@ const STEPS: Step[] = [
   },
   {
     route: "/",
-    target: "#business",
-    title: "How Saathi earns",
-    text: "Free for patients. Clinics and pharmacies pay a monthly subscription. Prices here are hypotheses for a Chattogram pilot.",
-    titleBn: "সাথী কীভাবে আয় করে",
+    target: "#network",
+    title: "Everyone in one loop",
+    text: "Select any person in this network to see what they do, what they can see, and what always needs the patient's consent.",
+    titleBn: "সবাই এক লুপে",
     textBn:
-      "রোগীদের জন্য বিনামূল্যে। ক্লিনিক ও ফার্মেসি মাসিক সাবস্ক্রিপশন দেয়। এখানের দামগুলো চট্টগ্রাম পাইলটের জন্য অনুমান।",
+      "এই নেটওয়ার্কের যে কাউকে বেছে নিন: তিনি কী করেন, কী দেখতে পান, আর কোন কিছুর জন্য সবসময় রোগীর সম্মতি লাগে।",
   },
   {
     route: "/",
@@ -149,6 +140,15 @@ const STEPS: Step[] = [
     titleBn: "এআই কোথায় কাজ করে",
     textBn:
       "এআই বাংলা বার্তা থেকে খসড়া তৈরি করে, সাধারণ কোড কাজের ধারা চালায়, আর মানুষ অনুমোদন দেন। রাউন্ড ১-এ কোনো এআই চলে না।",
+  },
+  {
+    route: "/",
+    target: "#business",
+    title: "How Saathi earns",
+    text: "Free for patients. Clinics and pharmacies pay a monthly subscription. Prices here are hypotheses for a Chattogram pilot.",
+    titleBn: "সাথী কীভাবে আয় করে",
+    textBn:
+      "রোগীদের জন্য বিনামূল্যে। ক্লিনিক ও ফার্মেসি মাসিক সাবস্ক্রিপশন দেয়। এখানের দামগুলো চট্টগ্রাম পাইলটের জন্য অনুমান।",
   },
   {
     route: "/",

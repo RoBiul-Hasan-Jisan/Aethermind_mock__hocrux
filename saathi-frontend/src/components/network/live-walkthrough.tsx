@@ -1,6 +1,19 @@
 import { useEffect, useState } from "react";
 import {
-  Activity, ArrowRight, Building2, Check, FileWarning, Handshake, Lock, Pause, Pill, Play, QrCode, ShieldCheck, Stethoscope, UserRound,
+  Activity,
+  ArrowRight,
+  Building2,
+  Check,
+  FileWarning,
+  Handshake,
+  Lock,
+  Pause,
+  Pill,
+  Play,
+  QrCode,
+  ShieldCheck,
+  Stethoscope,
+  UserRound,
 } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
@@ -28,13 +41,15 @@ const SCENES: Scene[] = [
     id: "flow",
     tag: "03 · Connected",
     title: "Referrals, CareLoop & 24h Pharmacy Stock.",
-    subtitle: "Specialists return summaries, CareLoop tracks follow-ups, and pharmacies confirm stock.",
+    subtitle:
+      "Specialists return summaries, CareLoop tracks follow-ups, and pharmacies confirm stock.",
   },
   {
     id: "benefit",
     tag: "04 · Who Benefits",
     title: "Every participant wins in one shared loop.",
-    subtitle: "Patients save money and time, clinics retain follow-ups, and pharmacies gain verified demand.",
+    subtitle:
+      "Patients save money and time, clinics retain follow-ups, and pharmacies gain verified demand.",
   },
 ];
 
@@ -58,7 +73,10 @@ export function LiveWalkthroughPlayer() {
       {/* Top window bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-sidebar px-5 py-3 text-white">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex size-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden />
+          <span
+            className="inline-flex size-2.5 rounded-full bg-emerald-400 animate-pulse"
+            aria-hidden
+          />
           <span className="text-xs font-semibold tracking-wide text-white/90 uppercase">
             {t("Live product walkthrough")}
           </span>
@@ -69,7 +87,11 @@ export function LiveWalkthroughPlayer() {
             onClick={() => setPlaying((p) => !p)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-white/20"
           >
-            {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
+            {playing ? (
+              <Pause className="size-3.5" aria-hidden />
+            ) : (
+              <Play className="size-3.5" aria-hidden />
+            )}
             {playing ? t("Pause") : t("Play")}
           </button>
         </div>
@@ -88,13 +110,18 @@ export function LiveWalkthroughPlayer() {
                 setPlaying(false);
               }}
               className={`relative px-4 py-3 text-left transition-colors ${
-                isCurrent ? "bg-card text-foreground" : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
+                isCurrent
+                  ? "bg-card text-foreground"
+                  : "text-muted-foreground hover:bg-card/60 hover:text-foreground"
               }`}
             >
               <div className="text-[11px] font-bold text-primary">{t(s.tag)}</div>
               <div className="mt-0.5 truncate text-xs font-semibold">{t(s.title)}</div>
               {isCurrent && (
-                <span className="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-primary/20" aria-hidden>
+                <span
+                  className="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-primary/20"
+                  aria-hidden
+                >
                   <span
                     key={`${idx}-${playing}`}
                     className={`block h-full bg-primary ${playing ? "animate-[reel_3.6s_linear_forwards]" : "w-full"}`}
@@ -112,7 +139,9 @@ export function LiveWalkthroughPlayer() {
           <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-0.5 text-xs font-bold text-teal-soft-foreground">
             {t(active.tag)}
           </span>
-          <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground">{t(active.title)}</h3>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            {t(active.title)}
+          </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(active.subtitle)}</p>
         </div>
 
@@ -122,21 +151,27 @@ export function LiveWalkthroughPlayer() {
               <div className="flex items-center justify-between rounded-xl border border-danger/25 bg-danger-soft/70 p-3">
                 <div className="flex items-center gap-2.5">
                   <FileWarning className="size-4 text-danger" />
-                  <span className="font-semibold text-foreground">{t("Clinic A: Paper Rx & Lipid Profile (BDT 900)")}</span>
+                  <span className="font-semibold text-foreground">
+                    {t("Clinic A: Paper Rx & Lipid Profile (BDT 900)")}
+                  </span>
                 </div>
                 <span className="font-bold text-danger">{t("Lost")}</span>
               </div>
               <div className="flex items-center justify-between rounded-xl border border-danger/25 bg-danger-soft/70 p-3">
                 <div className="flex items-center gap-2.5">
                   <FileWarning className="size-4 text-danger" />
-                  <span className="font-semibold text-foreground">{t("Clinic B: Repeated Lipid Profile (BDT 900)")}</span>
+                  <span className="font-semibold text-foreground">
+                    {t("Clinic B: Repeated Lipid Profile (BDT 900)")}
+                  </span>
                 </div>
                 <span className="font-bold text-danger">{t("Wasted")}</span>
               </div>
               <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-teal-soft/70 p-3">
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="size-4 text-primary" />
-                  <span className="font-semibold text-foreground">{t("With Saathi: Portable Digital Record")}</span>
+                  <span className="font-semibold text-foreground">
+                    {t("With Saathi: Portable Digital Record")}
+                  </span>
                 </div>
                 <span className="font-bold text-primary">{t("Saved")}</span>
               </div>
@@ -147,23 +182,35 @@ export function LiveWalkthroughPlayer() {
             <div className="space-y-3 text-xs animate-in fade-in duration-300">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-3 shadow-sm">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-8 place-items-center rounded-lg bg-teal-soft text-teal-soft-foreground"><QrCode className="size-4" /></span>
+                  <span className="grid size-8 place-items-center rounded-lg bg-teal-soft text-teal-soft-foreground">
+                    <QrCode className="size-4" />
+                  </span>
                   <div>
                     <div className="font-bold">{t("1. Doctor scans SCP-1001")}</div>
-                    <div className="text-muted-foreground">{t("Emergency card visible immediately")}</div>
+                    <div className="text-muted-foreground">
+                      {t("Emergency card visible immediately")}
+                    </div>
                   </div>
                 </div>
                 <ArrowRight className="size-4 text-muted-foreground" />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-success-soft/60 p-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid size-8 place-items-center rounded-lg bg-success text-white"><Lock className="size-4" /></span>
+                  <span className="grid size-8 place-items-center rounded-lg bg-success text-white">
+                    <Lock className="size-4" />
+                  </span>
                   <div>
-                    <div className="font-bold text-foreground">{t("2. Patient taps 'Allow 30 days'")}</div>
-                    <div className="text-muted-foreground">{t("Labs & prescriptions unlocked · logged")}</div>
+                    <div className="font-bold text-foreground">
+                      {t("2. Patient taps 'Allow 30 days'")}
+                    </div>
+                    <div className="text-muted-foreground">
+                      {t("Labs & prescriptions unlocked · logged")}
+                    </div>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-0.5 text-[11px] font-bold text-white"><Check className="size-3" /> {t("Active")}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  <Check className="size-3" /> {t("Active")}
+                </span>
               </div>
             </div>
           )}
@@ -173,7 +220,9 @@ export function LiveWalkthroughPlayer() {
               <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                 <Handshake className="size-4 text-primary" />
                 <div className="mt-2 font-bold">{t("Referral")}</div>
-                <div className="mt-0.5 text-muted-foreground">{t("Summary returned to clinic")}</div>
+                <div className="mt-0.5 text-muted-foreground">
+                  {t("Summary returned to clinic")}
+                </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                 <Activity className="size-4 text-warning" />
@@ -193,12 +242,16 @@ export function LiveWalkthroughPlayer() {
               <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                 <UserRound className="size-4 text-success" />
                 <div className="mt-2 font-bold">{t("Patients")}</div>
-                <div className="mt-0.5 text-muted-foreground">{t("Free forever · no repeat tests")}</div>
+                <div className="mt-0.5 text-muted-foreground">
+                  {t("Free forever · no repeat tests")}
+                </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                 <Stethoscope className="size-4 text-primary" />
                 <div className="mt-2 font-bold">{t("Doctors & Clinics")}</div>
-                <div className="mt-0.5 text-muted-foreground">{t("Full history · retained patients")}</div>
+                <div className="mt-0.5 text-muted-foreground">
+                  {t("Full history · retained patients")}
+                </div>
               </div>
               <div className="rounded-xl border border-border bg-card p-3 shadow-sm">
                 <Building2 className="size-4 text-info" />

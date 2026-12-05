@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
+import { Route as JudgeDemoRouteImport } from './routes/judge-demo'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSectionRouteImport } from './routes/admin.$section'
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const IntelligenceRoute = IntelligenceRouteImport.update({
   id: '/intelligence',
   path: '/intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JudgeDemoRoute = JudgeDemoRouteImport.update({
+  id: '/judge-demo',
+  path: '/judge-demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -116,6 +122,7 @@ const DoctorPatientIdRoute = DoctorPatientIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/intelligence': typeof IntelligenceRoute
+  '/judge-demo': typeof JudgeDemoRoute
   '/login': typeof LoginRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/intelligence': typeof IntelligenceRoute
+  '/judge-demo': typeof JudgeDemoRoute
   '/login': typeof LoginRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/intelligence': typeof IntelligenceRoute
+  '/judge-demo': typeof JudgeDemoRoute
   '/login': typeof LoginRoute
   '/admin/$section': typeof AdminSectionRoute
   '/doctor/$section': typeof DoctorSectionRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/intelligence'
+    | '/judge-demo'
     | '/login'
     | '/admin/$section'
     | '/doctor/$section'
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/intelligence'
+    | '/judge-demo'
     | '/login'
     | '/admin/$section'
     | '/doctor/$section'
@@ -214,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/intelligence'
+    | '/judge-demo'
     | '/login'
     | '/admin/$section'
     | '/doctor/$section'
@@ -234,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   IntelligenceRoute: typeof IntelligenceRoute
+  JudgeDemoRoute: typeof JudgeDemoRoute
   LoginRoute: typeof LoginRoute
   AdminSectionRoute: typeof AdminSectionRoute
   DoctorSectionRoute: typeof DoctorSectionRoute
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/intelligence'
       fullPath: '/intelligence'
       preLoaderRoute: typeof IntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/judge-demo': {
+      id: '/judge-demo'
+      path: '/judge-demo'
+      fullPath: '/judge-demo'
+      preLoaderRoute: typeof JudgeDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -378,6 +398,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   IntelligenceRoute: IntelligenceRoute,
+  JudgeDemoRoute: JudgeDemoRoute,
   LoginRoute: LoginRoute,
   AdminSectionRoute: AdminSectionRoute,
   DoctorSectionRoute: DoctorSectionRoute,

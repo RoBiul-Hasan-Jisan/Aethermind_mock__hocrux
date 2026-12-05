@@ -315,3 +315,203 @@ Object.assign(CARELOOP_BN, {
   "Everything; access expires automatically.": "সবকিছু; অ্যাক্সেস নিজে থেকেই শেষ হয়ে যায়।",
   "See consent controls": "সম্মতি নিয়ন্ত্রণ দেখুন",
 });
+
+Object.assign(CARELOOP_BN, {
+  "Start judge demo": "জাজ ডেমো শুরু করুন",
+  "Judge demo": "জাজ ডেমো",
+  "Saathi home": "সাথী হোম",
+  "Exit demo": "ডেমো থেকে বের হন",
+  "Demo progress": "ডেমোর অগ্রগতি",
+  "Demo scenes": "ডেমোর দৃশ্য",
+  "Round 1 interactive prototype. Patient, clinic and all values are illustrative.":
+    "রাউন্ড ১ ইন্টারঅ্যাক্টিভ প্রোটোটাইপ। রোগী, ক্লিনিক ও সব সংখ্যা উদাহরণমাত্র।",
+  "The problem": "সমস্যা",
+  "Rokeya and her plan": "রোকেয়া ও তাঁর পরিকল্পনা",
+  "Evidence and review": "প্রমাণ ও যাচাই",
+  "Care coordination": "চিকিৎসা সমন্বয়",
+  Business: "ব্যবসা",
+  "Architecture and SDG 3.8": "আর্কিটেকচার ও SDG ৩.৮",
+  "In Bangladesh, care often stops when the appointment ends":
+    "বাংলাদেশে প্রায়ই অ্যাপয়েন্টমেন্ট শেষ হলেই চিকিৎসা থেমে যায়",
+  "A fictional patient, and the plan her doctor signed":
+    "একজন কাল্পনিক রোগী এবং তাঁর ডাক্তারের স্বাক্ষর করা পরিকল্পনা",
+  "Every summary line points to her words, and a person approves it":
+    "সারাংশের প্রতিটি লাইন তাঁর কথার সাথে যুক্ত, আর একজন মানুষ তা অনুমোদন করেন",
+  "Reviewed gaps become owned tasks": "যাচাই করা ফাঁক দায়িত্বপ্রাপ্ত কাজে পরিণত হয়",
+  "The referral returns to the doctor who made it": "রেফারেল যে ডাক্তার পাঠিয়েছিলেন তাঁর কাছেই ফেরে",
+  "Free for patients, a subscription for clinics": "রোগীদের জন্য বিনামূল্যে, ক্লিনিকের জন্য সাবস্ক্রিপশন",
+  "AI drafts, code runs the workflow, people approve":
+    "এআই খসড়া করে, কোড কাজ চালায়, মানুষ অনুমোদন দেয়",
+  Scene: "দৃশ্য",
+  Pause: "থামান",
+  Play: "চালান",
+  "Start demo": "ডেমো শুরু করুন",
+  Next: "পরের ধাপ",
+  "Skip to end": "শেষে যান",
+  Restart: "আবার শুরু",
+  "About two minutes. Arrow keys and space bar work.":
+    "প্রায় দুই মিনিট। অ্যারো কী ও স্পেস বার কাজ করে।",
+  "A patient leaves with a paper prescription and a referral slip. After that, nobody owns the follow-up. Missed refills and lost referrals surface months later, and the family pays again.":
+    "রোগী কাগজের প্রেসক্রিপশন আর রেফারেল স্লিপ নিয়ে চলে যান। এরপর ফলো-আপের দায়িত্ব কারও থাকে না। ওষুধ ফুরিয়ে যাওয়া বা হারানো রেফারেল মাস পরে ধরা পড়ে, আর পরিবারকে আবার খরচ করতে হয়।",
+  Patients: "রোগী",
+  "Independent clinic": "স্বাধীন ক্লিনিক",
+  "BDT 1,200 / month": "মাসে ১,২০০ টাকা",
+  "Pharmacy listing": "ফার্মেসি তালিকাভুক্তি",
+  "BDT 700 / month": "মাসে ৭০০ টাকা",
+  "Variable cost per clinic": "প্রতি ক্লিনিকে পরিবর্তনশীল খরচ",
+  "BDT 350 / month": "মাসে ৩৫০ টাকা",
+  "Break-even (base case)": "ব্রেক-ইভেন (ভিত্তি অনুমান)",
+  "about 48 paying clinics": "প্রায় ৪৮টি পেয়িং ক্লিনিক",
+  "First customers: small and medium outpatient clinics that see long-term patients and refer to specialists.":
+    "প্রথম গ্রাহক: ছোট ও মাঝারি বহির্বিভাগ ক্লিনিক, যারা দীর্ঘমেয়াদি রোগী দেখে এবং বিশেষজ্ঞের কাছে রেফার করে।",
+  "Launch: a Chattogram pilot with 5 to 10 clinics, 8 weeks of baseline, then 8 weeks with Saathi.":
+    "শুরু: চট্টগ্রামে ৫–১০টি ক্লিনিকে পাইলট, ৮ সপ্তাহ বেসলাইন, তারপর ৮ সপ্তাহ সাথীসহ।",
+  "All prices, costs and break-even figures are hypotheses to test. Saathi has no paying customers or signed partners yet.":
+    "সব দাম, খরচ ও ব্রেক-ইভেন যাচাই করার মতো অনুমান। সাথীর এখনো কোনো পেয়িং গ্রাহক বা চুক্তিবদ্ধ অংশীদার নেই।",
+  "SDG 3, Target 3.8: universal health coverage": "SDG ৩, লক্ষ্য ৩.৮: সর্বজনীন স্বাস্থ্যসেবা",
+  "We will measure on-time follow-ups, completed referrals, time from check-in to review, and tasks left unresolved after 7 days, against a baseline measured before the pilot. No outcome has been measured yet.":
+    "পাইলটের আগে মাপা বেসলাইনের তুলনায় আমরা সময়মতো ফলো-আপ, সম্পন্ন রেফারেল, চেক-ইন থেকে যাচাইয়ের সময় এবং ৭ দিন পরও অমীমাংসিত কাজ মাপব। এখনো কোনো ফলাফল মাপা হয়নি।",
+  "Open any view": "যেকোনো ভিউ খুলুন",
+  "Every role uses sample data in your browser. No login or password needed.":
+    "প্রতিটি ভূমিকা আপনার ব্রাউজারে নমুনা তথ্য ব্যবহার করে। লগইন বা পাসওয়ার্ড লাগে না।",
+  "How this estimate is calculated": "এই অনুমান কীভাবে হিসাব করা হয়েছে",
+  "Monthly patients = daily patients × 26 working days.": "মাসিক রোগী = দৈনিক রোগী × ২৬ কর্মদিবস।",
+  "Repeat tests avoided = 8% of monthly patients. This is a team assumption, not a measured rate.":
+    "এড়ানো পুনরাবৃত্ত টেস্ট = মাসিক রোগীর ৮%। এটি টিমের অনুমান, মাপা হার নয়।",
+  "Patient savings = repeat tests avoided × BDT 900, an example lipid-profile price.":
+    "রোগীর সাশ্রয় = এড়ানো টেস্ট × ৯০০ টাকা, একটি উদাহরণ লিপিড প্রোফাইলের দাম।",
+  "Follow-ups kept = 12% of monthly patients. This is a team assumption, not a measured rate.":
+    "ধরে রাখা ফলো-আপ = মাসিক রোগীর ১২%। এটি টিমের অনুমান, মাপা হার নয়।",
+  "Illustrative planning model only. Saathi has not measured any savings or follow-up outcomes; the pilot will establish real baselines.":
+    "শুধু উদাহরণ পরিকল্পনা মডেল। সাথী এখনো কোনো সাশ্রয় বা ফলো-আপের ফলাফল মাপেনি; পাইলটে প্রকৃত বেসলাইন তৈরি হবে।",
+  "Care network": "কেয়ার নেটওয়ার্ক",
+});
+
+// Intelligence Lab module details
+Object.assign(CARELOOP_BN, {
+  "Collects a text or voice reply to a question from the clinician's plan.":
+    "ডাক্তারের পরিকল্পনার একটি প্রশ্নের লেখা বা ভয়েস উত্তর সংগ্রহ করে।",
+  "Follow-up only works if replying is as easy as a phone call.":
+    "উত্তর দেওয়া যদি ফোন কলের মতো সহজ হয়, তবেই ফলো-আপ কাজ করে।",
+  "Web app form, optional IVR later. Plain software.":
+    "ওয়েব অ্যাপ ফর্ম, পরে ঐচ্ছিক আইভিআর। সাধারণ সফটওয়্যার।",
+  "In: plan question. Out: message text or audio file with consent record.":
+    "ইনপুট: পরিকল্পনার প্রশ্ন। আউটপুট: সম্মতির রেকর্ডসহ বার্তা বা অডিও ফাইল।",
+  "Patient does not reply. Handled as an overdue contact task, not as an AI problem.":
+    "রোগী উত্তর দেন না। এটি দেরি হওয়া যোগাযোগের কাজ হিসেবে সামলানো হয়, এআই সমস্যা হিসেবে নয়।",
+  "Coordinator sees every unanswered check-in.": "কো-অর্ডিনেটর প্রতিটি উত্তরহীন চেক-ইন দেখেন।",
+  "Check-in response rate per plan item.": "পরিকল্পনার প্রতিটি বিষয়ে চেক-ইনের উত্তরের হার।",
+  "Negligible.": "নগণ্য।",
+  "Turns a Bangla voice note into text the patient can correct.":
+    "বাংলা ভয়েস নোটকে এমন লেখায় রূপান্তর করে যা রোগী ঠিক করতে পারেন।",
+  "Many patients find speaking easier than typing Bangla.":
+    "অনেক রোগীর কাছে বাংলা টাইপ করার চেয়ে বলা সহজ।",
+  "Open Bangla ASR candidates such as Whisper fine-tunes, to be benchmarked first.":
+    "Whisper ফাইন-টিউনের মতো ওপেন বাংলা ASR বিকল্প, আগে বেঞ্চমার্ক করা হবে।",
+  "In: audio. Out: transcript plus a flag when audio quality is poor.":
+    "ইনপুট: অডিও। আউটপুট: ট্রান্সক্রিপ্ট, আর অডিও খারাপ হলে একটি সতর্কচিহ্ন।",
+  "Dialect and noise errors. The patient and coordinator can see and fix the transcript.":
+    "আঞ্চলিক ভাষা ও শব্দজনিত ভুল। রোগী ও কো-অর্ডিনেটর ট্রান্সক্রিপ্ট দেখে ঠিক করতে পারেন।",
+  "Transcript is shown back before anything is extracted.":
+    "কিছু বের করার আগে ট্রান্সক্রিপ্ট দেখানো হয়।",
+  "Word error rate on a team-recorded, consented test set.":
+    "টিমের রেকর্ড করা, সম্মতিসহ টেস্ট সেটে শব্দ ভুলের হার।",
+  "GPU or hosted API per minute of audio; cost to be measured in the build phase.":
+    "প্রতি মিনিট অডিওতে জিপিইউ বা হোস্টেড এপিআই; খরচ বিল্ড ফেজে মাপা হবে।",
+  "Cleans spelling, digits and mixed Bangla-English text before extraction.":
+    "এক্সট্রাকশনের আগে বানান, সংখ্যা ও বাংলা-ইংরেজি মেশানো লেখা পরিষ্কার করে।",
+  "Banglish and Bangla digits otherwise break later steps.":
+    "না হলে বাংলিশ ও বাংলা সংখ্যা পরের ধাপগুলোতে সমস্যা করে।",
+  "Deterministic rules and dictionaries.": "নির্ধারিত নিয়ম ও অভিধান।",
+  "In: raw text. Out: normalised text with character offsets kept.":
+    "ইনপুট: কাঁচা লেখা। আউটপুট: অক্ষরের অবস্থান ঠিক রেখে স্বাভাবিক করা লেখা।",
+  "Offsets drift, breaking evidence links. Covered by unit tests.":
+    "অবস্থান সরে গিয়ে প্রমাণের সংযোগ ভেঙে যেতে পারে। ইউনিট টেস্টে যাচাই করা হয়।",
+  "Original text is always kept next to the normalised one.":
+    "মূল লেখা সবসময় স্বাভাবিক করা লেখার পাশে রাখা হয়।",
+  "Offset accuracy on test messages.": "টেস্ট বার্তায় অবস্থানের নির্ভুলতা।",
+  "Drafts structured fields (symptom, medication gap, referral status) and points each one at the exact words it came from.":
+    "গঠিত ঘরের খসড়া তৈরি করে (উপসর্গ, ওষুধে বিরতি, রেফারেলের অবস্থা) এবং প্রতিটিকে যে শব্দ থেকে এসেছে সেখানে যুক্ত করে।",
+  "Staff can review a 4-field summary in seconds instead of reading every message.":
+    "প্রতিটি বার্তা পড়ার বদলে স্টাফ কয়েক সেকেন্ডে ৪ ঘরের সারাংশ যাচাই করতে পারেন।",
+  "LLM with a fixed JSON schema; every field must cite a span or say unknown.":
+    "নির্দিষ্ট JSON স্কিমাসহ এলএলএম; প্রতিটি ঘরে প্রমাণ উল্লেখ করতে হবে, নয়তো অজানা লিখতে হবে।",
+  "In: normalised text and the plan. Out: fields with span offsets, or unknown.":
+    "ইনপুট: স্বাভাবিক করা লেখা ও পরিকল্পনা। আউটপুট: প্রমাণের অবস্থানসহ ঘর, অথবা অজানা।",
+  "Unsupported statements. Any field without a valid span is rejected by code.":
+    "প্রমাণহীন বক্তব্য। বৈধ প্রমাণ ছাড়া যেকোনো ঘর কোড বাতিল করে।",
+  "Nothing is used until a staff member accepts it.": "স্টাফ গ্রহণ না করা পর্যন্ত কিছুই ব্যবহার হয় না।",
+  "Field precision, recall and F1; evidence attribution accuracy; unsupported-statement rate.":
+    "ঘরের প্রিসিশন, রিকল ও F1; প্রমাণ নির্দেশের নির্ভুলতা; প্রমাণহীন বক্তব্যের হার।",
+  "One model call per message; latency and cost logged per call.":
+    "প্রতি বার্তায় একটি মডেল কল; প্রতিটি কলের সময় ও খরচ লগ করা হয়।",
+  "Pulls only the clinician's own plan and clinic-approved guidance into context.":
+    "শুধু ডাক্তারের নিজের পরিকল্পনা ও ক্লিনিক-অনুমোদিত নির্দেশনা প্রসঙ্গে আনে।",
+  "Keeps the model inside what this clinic has approved.":
+    "মডেলকে ক্লিনিকের অনুমোদিত সীমার মধ্যে রাখে।",
+  "Retrieval over a small, curated document set.": "ছোট, বাছাই করা নথির সেট থেকে খোঁজা।",
+  "In: patient plan ID. Out: approved passages with document IDs.":
+    "ইনপুট: রোগীর পরিকল্পনার আইডি। আউটপুট: নথির আইডিসহ অনুমোদিত অংশ।",
+  "Wrong passage retrieved. Shown with its source so reviewers can spot it.":
+    "ভুল অংশ চলে আসা। উৎসসহ দেখানো হয় যাতে রিভিউয়ার ধরতে পারেন।",
+  "Clinicians own and approve the document set.": "নথির সেটের মালিক ও অনুমোদনকারী ডাক্তাররা।",
+  "Retrieval hit rate on a labelled set of questions.": "লেবেল করা প্রশ্নের সেটে সঠিক খোঁজার হার।",
+  "Small embedding index; low cost.": "ছোট এমবেডিং ইনডেক্স; কম খরচ।",
+  "Compares accepted fields with the plan and opens a contact task when something is missed.":
+    "গ্রহণ করা ঘর পরিকল্পনার সাথে মিলিয়ে দেখে এবং কিছু বাদ গেলে যোগাযোগের কাজ খোলে।",
+  "Deciding that a refill is overdue should be predictable and auditable, so it is plain code.":
+    "ওষুধ কেনায় দেরি হয়েছে কি না সেই সিদ্ধান্ত নির্ভরযোগ্য ও যাচাইযোগ্য হওয়া উচিত, তাই এটি সাধারণ কোড।",
+  "Deterministic workflow rules, not AI.": "নির্ধারিত কাজের নিয়ম, এআই নয়।",
+  "In: accepted fields and plan. Out: tasks with owner and due date.":
+    "ইনপুট: গ্রহণ করা ঘর ও পরিকল্পনা। আউটপুট: দায়িত্বপ্রাপ্ত ব্যক্তি ও শেষ তারিখসহ কাজ।",
+  "Rule gaps. Reviewed with clinic staff during the pilot.":
+    "নিয়মে ফাঁক। পাইলটে ক্লিনিক স্টাফের সাথে পর্যালোচনা করা হয়।",
+  "Rules are readable and changed only by the clinic.":
+    "নিয়মগুলো পড়া যায় এবং শুধু ক্লিনিক বদলাতে পারে।",
+  "Task correctness against coordinator judgement.": "কো-অর্ডিনেটরের বিচারের তুলনায় কাজের সঠিকতা।",
+  "A coordinator or clinician accepts, edits or rejects every drafted field.":
+    "কো-অর্ডিনেটর বা ডাক্তার প্রতিটি খসড়া ঘর গ্রহণ, সম্পাদনা বা বাতিল করেন।",
+  "Clinical responsibility stays with people.": "চিকিৎসার দায়িত্ব মানুষের কাছেই থাকে।",
+  "Review screen with evidence highlighting and an audit log.":
+    "প্রমাণ হাইলাইট ও অডিট লগসহ যাচাই স্ক্রিন।",
+  "In: drafted fields. Out: accepted fields and a signed audit entry.":
+    "ইনপুট: খসড়া ঘর। আউটপুট: গ্রহণ করা ঘর ও স্বাক্ষরিত অডিট এন্ট্রি।",
+  "Rubber-stamping. Measured by edit and rejection rates.":
+    "না দেখে অনুমোদন। সম্পাদনা ও বাতিলের হার দিয়ে মাপা হয়।",
+  "This is the oversight step.": "এটিই তদারকির ধাপ।",
+  "Human review agreement; time to review.": "মানুষের যাচাইয়ে সম্মতি; যাচাইয়ের সময়।",
+  "None.": "নেই।",
+  "Assigns, tracks and closes follow-up and referral tasks.":
+    "ফলো-আপ ও রেফারেলের কাজ বরাদ্দ, অনুসরণ ও বন্ধ করে।",
+  "The loop is only closed when someone finishes the task.": "কেউ কাজটি শেষ করলেই কেবল লুপ বন্ধ হয়।",
+  "Plain workflow software with status history.": "অবস্থার ইতিহাসসহ সাধারণ কাজের সফটওয়্যার।",
+  "In: tasks. Out: closed tasks and referral returns.": "ইনপুট: কাজ। আউটপুট: বন্ধ কাজ ও ফেরত রেফারেল।",
+  "Tasks pile up. Overdue view and workload chart for the clinic lead.":
+    "কাজ জমে যাওয়া। ক্লিনিক প্রধানের জন্য দেরির তালিকা ও কাজের চাপের চার্ট।",
+  "Clinic lead sees all open tasks.": "ক্লিনিক প্রধান সব খোলা কাজ দেখেন।",
+  "Task resolution time; unresolved contact tasks.": "কাজ সমাধানের সময়; অমীমাংসিত যোগাযোগের কাজ।",
+  "Records follow-up and referral completion for the clinic and for impact reporting.":
+    "ক্লিনিক ও প্রভাব প্রতিবেদনের জন্য ফলো-আপ ও রেফারেল সম্পন্নের রেকর্ড রাখে।",
+  "SDG 3.8 progress must be measured, not claimed.":
+    "SDG ৩.৮-এর অগ্রগতি মাপতে হবে, দাবি করলে চলবে না।",
+  "Event log and simple reports.": "ইভেন্ট লগ ও সহজ রিপোর্ট।",
+  "In: task and review events. Out: completion indicators.":
+    "ইনপুট: কাজ ও যাচাইয়ের ইভেন্ট। আউটপুট: সম্পন্নের সূচক।",
+  "Missing events. Reports show data completeness.":
+    "ইভেন্ট বাদ পড়া। রিপোর্টে তথ্যের সম্পূর্ণতা দেখানো হয়।",
+  "Clinic decides what is shared outside the clinic.":
+    "ক্লিনিকের বাইরে কী শেয়ার হবে তা ক্লিনিক ঠিক করে।",
+  "Follow-up completion and referral completion against a pre-pilot baseline.":
+    "পাইলট-পূর্ব বেসলাইনের তুলনায় ফলো-আপ ও রেফারেল সম্পন্নের হার।",
+  Step: "ধাপ",
+  "Build phase P0": "বিল্ড ফেজ P0",
+  "Build phase P1": "বিল্ড ফেজ P1",
+  "Build phase P2": "বিল্ড ফেজ P2",
+});
+
+Object.assign(CARELOOP_BN, {
+  "Pipeline diagram": "পাইপলাইনের চিত্র",
+  "Select a step on the map or in the list below.": "চিত্রে বা নিচের তালিকায় একটি ধাপ বেছে নিন।",
+});
+
+Object.assign(CARELOOP_BN, { "Toggle Sidebar": "সাইডবার খুলুন বা বন্ধ করুন" });

@@ -16,6 +16,7 @@ import { HospitalShell, isHospitalPath } from "@/components/hospital/hospital-sh
 import { LogoIntro, LogoProcessing } from "@/components/brand/logo-intro";
 import { SaathiAssistant } from "@/components/network/saathi-assistant";
 import { TourGuide } from "@/components/guide/tour-guide";
+import { ScrollReveal } from "@/components/motion/reveal";
 import { BanglaDigits } from "@/lib/bn-digits";
 import { BanglaText } from "@/lib/bn-text";
 import { Toaster } from "@/components/ui/sonner";
@@ -165,8 +166,14 @@ function RootComponent() {
         <BanglaDigits />
         <LogoIntro onFinish={handleIntroFinish} />
         <LogoProcessing enabled={introDone} />
-        <SaathiAssistant />
-        <TourGuide />
+        {/* The judge demo is its own guided walkthrough; floating helpers would cover its controls. */}
+        {!pathname.startsWith("/judge-demo") && (
+          <>
+            <SaathiAssistant />
+            <TourGuide />
+          </>
+        )}
+        <ScrollReveal />
         <Toaster position="top-right" closeButton />
       </TooltipProvider>
     </QueryClientProvider>

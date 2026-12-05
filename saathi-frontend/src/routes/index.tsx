@@ -8,12 +8,11 @@ import { ROLES, roleHome } from "@/lib/hospital-nav";
 import { defaultUserFor, hydrateHospital, setSession, useSession } from "@/services/hospital/store";
 import { useSaathiTheme } from "@/lib/theme";
 import { SaathiLogo } from "@/components/brand/logo";
-import { JourneyFlowVector, ProblemFlowVector } from "@/components/brand/vector-visuals";
+import { ProblemFlowVector } from "@/components/brand/vector-visuals";
 import { LangToggle } from "@/components/hospital/lang-toggle";
 import { ArchitectureSection, CareLoopSection } from "@/components/careloop/careloop-section";
 import { CinematicHero } from "@/components/landing/cinematic-hero";
 import { CareNetwork } from "@/components/landing/care-network";
-import { LiveWalkthroughPlayer } from "@/components/network/live-walkthrough";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -97,9 +96,9 @@ const SANDBOX_TABS = [
 
 const LANDING_NAV = [
   { id: "problem", label: "Why Saathi" },
-  { id: "sandbox", label: "How it works" },
-  { id: "journey", label: "Patient journey" },
   { id: "careloop", label: "CareLoop" },
+  { id: "network", label: "Care network" },
+  { id: "sandbox", label: "How it works" },
   { id: "business", label: "Business model" },
   { id: "roles", label: "Live demo" },
 ] as const;
@@ -109,7 +108,7 @@ function ClinicRoiCalculator() {
   const [dailyPatients, setDailyPatients] = useState(40);
   const monthlyPatients = dailyPatients * 26;
   const avoidedTests = Math.round(monthlyPatients * 0.08);
-  const patientSavings = avoidedTests * 850;
+  const patientSavings = avoidedTests * 900;
   const retainedFollowUps = Math.round(monthlyPatients * 0.12);
 
   return (
@@ -165,6 +164,16 @@ function ClinicRoiCalculator() {
           </div>
         </div>
       </div>
+      <details className="mt-6 rounded-2xl border border-border bg-muted/30 p-4 text-sm">
+        <summary className="cursor-pointer font-semibold text-foreground">{t("How this estimate is calculated")}</summary>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+          <li>{t("Monthly patients = daily patients × 26 working days.")}</li>
+          <li>{t("Repeat tests avoided = 8% of monthly patients. This is a team assumption, not a measured rate.")}</li>
+          <li>{t("Patient savings = repeat tests avoided × BDT 900, an example lipid-profile price.")}</li>
+          <li>{t("Follow-ups kept = 12% of monthly patients. This is a team assumption, not a measured rate.")}</li>
+        </ul>
+        <p className="mt-3 text-xs text-muted-foreground">{t("Illustrative planning model only. Saathi has not measured any savings or follow-up outcomes; the pilot will establish real baselines.")}</p>
+      </details>
     </div>
   );
 }
@@ -336,13 +345,6 @@ function Landing() {
       <main>
         <CinematicHero demoTo={demoTo as string} t={t} />
 
-        {/* Auto-playing Live Walkthrough (Why, How, Who Benefits) */}
-        <section className="mx-auto max-w-7xl px-5 pt-14 pb-4">
-          <LiveWalkthroughPlayer />
-        </section>
-
-        <CareNetwork t={t} />
-
         {/* Problem vs Solution */}
         <section id="problem" className="mx-auto max-w-7xl px-5 py-16 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
@@ -377,6 +379,10 @@ function Landing() {
           </div>
         </section>
 
+        <CareLoopSection />
+
+        <CareNetwork t={t} />
+
         {/* Interactive Product Sandbox */}
         <section id="sandbox" className="border-y border-border bg-muted/35">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
@@ -389,39 +395,9 @@ function Landing() {
           </div>
         </section>
 
-        {/* Journey */}
-        <section id="journey" className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div>
-              <p className="text-xs font-semibold tracking-wider text-primary uppercase">{t("Patient journey")}</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("One patient, six steps, nothing lost in between.")}</h2>
-              <p className="mt-3 text-base text-muted-foreground">{t("The dashboard’s “My care journey” panel is computed from the same records, so it moves as other roles act.")}</p>
-            </div>
-            <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-              <JourneyFlowVector />
-            </div>
-          </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {JOURNEY.map((s, i) => (
-              <li
-                key={s.title}
-                className="rounded-2xl border border-border bg-card p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-pop"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full bg-teal-soft px-2.5 py-0.5 text-xs font-bold text-teal-soft-foreground">
-                    {t("Step")} {t(String(i + 1))}
-                  </span>
-                  <span className="text-xl font-bold text-muted-foreground/30 tabular-nums">0{i + 1}</span>
-                </div>
-                <h3 className="mt-3.5 text-base font-bold text-foreground">{t(s.title)}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(s.text)}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
 
         {/* Sustainable Business Model & Pilot Pricing */}
-        <CareLoopSection />
+        <ArchitectureSection />
 
         <section id="business" className="border-t border-border bg-muted/35">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
@@ -595,8 +571,6 @@ function Landing() {
         </section>
 
         {/* Roles */}
-        <ArchitectureSection />
-
         <section id="roles" className="border-t border-border bg-background">
           <div className="mx-auto max-w-7xl px-5 py-16 lg:py-22">
             <div className="max-w-2xl">
@@ -640,19 +614,19 @@ function Landing() {
               <h2 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{t("The patient holds the key.")}</h2>
               <p className="mt-3 max-w-sm text-base leading-relaxed text-white/75">{t("Clinical content stays hidden from a receiving clinic until the patient approves it.")}</p>
             </div>
-            <dl className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {PRIVACY.map((p) => (
-                <div key={p.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <li key={p.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
                   <div className="flex items-center gap-2.5">
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-white">
                       <Check className="size-3.5" strokeWidth={2.5} />
                     </span>
-                    <dt className="text-sm font-bold text-white">{t(p.title)}</dt>
+                    <p className="text-sm font-bold text-white">{t(p.title)}</p>
                   </div>
-                  <dd className="mt-2 text-xs leading-relaxed text-white/70">{t(p.text)}</dd>
-                </div>
+                  <p className="mt-2 text-xs leading-relaxed text-white/70">{t(p.text)}</p>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
       </main>

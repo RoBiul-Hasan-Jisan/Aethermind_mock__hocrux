@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { lookupBn, useLang } from "@/lib/i18n";
 import { NAMES_BN } from "@/lib/i18n-extra";
-import { toBnDigits, toEnDigits } from "@/lib/bn-digits";
+import { afterHydration, hydrated, toBnDigits, toEnDigits } from "@/lib/bn-digits";
 
 /**
  * Bangla mode: translates every piece of text that is on screen, even where a component
@@ -47,41 +47,104 @@ const PATTERNS: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^(.+) follow-up$/, (m) => `${S(m[1])} ফলো-আপ`],
   [/^(.+) restocked$/, (m) => `${S(m[1])} পুনঃস্টক হয়েছে`],
   [/^(.+) is required$/, (m) => `${S(m[1])} আবশ্যক`],
-  [/^(.+) (created|updated)$/, (m) => `${S(m[1])} ${m[2] === "created" ? "তৈরি হয়েছে" : "আপডেট হয়েছে"}`],
+  [
+    /^(.+) (created|updated)$/,
+    (m) => `${S(m[1])} ${m[2] === "created" ? "তৈরি হয়েছে" : "আপডেট হয়েছে"}`,
+  ],
   [/^(.+) is not in the pharmacy catalogue\.$/, (m) => `${S(m[1])} ফার্মেসি ক্যাটালগে নেই।`],
   [/^(.+) on (.+) was cancelled\.$/, (m) => `${m[2]} তারিখের ${m[1]} বাতিল করা হয়েছে।`],
   [/^(\d[\d,]*) BDT received for (.+)\.$/, (m) => `${m[2]}-এর জন্য ${m[1]} টাকা পাওয়া গেছে।`],
   [/^(.+): (\d[\d,]*) BDT on (.+)\.$/, (m) => `${m[3]}-এ ${S(m[1])}: ${m[2]} টাকা।`],
   [/^(\d[\d,]*) via (.+)$/, (m) => `${m[1]} (${S(m[2])} মাধ্যমে)`],
-  [/^(.+) asked to see part of your record \((.+)\)\. Open Privacy & Permissions to decide\.$/, (m) => `${S(m[1])} আপনার রেকর্ডের একটি অংশ দেখতে চেয়েছে (${S(m[2])})। সিদ্ধান্ত নিতে গোপনীয়তা ও অনুমতি খুলুন।`],
-  [/^(.+) accepted your referral\. They will book your appointment\.$/, (m) => `${S(m[1])} আপনার রেফারেল গ্রহণ করেছে। তারা আপনার অ্যাপয়েন্টমেন্ট বুক করবে।`],
-  [/^(.+) added a note to your Care Passport\.$/, (m) => `${S(m[1])} আপনার কেয়ার পাসপোর্টে একটি নোট যোগ করেছে।`],
-  [/^(.+) could not take this referral: (.+)$/, (m) => `${S(m[1])} এই রেফারেল নিতে পারেনি: ${S(m[2])}`],
-  [/^(.+) referred you to (.+) \((.+)\)\.$/, (m) => `${S(m[1])} আপনাকে ${S(m[2])}-এ রেফার করেছেন (${S(m[3])})।`],
-  [/^(.+) (approved|declined) access for (.+)\.$/, (m) => `${S(m[1])} ${S(m[3])}-কে অ্যাক্সেসের অনুমতি ${m[2] === "approved" ? "দিয়েছেন" : "দেননি"}।`],
+  [
+    /^(.+) asked to see part of your record \((.+)\)\. Open Privacy & Permissions to decide\.$/,
+    (m) =>
+      `${S(m[1])} আপনার রেকর্ডের একটি অংশ দেখতে চেয়েছে (${S(m[2])})। সিদ্ধান্ত নিতে গোপনীয়তা ও অনুমতি খুলুন।`,
+  ],
+  [
+    /^(.+) accepted your referral\. They will book your appointment\.$/,
+    (m) => `${S(m[1])} আপনার রেফারেল গ্রহণ করেছে। তারা আপনার অ্যাপয়েন্টমেন্ট বুক করবে।`,
+  ],
+  [
+    /^(.+) added a note to your Care Passport\.$/,
+    (m) => `${S(m[1])} আপনার কেয়ার পাসপোর্টে একটি নোট যোগ করেছে।`,
+  ],
+  [
+    /^(.+) could not take this referral: (.+)$/,
+    (m) => `${S(m[1])} এই রেফারেল নিতে পারেনি: ${S(m[2])}`,
+  ],
+  [
+    /^(.+) referred you to (.+) \((.+)\)\.$/,
+    (m) => `${S(m[1])} আপনাকে ${S(m[2])}-এ রেফার করেছেন (${S(m[3])})।`,
+  ],
+  [
+    /^(.+) (approved|declined) access for (.+)\.$/,
+    (m) => `${S(m[1])} ${S(m[3])}-কে অ্যাক্সেসের অনুমতি ${m[2] === "approved" ? "দিয়েছেন" : "দেননি"}।`,
+  ],
   [/^(.+) was referred to (.+)\.$/, (m) => `${S(m[1])}-কে ${S(m[2])}-এ রেফার করা হয়েছে।`],
   [/^(.+): consultation done\.$/, (m) => `${S(m[1])}: পরামর্শ সম্পন্ন।`],
-  [/^(.+) is no longer taking appointments\. Please request a reschedule or book another doctor\.$/, (m) => `${S(m[1])} আর অ্যাপয়েন্টমেন্ট নিচ্ছেন না। অনুগ্রহ করে পুনঃনির্ধারণের অনুরোধ করুন বা অন্য ডাক্তার বাছাই করুন।`],
-  [/^(.+): (\d+) patient\(s\) with upcoming bookings were notified\.$/, (m) => `${S(m[1])}: আসন্ন বুকিংয়ের ${m[2]} জন রোগীকে জানানো হয়েছে।`],
-  [/^(.+): (\d+) patient\(s\) notified, (\d+) appointment\(s\) need rescheduling\.$/, (m) => `${S(m[1])}: ${m[2]} জন রোগীকে জানানো হয়েছে, ${m[3]}টি অ্যাপয়েন্টমেন্ট পুনঃনির্ধারণ দরকার।`],
+  [
+    /^(.+) is no longer taking appointments\. Please request a reschedule or book another doctor\.$/,
+    (m) =>
+      `${S(m[1])} আর অ্যাপয়েন্টমেন্ট নিচ্ছেন না। অনুগ্রহ করে পুনঃনির্ধারণের অনুরোধ করুন বা অন্য ডাক্তার বাছাই করুন।`,
+  ],
+  [
+    /^(.+): (\d+) patient\(s\) with upcoming bookings were notified\.$/,
+    (m) => `${S(m[1])}: আসন্ন বুকিংয়ের ${m[2]} জন রোগীকে জানানো হয়েছে।`,
+  ],
+  [
+    /^(.+): (\d+) patient\(s\) notified, (\d+) appointment\(s\) need rescheduling\.$/,
+    (m) => `${S(m[1])}: ${m[2]} জন রোগীকে জানানো হয়েছে, ${m[3]}টি অ্যাপয়েন্টমেন্ট পুনঃনির্ধারণ দরকার।`,
+  ],
   [/^(.+) does not visit on that day\.$/, (m) => `${S(m[1])} ওই দিন ভিজিট করেন না।`],
-  [/^(.+) · (.+): your new serial is (\d+) at (.+)\.$/, (m) => `${S(m[1])} · ${m[2]}: আপনার নতুন সিরিয়াল ${m[3]}, সময় ${m[4]}।`],
-  [/^(.+) at (.+)\. Please check in at reception when you arrive\.$/, (m) => `${S(m[1])}, সময় ${m[2]}। পৌঁছে রিসেপশনে চেক-ইন করুন।`],
-  [/^Your follow-up with (.+) is due (today|tomorrow|in 2 days) \((.+)\)\. Book a serial from Find Doctors\.$/, (m) => `${S(m[1])}-এর সাথে আপনার ফলো-আপ ${m[2] === "today" ? "আজ" : m[2] === "tomorrow" ? "আগামীকাল" : "২ দিনের মধ্যে"} (${m[3]})। ডাক্তার খুঁজুন থেকে সিরিয়াল বুক করুন।`],
-  [/^(.+) is (.+)\. Call them from the Waiting Queue first\.$/, (m) => `${S(m[1])} ${S(m[2])} অবস্থায় আছেন। আগে অপেক্ষার সারি থেকে ডাকুন।`],
+  [
+    /^(.+) · (.+): your new serial is (\d+) at (.+)\.$/,
+    (m) => `${S(m[1])} · ${m[2]}: আপনার নতুন সিরিয়াল ${m[3]}, সময় ${m[4]}।`,
+  ],
+  [
+    /^(.+) at (.+)\. Please check in at reception when you arrive\.$/,
+    (m) => `${S(m[1])}, সময় ${m[2]}। পৌঁছে রিসেপশনে চেক-ইন করুন।`,
+  ],
+  [
+    /^Your follow-up with (.+) is due (today|tomorrow|in 2 days) \((.+)\)\. Book a serial from Find Doctors\.$/,
+    (m) =>
+      `${S(m[1])}-এর সাথে আপনার ফলো-আপ ${m[2] === "today" ? "আজ" : m[2] === "tomorrow" ? "আগামীকাল" : "২ দিনের মধ্যে"} (${m[3]})। ডাক্তার খুঁজুন থেকে সিরিয়াল বুক করুন।`,
+  ],
+  [
+    /^(.+) is (.+)\. Call them from the Waiting Queue first\.$/,
+    (m) => `${S(m[1])} ${S(m[2])} অবস্থায় আছেন। আগে অপেক্ষার সারি থেকে ডাকুন।`,
+  ],
   [/^(.+): now at (.+)$/, (m) => `${m[1]}: এখন ${m[2]}-এ`],
   [/^(.+): pending confirmation$/, (m) => `${m[1]}: নিশ্চিতকরণের অপেক্ষায়`],
-  [/^(.+): (the doctor no longer visits that day|your serial is no longer available) — please request a reschedule$/, (m) => `${m[1]}: ${m[2] === "your serial is no longer available" ? "আপনার সিরিয়াল আর খালি নেই" : "ডাক্তার ওই দিন আর ভিজিট করেন না"} — অনুগ্রহ করে পুনঃনির্ধারণের অনুরোধ করুন`],
+  [
+    /^(.+): (the doctor no longer visits that day|your serial is no longer available) — please request a reschedule$/,
+    (m) =>
+      `${m[1]}: ${m[2] === "your serial is no longer available" ? "আপনার সিরিয়াল আর খালি নেই" : "ডাক্তার ওই দিন আর ভিজিট করেন না"} — অনুগ্রহ করে পুনঃনির্ধারণের অনুরোধ করুন`,
+  ],
   [/^(.+) · what needs attention right now\.$/, (m) => `${m[1]} · এখন কী কী নজর দিতে হবে।`],
   [/^(.+)'s visiting schedule is now (.+)$/, (m) => `${S(m[1])}-এর ভিজিটের সময়সূচি এখন ${m[2]}`],
 ];
 
 const MISC: Record<string, string> = {
-  urgent: "জরুরি", routine: "নিয়মিত", "what needs attention right now.": "এখন কী কী নজর দিতে হবে।",
+  urgent: "জরুরি",
+  routine: "নিয়মিত",
+  "what needs attention right now.": "এখন কী কী নজর দিতে হবে।",
 };
 
 const timeWord = (h: number, ap: string) =>
-  ap === "AM" ? (h === 12 ? "রাত" : h < 6 ? "ভোর" : "সকাল") : h === 12 || h < 3 ? "দুপুর" : h < 6 ? "বিকাল" : h < 8 ? "সন্ধ্যা" : "রাত";
+  ap === "AM"
+    ? h === 12
+      ? "রাত"
+      : h < 6
+        ? "ভোর"
+        : "সকাল"
+    : h === 12 || h < 3
+      ? "দুপুর"
+      : h < 6
+        ? "বিকাল"
+        : h < 8
+          ? "সন্ধ্যা"
+          : "রাত";
 const TIME_RE = /(\d{1,2}):(\d{2}) ?(AM|PM)\b/g;
 
 /** Replaces names (doctors, patients, clinics) and clock times inside any text. */
@@ -94,7 +157,10 @@ function inline(key: string): string | null {
 }
 
 function core(key: string, depth = 0): string | null {
-  const hit = lookupBn(key) ?? MISC[key] ?? lookupBn(key.charAt(0).toUpperCase() + key.slice(1).replace(/-/g, " "));
+  const hit =
+    lookupBn(key) ??
+    MISC[key] ??
+    lookupBn(key.charAt(0).toUpperCase() + key.slice(1).replace(/-/g, " "));
   if (hit !== undefined) return hit;
   for (const [re, fn] of PATTERNS) {
     const m = key.match(re);
@@ -180,13 +246,25 @@ function doAttrs(el: Element, bn: boolean) {
   }
 }
 
-function walk(root: Node, bn: boolean) {
-  if (root.nodeType === Node.TEXT_NODE) return doText(root as Text, bn);
+/**
+ * `safe` skips subtrees React has not hydrated yet (lazy route chunks). Rewriting their text
+ * before hydration would make React's server/client text check fail.
+ */
+function walk(root: Node, bn: boolean, safe = false) {
+  // In safe mode only text and attributes React has committed are rewritten; elements it
+  // has not claimed yet are still walked so their committed descendants are reached.
+  const ok = (n: Node) => {
+    if (!safe) return true;
+    const el = n.nodeType === Node.TEXT_NODE ? n.parentElement : (n as Element);
+    return !!el && hydrated(el);
+  };
+  if (root.nodeType === Node.TEXT_NODE) return ok(root) ? doText(root as Text, bn) : undefined;
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   const el = root as Element;
-  doAttrs(el, bn);
+  if (ok(el)) doAttrs(el, bn);
   const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!ok(n)) continue;
     if (n.nodeType === Node.TEXT_NODE) doText(n as Text, bn);
     else doAttrs(n as Element, bn);
   }
@@ -197,13 +275,13 @@ export function BanglaText() {
 
   useEffect(() => {
     const bn = lang === "bn";
-    walk(document.body, bn);
+    walk(document.body, bn, bn);
     if (!bn) return;
+    const timers = afterHydration(() => walk(document.body, true, true));
     const obs = new MutationObserver((records) => {
       for (const r of records) {
-        if (r.type === "characterData") walk(r.target, true);
-        else if (r.type === "attributes") walk(r.target, true);
-        else r.addedNodes.forEach((n) => walk(n, true));
+        if (r.type === "characterData" || r.type === "attributes") walk(r.target, true, true);
+        else r.addedNodes.forEach((n) => walk(n, true, true));
       }
       obs.takeRecords(); // ignore the changes we just made
     });
@@ -214,7 +292,10 @@ export function BanglaText() {
       attributes: true,
       attributeFilter: [...ATTRS],
     });
-    return () => obs.disconnect();
+    return () => {
+      timers();
+      obs.disconnect();
+    };
   }, [lang]);
 
   return null;

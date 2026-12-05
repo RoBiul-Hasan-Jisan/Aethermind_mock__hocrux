@@ -4,6 +4,7 @@ import { Bot, Code2, UserCheck } from "lucide-react";
 import { SaathiLogo } from "@/components/brand/logo";
 import { MODULES, type Module } from "@/components/careloop/careloop-data";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/intelligence")({
   head: () => ({
@@ -91,7 +92,7 @@ function IntelligenceLab() {
           <Link to="/" aria-label="Saathi home">
             <SaathiLogo subtitle="Intelligence Lab" />
           </Link>
-          <nav className="flex gap-2 text-sm">
+          <nav className="flex shrink-0 gap-2 text-sm whitespace-nowrap">
             <a
               href="/#careloop"
               className="min-h-10 rounded-lg bg-primary px-3 py-2 font-semibold text-primary-foreground"
@@ -100,7 +101,7 @@ function IntelligenceLab() {
             </a>
             <Link
               to="/"
-              className="min-h-10 rounded-lg border border-border px-3 py-2 font-medium hover:bg-muted"
+              className="hidden min-h-10 rounded-lg border border-border px-3 py-2 font-medium hover:bg-muted sm:inline-flex"
             >
               Home
             </Link>
@@ -119,6 +120,11 @@ function IntelligenceLab() {
           Anything that must be predictable, like deciding a task is overdue, is plain code a clinic
           can read. Select a step to inspect it.
         </p>
+
+        <FlowDiagram
+          selected={sel.id}
+          onSelect={(id) => setSel(MODULES.find((m) => m.id === id)!)}
+        />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <ol
@@ -254,5 +260,152 @@ function IntelligenceLab() {
         </section>
       </main>
     </div>
+  );
+}
+
+/* Signal-flow map of the nine steps. Two rows in a snake so it reads left to right, then back. */
+const FLOW_CSS = `
+@keyframes ff-dash { to { stroke-dashoffset: -28 } }
+.ff-flow { stroke-dasharray: 8 6; animation: ff-dash 1.1s linear infinite }
+@media (prefers-reduced-motion: reduce) { .ff-flow { animation: none } }
+`;
+const NODE_POS = MODULES.map((_, i) =>
+  i < 5 ? { x: 100 + i * 200, y: 70 } : { x: 900 - (i - 5) * 200, y: 220 },
+);
+const KIND_STYLE = {
+  AI: { fill: "#087F70", stroke: "#087F70", text: "#FFFFFF" },
+  Rules: { fill: "var(--card)", stroke: "var(--border)", text: "var(--foreground)" },
+  Human: { fill: "#F7E9D2", stroke: "#C78B36", text: "#6B4512" },
+} as const;
+
+/** Splits a step name over two lines near the middle so it fits its box. */
+function wrap(name: string): string[] {
+  if (name.length <= 17) return [name];
+  const mid = name.length / 2;
+  let cut = -1;
+  for (let i = 0; i < name.length; i++)
+    if (
+      (name[i] === " " || name[i] === "-") &&
+      (cut < 0 || Math.abs(i - mid) < Math.abs(cut - mid))
+    )
+      cut = i;
+  if (cut < 0) return [name];
+  return [name.slice(0, cut + (name[cut] === "-" ? 1 : 0)), name.slice(cut + 1)];
+}
+
+function FlowDiagram({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+  const t = useT();
+  const si = MODULES.findIndex((m) => m.id === selected);
+  return (
+    <figure
+      className="mt-10 hidden rounded-3xl border border-border bg-card p-4 lg:block"
+      aria-label="Pipeline diagram"
+    >
+      <style>{FLOW_CSS}</style>
+      <svg viewBox="0 0 1060 300" className="w-full">
+        {NODE_POS.slice(0, -1).map((a, i) => {
+          const b = NODE_POS[i + 1]!;
+          const d =
+            a.y === b.y
+              ? `M${a.x} ${a.y} L${b.x} ${b.y}`
+              : `M${a.x + 84} ${a.y} C ${a.x + 150} ${a.y}, ${b.x + 150} ${b.y}, ${b.x + 84} ${b.y}`;
+          const live = i === si || i + 1 === si;
+          return (
+            <g key={i}>
+              <path d={d} fill="none" className="stroke-border" strokeWidth="2" />
+              <path
+                d={d}
+                fill="none"
+                className={cn("ff-flow", live ? "stroke-primary" : "stroke-primary/35")}
+                strokeWidth={live ? 3 : 2}
+              />
+            </g>
+          );
+        })}
+        {MODULES.map((m, i) => {
+          const p = NODE_POS[i]!;
+          const st = KIND_STYLE[m.kind];
+          const on = m.id === selected;
+          const lines = wrap(t(m.name));
+          return (
+            <g
+              key={m.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`${m.name}, ${KIND[m.kind].label}, ${m.phase}`}
+              aria-pressed={on}
+              onClick={() => onSelect(m.id)}
+              onKeyDown={(e) =>
+                (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onSelect(m.id))
+              }
+              className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[#087F70] [&:focus-visible>rect]:stroke-[3]"
+            >
+              {on && (
+                <rect
+                  x={p.x - 90}
+                  y={p.y - 40}
+                  width="180"
+                  height="80"
+                  rx="20"
+                  fill="none"
+                  stroke="#8FE3C6"
+                  strokeWidth="6"
+                  opacity=".6"
+                />
+              )}
+              <rect
+                x={p.x - 84}
+                y={p.y - 34}
+                width="168"
+                height="68"
+                rx="16"
+                fill={st.fill}
+                stroke={on ? "#087F70" : st.stroke}
+                strokeWidth={on ? 2.5 : 1.5}
+              />
+              {lines.map((line, k) => (
+                <text
+                  key={k}
+                  x={p.x}
+                  y={p.y - (lines.length === 2 ? 10 : 2) + k * 16}
+                  textAnchor="middle"
+                  fill={st.text}
+                  fontSize="13"
+                  fontWeight="700"
+                  data-no-bn
+                >
+                  {line}
+                </text>
+              ))}
+              <text
+                x={p.x}
+                y={p.y + (lines.length === 2 ? 24 : 17)}
+                textAnchor="middle"
+                fill={st.text}
+                fontSize="11"
+                opacity=".8"
+              >
+                {t(KIND[m.kind].label)} · {m.phase}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="mt-2 flex flex-wrap gap-4 px-2 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded bg-[#087F70]" />
+          AI model
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded border border-border bg-card" />
+          Plain code
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded border border-[#C78B36] bg-[#F7E9D2]" />
+          Person
+        </span>
+        <span>Select a step on the map or in the list below.</span>
+      </figcaption>
+    </figure>
   );
 }

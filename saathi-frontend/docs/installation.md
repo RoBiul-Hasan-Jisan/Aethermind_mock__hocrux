@@ -64,7 +64,7 @@ npm run build
 npm start          # Listening on http://localhost:3000/
 ```
 
-Output lives in `.output/` (`server/` and `public/`) and is git-ignored. Because all data is client-side, the server needs no configuration and holds no state. The published prototype is hosted on Vercel at <https://saathi-frontend-two.vercel.app>.
+Output lives in `.output/` (`server/` and `public/`) and is git-ignored. Because all data is client-side, the server needs no configuration and holds no state. The published prototype is hosted on Vercel at <https://saathi-hocrux.vercel.app>.
 
 ## Resetting local state
 

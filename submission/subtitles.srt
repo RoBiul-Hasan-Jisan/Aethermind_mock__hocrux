@@ -1,0 +1,143 @@
+1
+00:00:00,500 --> 00:00:05,912
+We are Team Hocrux, and this is Saathi, connected care for
+small clinics in Bangladesh.
+
+2
+00:00:07,700 --> 00:00:14,937
+In Bangladesh, care often stops when the appointment ends.
+Households pay seventy-nine percent of health spending out of
+
+3
+00:00:14,937 --> 00:00:22,295
+pocket. Only one in five adults with hypertension has it under
+control. And in one study of two tertiary hospitals, fifty-
+
+4
+00:00:22,295 --> 00:00:28,206
+nine percent of patients bypassed the referral system. After
+the visit, nobody owns the follow-up.
+
+5
+00:00:30,065 --> 00:00:35,967
+Saathi gives small clinics one place to run follow-ups and
+referrals until they are finished. Our animated guide takes
+
+6
+00:00:35,967 --> 00:00:37,267
+you through the prototype.
+
+7
+00:00:37,884 --> 00:00:45,803
+Patients, doctors, coordinators, specialists, labs, pharmacies
+and caregivers each see only what they need, and only what the
+
+8
+00:00:45,803 --> 00:00:46,753
+patient allows.
+
+9
+00:00:49,653 --> 00:00:53,502
+Meet Rokeya, a fictional patient with diabetes and high blood
+pressure.
+
+10
+00:00:54,082 --> 00:01:00,361
+Her doctor signs a follow-up plan. Saathi never writes
+clinical plans. It only schedules what was approved.
+
+11
+00:01:00,950 --> 00:01:07,912
+Three days later, Rokeya replies in Bangla, by voice. In the
+build phase, a speech model will turn this into text she can
+
+12
+00:01:07,912 --> 00:01:08,372
+correct.
+
+13
+00:01:08,967 --> 00:01:15,582
+A language model drafts a short summary for clinic staff.
+Every line points to the exact Bangla words it came from, and
+
+14
+00:01:15,582 --> 00:01:21,085
+anything she did not say stays unknown, never guessed. A
+coordinator accepts or corrects each line.
+
+15
+00:01:21,666 --> 00:01:28,142
+Accepted gaps become tasks with an owner and a due date. Call
+about the refill. Rebook the eye screening closer to home.
+
+16
+00:01:28,733 --> 00:01:34,112
+When the specialist visit is done, the summary returns to the
+referring doctor, and the loop closes.
+
+17
+00:01:35,731 --> 00:01:42,755
+Under the hood, AI only handles language: Bangla speech to
+text, and evidence linked extraction, with retrieval limited
+
+18
+00:01:42,755 --> 00:01:49,719
+to clinic approved documents. Deciding what is overdue is
+plain, auditable code, and a person approves every AI draft.
+
+19
+00:01:51,407 --> 00:01:55,899
+Patients get a Care Passport, reminders, and a simple Bangla
+interface.
+
+20
+00:01:57,525 --> 00:02:01,691
+Doctors see their queue, consented history, and referrals
+waiting to close.
+
+21
+00:02:03,319 --> 00:02:10,136
+Every step is documented with its failure modes, oversight and
+evaluation plan. We build the core product in ten days from
+
+22
+00:02:10,136 --> 00:02:16,283
+December eleventh, and will measure word error rate,
+extraction accuracy, unsupported statements, and reviewer
+
+23
+00:02:16,283 --> 00:02:16,842
+agreement.
+
+24
+00:02:17,465 --> 00:02:21,131
+Everything shown today is a frontend prototype with
+illustrative data.
+
+25
+00:02:22,433 --> 00:02:29,758
+Saathi supports SDG target three point eight, universal health
+coverage, by keeping people inside care they have already
+
+26
+00:02:29,758 --> 00:02:36,717
+started and paid for. We will track on-time follow-ups,
+completed referrals, time to review, and unresolved tasks,
+
+27
+00:02:36,717 --> 00:02:38,914
+against a baseline we measure first.
+
+28
+00:02:40,214 --> 00:02:47,317
+We launch with a pilot of five to ten clinics in Chattogram.
+Patients use Saathi free. Clinics pay twelve hundred taka a
+
+29
+00:02:47,317 --> 00:02:53,650
+month, with break-even near forty-eight clinics. Then
+divisional cities, then the nation. Saathi. Care that
+
+30
+00:02:53,650 --> 00:02:54,242
+continues.

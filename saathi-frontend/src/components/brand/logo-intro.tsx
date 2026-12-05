@@ -24,13 +24,13 @@ const INTRO_CSS = `
 @keyframes si-node { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
 @keyframes si-label { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @keyframes si-rise { from { opacity: 0; transform: translateY(28px); filter: blur(6px) } to { opacity: 1; transform: none; filter: blur(0) } }
-@keyframes si-core { 0% { transform: scale(.6); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes si-core { 0% { transform: scale(.5) rotate(-12deg); opacity: 0 } 100% { transform: scale(1) rotate(0); opacity: 1 } }
 @keyframes si-pulse { 0% { r: 46; opacity: .55 } 100% { r: 120; opacity: 0 } }
 @keyframes si-curtain { to { clip-path: inset(0 0 100% 0) } }
 .si-loop { stroke-dasharray: ${LEN}; animation: si-draw 1.05s cubic-bezier(.65,0,.35,1) .1s both }
 .si-node { transform-box: fill-box; transform-origin: center; animation: si-node .42s cubic-bezier(.3,1.4,.5,1) both }
 .si-label { animation: si-label .35s ease-out both }
-.si-core { transform-box: fill-box; transform-origin: center; animation: si-core .5s cubic-bezier(.2,.9,.3,1.2) .95s both }
+.si-core { animation: si-core .55s cubic-bezier(.2,.9,.3,1.25) .9s both }
 .si-ring { animation: si-pulse 1.1s ease-out 1.15s both }
 .si-word span { display: inline-block; animation: si-rise .6s cubic-bezier(.2,.8,.2,1) both }
 .si-exit { animation: si-curtain .62s cubic-bezier(.76,0,.24,1) both }
@@ -115,81 +115,98 @@ export function LogoIntro({ onFinish }: { onFinish?: () => void }) {
       </button>
 
       <div className="relative flex flex-col items-center text-center">
-        <svg viewBox="-120 -10 640 420" className="h-[min(46vh,340px)] max-w-[92vw] w-auto" aria-hidden>
-          <defs>
-            <linearGradient id="si-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#8FE3C6" />
-              <stop offset="1" stopColor="#137D70" />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="200"
-            cy="200"
-            r="160"
-            fill="none"
-            stroke="#fff"
-            strokeOpacity=".08"
-            strokeWidth="2"
-          />
-          <path
-            className="si-loop"
-            d={LOOP}
-            fill="none"
-            stroke="url(#si-g)"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-          <circle
-            className="si-ring"
-            cx="200"
-            cy="200"
-            r="46"
-            fill="none"
-            stroke="#8FE3C6"
-            strokeWidth="2"
-          />
-          <g className="si-core">
-            <circle cx="200" cy="200" r="50" fill="#F8F9F4" />
-            <image href={saathiLogo} x="166" y="173" width="68" height="54" />
-          </g>
-          {NODES.map((n, i) => {
-            const delay = 0.1 + i * 0.26;
-            const lx = n.x === 200 ? 200 : n.x > 200 ? n.x + 26 : n.x - 26;
-            const ly = n.y === 200 ? 205 : n.y < 200 ? n.y - 22 : n.y + 34;
-            const anchor = n.x === 200 ? "middle" : n.x > 200 ? "start" : "end";
-            return (
-              <g key={n.en}>
-                <circle
-                  className="si-node"
-                  style={{ animationDelay: `${delay}s` }}
-                  cx={n.x}
-                  cy={n.y}
-                  r="13"
-                  fill="#0D2F2A"
-                  stroke="#8FE3C6"
-                  strokeWidth="4"
-                />
-                <text
-                  className="si-label"
-                  style={{
-                    animationDelay: `${delay + 0.12}s`,
-                    fontFamily: bn ? "var(--font-bn)" : "var(--font-sans)",
-                  }}
-                  x={lx}
-                  y={ly}
-                  textAnchor={anchor}
-                  fill="#D8F3E9"
-                  fontSize="17"
-                  fontWeight="600"
-                >
-                  {bn ? n.bn : n.en}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+        <div className="relative">
+          <svg
+            viewBox="-120 -10 640 420"
+            className="h-[min(46vh,340px)] max-w-[92vw] w-auto"
+            aria-hidden
+          >
+            <defs>
+              <linearGradient id="si-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#8FE3C6" />
+                <stop offset="1" stopColor="#137D70" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="200"
+              cy="200"
+              r="160"
+              fill="none"
+              stroke="#fff"
+              strokeOpacity=".08"
+              strokeWidth="2"
+            />
+            <path
+              className="si-loop"
+              d={LOOP}
+              fill="none"
+              stroke="url(#si-g)"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <circle
+              className="si-ring"
+              cx="200"
+              cy="200"
+              r="46"
+              fill="none"
+              stroke="#8FE3C6"
+              strokeWidth="2"
+            />
+            {NODES.map((n, i) => {
+              const delay = 0.1 + i * 0.26;
+              const lx = n.x === 200 ? 200 : n.x > 200 ? n.x + 26 : n.x - 26;
+              const ly = n.y === 200 ? 205 : n.y < 200 ? n.y - 22 : n.y + 34;
+              const anchor = n.x === 200 ? "middle" : n.x > 200 ? "start" : "end";
+              return (
+                <g key={n.en}>
+                  <circle
+                    className="si-node"
+                    style={{ animationDelay: `${delay}s` }}
+                    cx={n.x}
+                    cy={n.y}
+                    r="13"
+                    fill="#0D2F2A"
+                    stroke="#8FE3C6"
+                    strokeWidth="4"
+                  />
+                  <text
+                    className="si-label"
+                    style={{
+                      animationDelay: `${delay + 0.12}s`,
+                      fontFamily: bn ? "var(--font-bn)" : "var(--font-sans)",
+                    }}
+                    x={lx}
+                    y={ly}
+                    textAnchor={anchor}
+                    fill="#D8F3E9"
+                    fontSize="17"
+                    fontWeight="600"
+                  >
+                    {bn ? n.bn : n.en}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+          {/* The team's logo, as a real image so every browser renders it, on a glowing tile at the loop's centre. */}
+          <div
+            className="si-core absolute inset-0 m-auto grid place-items-center rounded-[30%] bg-[#F8F9F4] shadow-[0_0_0_6px_rgba(143,227,198,.18),0_0_60px_10px_rgba(143,227,198,.35)]"
+            style={{ height: "calc(min(46vh, 340px) * 0.3)", width: "calc(min(46vh, 340px) * 0.3)" }}
+          >
+            <img
+              src={saathiLogo}
+              alt=""
+              className="h-[70%] w-auto object-contain"
+              draggable={false}
+            />
+          </div>
+        </div>
 
-        <p data-no-bn className="si-word mt-4 flex items-baseline gap-3 font-display text-5xl font-extrabold tracking-tight text-[#F8F9F4] sm:text-6xl">
+        <p
+          data-no-bn
+          className="si-word mt-4 flex items-baseline gap-3 font-display text-5xl font-extrabold tracking-tight text-[#F8F9F4] sm:text-6xl"
+        >
           <span style={{ animationDelay: "0.85s" }}>Saathi</span>
           <span
             lang="bn"

@@ -225,7 +225,7 @@ function Tag({ children }: { children: ReactNode }) {
   );
 }
 
-function PatientScene() {
+export function PatientScene() {
   const rows: [string, string][] = [
     ["Age", `${PATIENT.age}`],
     ["Lives in", PATIENT.place],
@@ -275,7 +275,7 @@ function PatientScene() {
   );
 }
 
-function PlanScene() {
+export function PlanScene() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
       <div className="rounded-2xl border border-border bg-card p-5">
@@ -310,7 +310,7 @@ function PlanScene() {
   );
 }
 
-function CheckInScene() {
+export function CheckInScene() {
   const transcript = MESSAGE.map((m) => m.text).join("");
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[320px_1fr]">
@@ -366,7 +366,7 @@ function CheckInScene() {
   );
 }
 
-function ClinicScene() {
+export function ClinicScene() {
   const [done, setDone] = useState<Record<string, boolean>>({});
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -446,7 +446,7 @@ function ClinicScene() {
   );
 }
 
-function ReferralScene() {
+export function ReferralScene() {
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
       <div className="rounded-2xl border border-border bg-card p-5">
