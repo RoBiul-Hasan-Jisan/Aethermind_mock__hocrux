@@ -291,12 +291,18 @@ function Landing() {
                     <a href={`#${id}`} onClick={() => setActiveSection(id)}>{t(label)}</a>
                   </DropdownMenuItem>
                 ))}
-                <DropdownMenuSeparator className="sm:hidden" />
-                <DropdownMenuItem asChild className="sm:hidden">
+                <DropdownMenuSeparator className="my-2 bg-primary/30 sm:hidden" />
+                <DropdownMenuItem
+                  asChild
+                  className="my-1 border border-sun/60 bg-sun-soft font-semibold text-foreground focus:bg-sun-soft focus:text-foreground sm:hidden"
+                >
                   <Link to="/login">{t("Login")}</Link>
                 </DropdownMenuItem>
                 {session && (
-                  <DropdownMenuItem asChild className="sm:hidden">
+                  <DropdownMenuItem
+                    asChild
+                    className="my-1 border border-teal/35 bg-teal-soft font-semibold text-teal-soft-foreground focus:bg-teal-soft focus:text-teal-soft-foreground sm:hidden"
+                  >
                     <Link to={demoTo}>{t("Open dashboard")}</Link>
                   </DropdownMenuItem>
                 )}
