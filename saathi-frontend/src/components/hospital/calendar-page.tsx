@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { CalendarPlus, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PageContainer, PageHeader, Panel } from "@/components/common/page";
+import { SearchableSelect } from "@/components/common/searchable-select";
 import { AppointmentTable, BookDialog, StaffActions, useNames } from "./appt-ui";
 import { MONTHS, WEEKDAYS, addDaysYmd, fromYmd, monthGrid, shiftMonth, weekOf } from "@/lib/hospital-calendar";
 import { fmtDate, todayYmd } from "@/lib/hospital-scheduling";
@@ -66,10 +66,15 @@ export function CalendarPage({ role }: { role: "admin" | "reception" }) {
         <Button variant="outline" onClick={goToday}>{t("Today")}</Button>
         <h2 className="mx-2 text-base font-semibold">{title}</h2>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <Select value={doctor} onValueChange={setDoctor}>
-            <SelectTrigger className="h-9 w-52 bg-card"><SelectValue /></SelectTrigger>
-            <SelectContent><SelectItem value="all">{t("All doctors")}</SelectItem>{doctors.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}</SelectContent>
-          </Select>
+          <SearchableSelect
+            value={doctor}
+            onValueChange={setDoctor}
+            allLabel={t("All doctors")}
+            placeholder={t("All doctors")}
+            emptyLabel={t("No doctors found")}
+            options={doctors.map((d) => ({ value: d.id, label: d.name, hint: n.dept(d.departmentId) }))}
+            className="sm:w-60"
+          />
           <div className="inline-flex rounded-xl border border-border bg-muted p-0.5">
             <Button size="sm" variant={view === "month" ? "default" : "ghost"} className="h-8 rounded-lg px-3 text-xs" onClick={() => setView("month")}>{t("Month")}</Button>
             <Button size="sm" variant={view === "week" ? "default" : "ghost"} className="h-8 rounded-lg px-3 text-xs" onClick={() => { setView("week"); setAnchor(selected); }}>{t("Week")}</Button>
